@@ -132,7 +132,9 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .products { display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 800px) { .products { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .product { display: flex; gap: 20px; align-items: flex-start; }
-.product img { width: 56px; height: 56px; flex: none; }
+@media (max-width: 560px) { .product { flex-direction: column; gap: 14px; } .product__logo { height: auto; } }
+.product__logo { flex: none; width: 112px; height: 56px; display: grid; place-items: center start; }
+.product__logo img { max-width: 112px; max-height: 44px; width: auto; height: auto; }
 .product h3 { margin-bottom: 6px; }
 .product p { color: var(--muted); margin-bottom: 14px; }
 
@@ -176,6 +178,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .choice input:checked + span { color: #fff; }
 .choice label:has(input:checked) { border-color: var(--web); background: rgba(59, 130, 246, .16); }
 .choice label:has(input:focus-visible) { outline: 3px solid var(--gold); outline-offset: 2px; }
+.field label.agree { font-weight: 400; color: var(--muted); }
 .agree { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; color: var(--muted); }
 .agree input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--web); flex: none; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
@@ -211,10 +214,13 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .case-block p { color: var(--muted); }
 .numbers { display: grid; gap: var(--gap); grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 900px) { .numbers { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .numbers { grid-template-columns: minmax(0, 1fr); } }
 .num b { display: block; font: 700 clamp(28px, 3.4vw, 42px)/1.05 var(--disp); color: #fff; margin-bottom: 8px; }
 .num span { color: var(--muted); font-size: 15px; }
 .next-case { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; }
 .prose { max-width: 760px; }
+.container.prose { max-width: 1200px; }
+.container.prose > * { max-width: 760px; }
 .prose h2 { font-size: clamp(20px, 2.2vw, 26px); margin-top: 1.6em; }
 .prose p, .prose li { color: #d4d4d4; }
 

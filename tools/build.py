@@ -1,0 +1,106 @@
+# Сборка страниц adervis.pro: src/<путь>.html (только содержимое <main>) + общая шапка и подвал → готовые HTML в корне.
+# В начале исходника — служебные строки:  <!-- title: … -->  <!-- description: … -->  <!-- out: cases/x/index.html -->  <!-- og: /assets/og.jpg -->
+# Запуск из корня проекта: python tools/build.py
+import os, re, glob, datetime
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = "https://adervis.pro"
+
+HEAD = """<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{description}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="ADERVIS · веб-разработка">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{description}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}{og}">
+<meta name="theme-color" content="#141414">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/unbounded-700-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v={ver}">
+{robots}</head>
+<body>
+<a class="skip" href="#main">Перейти к содержимому</a>
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="/" aria-label="ADERVIS — веб-разработка, на главную"><img src="/assets/brand/logo.svg" alt="" width="108" height="26"><span class="logo__tag" aria-hidden="true">web</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="nav" id="nav" aria-label="Основное меню">
+      <a href="/#cases"{cur_cases}>Кейсы</a>
+      <a href="/#products">Свои продукты</a>
+      <a href="/#process">Как работаем</a>
+      <a class="btn btn--gold" href="/#brief">Обсудить проект</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+"""
+
+FOOT = """</main>
+<footer class="site-footer">
+  <div class="container">
+    <div>
+      <a class="logo" href="/" aria-label="ADERVIS — веб-разработка, на главную"><img src="/assets/brand/logo.svg" alt="" width="100" height="24"></a>
+      <p style="margin-top:16px;max-width:42ch">Веб-направление ADERVIS: сайты, веб-платформы и приложения. Видео, дизайн, фото и ИИ-контент — на <a href="https://adervis.ru/">adervis.ru</a>.</p>
+    </div>
+    <nav aria-label="Разделы">
+      <ul>
+        <li><a href="/#cases">Кейсы</a></li>
+        <li><a href="/#products">Свои продукты</a></li>
+        <li><a href="/#process">Как работаем</a></li>
+        <li><a href="/#brief">Обсудить проект</a></li>
+      </ul>
+    </nav>
+    <div>
+      <ul>
+        <li><a href="https://t.me/adervis_manager">Telegram: @adervis_manager</a></li>
+        <li><a href="tel:+79223018880">+7 922 301-88-80</a></li>
+        <li><a href="mailto:adervis.digital@gmail.com">adervis.digital@gmail.com</a></li>
+        <li><a href="/privacy/">Политика обработки данных</a></li>
+        <li><a href="/consent/">Согласие на обработку данных</a></li>
+      </ul>
+    </div>
+    <p class="footer__copy">© {year} ADERVIS. Пермь, работаем по всей России.</p>
+  </div>
+</footer>
+<script src="/js/site.js?v={ver}" defer></script>
+</body>
+</html>
+"""
+
+def meta(src, key, default=""):
+    m = re.search(r"<!--\s*" + key + r":\s*(.*?)\s*-->", src)
+    return m.group(1) if m else default
+
+def build():
+    ver = datetime.datetime.now().strftime("%Y%m%d%H%M")
+    pages = []
+    for f in sorted(glob.glob(os.path.join(ROOT, "src", "**", "*.html"), recursive=True)):
+        src = open(f, encoding="utf-8").read()
+        out = meta(src, "out"); title = meta(src, "title"); desc = meta(src, "description")
+        assert out and title and desc, "нет out/title/description в " + f
+        path = "/" + out.replace("index.html", "").replace("\\", "/")
+        body = re.sub(r"<!--\s*(title|description|out|og|nav|robots):.*?-->\n?", "", src)
+        html = HEAD.format(title=title, description=desc, url=SITE + (path if path != "/404.html" else "/"), og=meta(src, "og", "/assets/og.jpg"), SITE=SITE, ver=ver,
+                           robots='<meta name="robots" content="noindex">\n' if meta(src, "robots") == "noindex" else "",
+                           cur_cases=' aria-current="page"' if meta(src, "nav") == "cases" else "") + body + FOOT.format(year=datetime.date.today().year, ver=ver)
+        dst = os.path.join(ROOT, out); os.makedirs(os.path.dirname(dst) or ROOT, exist_ok=True)
+        open(dst, "w", encoding="utf-8", newline="\n").write(html)
+        if meta(src, "robots") != "noindex": pages.append(path)
+    today = datetime.date.today().isoformat()
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    sm += [f"  <url><loc>{SITE}{p}</loc><lastmod>{today}</lastmod></url>" for p in pages]
+    sm.append("</urlset>")
+    open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8", newline="\n").write("\n".join(sm) + "\n")
+    print("собрано страниц:", len(pages) + (1 if os.path.exists(os.path.join(ROOT, "404.html")) else 0), "| в карте сайта:", len(pages))
+
+if __name__ == "__main__":
+    build()

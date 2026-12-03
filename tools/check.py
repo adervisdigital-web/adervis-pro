@@ -26,10 +26,11 @@ async def main():
         for path in PAGES:
             if status(path) != 200: fails.append(f"{path}: страница не отвечает ({status(path)})"); continue
             for w, h in WIDTHS:
-                ctx = await b.new_context(viewport={"width": w, "height": h}); pg = await ctx.new_page(); errs = []
+                ctx = await b.new_context(viewport={"width": w, "height": h}, reduced_motion="reduce"); pg = await ctx.new_page(); errs = []
                 pg.on("pageerror", lambda e: errs.append(str(e)))
                 pg.on("console", lambda m: errs.append(m.text) if m.type == "error" and "127.0.0.1" in (m.location or {}).get("url", "127.0.0.1") else None)
-                await pg.goto(BASE + path, wait_until="load"); await pg.wait_for_timeout(500)
+                await pg.goto(BASE + path, wait_until="load")
+                await pg.evaluate("async () => { for (let y = 0; y < document.body.scrollHeight; y += innerHeight * .8) { scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); } scrollTo(0, 0); }"); await pg.wait_for_timeout(700)
                 r = await pg.evaluate("""() => ({
                   over: document.documentElement.scrollWidth > innerWidth + 1,
                   h1: document.querySelectorAll('h1').length,
