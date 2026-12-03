@@ -83,8 +83,12 @@ document.documentElement.classList.add('js');
         try { if (window.ym && window.YM_ID) window.ym(window.YM_ID, 'reachGoal', 'brief_sent'); } catch (e3) {}
       })
       .catch(function () {
+        // заявка не теряется: тот же текст уходит в Telegram или почту одним нажатием
+        var plain = text.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+        var tg = 'https://t.me/adervis_manager?text=' + encodeURIComponent(plain);
+        var mail = 'mailto:adervis.digital@gmail.com?subject=' + encodeURIComponent('Заявка с adervis.pro') + '&body=' + encodeURIComponent(plain);
         status.className = 'form__status is-err';
-        status.innerHTML = 'Не получилось отправить. Напишите нам напрямую: <a href="https://t.me/adervis_manager">Telegram</a>, <a href="tel:+79223018880">+7 922 301-88-80</a> или <a href="mailto:adervis.digital@gmail.com">adervis.digital@gmail.com</a>.';
+        status.innerHTML = 'Не получилось отправить с сайта. Отправьте ту же заявку одним нажатием: <a href="' + tg + '">в Telegram</a> или <a href="' + mail + '">на почту</a>. Или позвоните: <a href="tel:+79223018880">+7 922 301-88-80</a>.';
       })
       .then(function () { btn.disabled = false; });
   });
