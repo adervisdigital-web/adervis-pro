@@ -11,7 +11,7 @@ document.documentElement.classList.add('js');
     btn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
   });
   nav.addEventListener('click', function (e) { if (e.target.closest('a')) { nav.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Открыть меню'); } });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('is-open')) { nav.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); btn.focus(); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('is-open')) { nav.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Открыть меню'); btn.focus(); } });
 }());
 
 /* Появление блоков при прокрутке (при «уменьшить движение» стили анимацию не включают) */
