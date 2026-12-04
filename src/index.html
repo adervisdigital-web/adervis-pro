@@ -11,25 +11,20 @@
       <div class="hero__actions"><a class="btn btn--gold" href="#price">Рассчитать проект</a><a class="btn btn--ghost" href="#cases">Смотреть кейсы</a></div>
     </div>
 
-    <div class="sys" id="sys">
-      <svg class="sys__lines" id="sysLines" aria-hidden="true" focusable="false"></svg>
-      <div class="core" id="sysCore">
-        <div class="core__h"><img src="/favicon.svg" alt="" width="34" height="34"><span><b>Ваш бизнес</b><small>единые данные и&nbsp;логика</small></span></div>
-        <ul class="log" aria-label="Как устроена система">
-          <li>Одна база для&nbsp;всех модулей</li>
-          <li>Модули обмениваются данными сами</li>
-          <li>Вся картина бизнеса&nbsp;— онлайн</li>
-          <li class="now">Растёт по&nbsp;шагам, модуль за&nbsp;модулем</li>
-        </ul>
-      </div>
-      <ul class="sys__nodes" aria-label="Модули, из которых собираем систему">
-        <li class="node" data-side="l"><span class="node__k">01 · Сайт</span><b>Сайт и&nbsp;лендинги</b><span class="node__e"><i aria-hidden="true"></i>привлекает и&nbsp;принимает заявки</span></li>
-        <li class="node" data-side="l"><span class="node__k">02 · Приложение</span><b>Приложение для&nbsp;телефона</b><span class="node__e"><i aria-hidden="true"></i>уведомления и&nbsp;повторные продажи</span></li>
-        <li class="node" data-side="l"><span class="node__k">03 · Кабинет</span><b>Личный кабинет клиента</b><span class="node__e"><i aria-hidden="true"></i>заказы, документы, статусы</span></li>
-        <li class="node" data-side="r"><span class="node__k">04 · CRM</span><b>CRM и&nbsp;сделки</b><span class="node__e"><i aria-hidden="true"></i>воронка и&nbsp;контроль продаж</span></li>
-        <li class="node" data-side="r"><span class="node__k">05 · Оплата</span><b>Онлайн-оплата и&nbsp;СБП</b><span class="node__e"><i aria-hidden="true"></i>платежи без&nbsp;ручной сверки</span></li>
-        <li class="node" data-side="r"><span class="node__k">06 · Учёт</span><b>1С, склад, отчёты</b><span class="node__e"><i aria-hidden="true"></i>остатки и&nbsp;отчёты онлайн</span></li>
-      </ul>
+    <div class="arch" id="arch">
+      <div class="arch__scene" aria-hidden="true"><div class="arch__stack" id="archStack">
+          <div class="plate plate--int" data-i="3"><span class="ports"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="anc"></span><span class="anc"></span><span class="anc"></span><span class="anc"></span></div>
+          <div class="plate plate--data" data-i="2"><span class="rows"><i></i><i></i><i></i><i></i><i></i></span><span class="anc"></span><span class="anc"></span><span class="anc"></span><span class="anc"></span></div>
+          <div class="plate plate--logic" data-i="1"><span class="hub"></span><span class="spoke s1"></span><span class="spoke s2"></span><span class="spoke s3"></span><span class="anc"></span><span class="anc"></span><span class="anc"></span><span class="anc"></span></div>
+          <div class="plate plate--ui" data-i="0"><span class="tiles"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="anc"></span><span class="anc"></span><span class="anc"></span><span class="anc"></span></div>
+      </div></div>
+      <svg class="arch__lines" id="archLines" aria-hidden="true" focusable="false"></svg>
+      <ol class="arch__list" aria-label="Из чего состоит цифровая система">
+        <li data-i="0"><b>01 · Интерфейсы</b><span><em>Сайт, приложение, кабинет</em>то, что видят ваши клиенты</span></li>
+        <li data-i="1"><b>02 · Логика</b><span><em>CRM, бронь, расчёты</em>как работают ваши процессы</span></li>
+        <li data-i="2"><b>03 · Данные</b><span><em>Единая база</em>одна правда для&nbsp;всех модулей</span></li>
+        <li data-i="3"><b>04 · Интеграции</b><span><em>1С, оплата, Telegram</em>связь с&nbsp;тем, что уже есть</span></li>
+      </ol>
     </div>
   </div>
 </section>

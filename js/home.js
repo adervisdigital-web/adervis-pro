@@ -4,49 +4,43 @@
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
   var NS = 'http://www.w3.org/2000/svg';
 
-  /* ── Схема: линии от модулей к ядру; точки данных бегут 5 секунд после загрузки и пока курсор над схемой ── */
-  (function system() {
-    var sys = document.getElementById('sys'), svg = document.getElementById('sysLines'), core = document.getElementById('sysCore');
-    if (!sys || !svg || !core) return;
-    var nodes = [].slice.call(sys.querySelectorAll('.node')), dots = [], t0 = 0, hover = false, raf = 0;
+  /* ── Архитектура слоями: стопка раскрывается, выноски идут от углов пластин к подписям, наведение подсвечивает слой ── */
+  (function arch() {
+    var root = document.getElementById('arch'), svg = document.getElementById('archLines');
+    if (!root || !svg) return;
+    var plates = [].slice.call(root.querySelectorAll('.plate')), items = [].slice.call(root.querySelectorAll('.arch__list li'));
+    var list = root.querySelector('.arch__list');
+    function hot(i) {
+      plates.forEach(function (p) { p.classList.toggle('is-hot', +p.getAttribute('data-i') === i); });
+    }
+    hot(0);
+    items.forEach(function (li) { li.addEventListener('pointerenter', function () { hot(+li.getAttribute('data-i')); }); });
+    root.addEventListener('pointerleave', function () { hot(0); });
 
     function layout() {
-      svg.innerHTML = ''; dots = [];
-      if (getComputedStyle(svg).display === 'none') return;
-      var b = sys.getBoundingClientRect(), c = core.getBoundingClientRect();
+      svg.innerHTML = '';
+      if (getComputedStyle(svg).display === 'none' || getComputedStyle(list).display !== 'block') { items.forEach(function (li) { li.style.top = ''; }); return; }
+      var b = root.getBoundingClientRect(), lx = list.getBoundingClientRect().left - b.left;
       svg.setAttribute('viewBox', '0 0 ' + b.width + ' ' + b.height);
-      nodes.forEach(function (n, i) {
-        var r = n.getBoundingClientRect(), left = n.getAttribute('data-side') === 'l';
-        var x1 = (left ? r.right : r.left) - b.left, y1 = r.top + r.height / 2 - b.top;
-        var x2 = (left ? c.left : c.right) - b.left, y2 = c.top + c.height / 2 - b.top + (i % 3 - 1) * 22;
-        var mx = (x1 + x2) / 2;
-        var p = document.createElementNS(NS, 'path');
-        p.setAttribute('d', 'M' + x1 + ' ' + y1 + ' C ' + mx + ' ' + y1 + ', ' + mx + ' ' + y2 + ', ' + x2 + ' ' + y2);
-        svg.appendChild(p);
-        var d = document.createElementNS(NS, 'circle'); d.setAttribute('r', '3.5'); d.setAttribute('class', 'dot');
-        svg.appendChild(d); dots.push({ el: d, path: p, len: p.getTotalLength(), speed: 0.28 + (i % 3) * 0.06, phase: i * 0.17, back: !left });
-      });
-      place(0);
-    }
-    function place(time) {
-      dots.forEach(function (d) {
-        var k = ((time / 1000) * d.speed + d.phase) % 1; if (d.back) k = 1 - k;
-        var pt = d.path.getPointAtLength(k * d.len);
-        d.el.setAttribute('cx', pt.x); d.el.setAttribute('cy', pt.y);
+      var lastTop = -Infinity;
+      items.forEach(function (li) {
+        var p = plates.filter(function (x) { return x.getAttribute('data-i') === li.getAttribute('data-i'); })[0];
+        var pts = [].map.call(p.querySelectorAll('.anc'), function (a) { return a.getBoundingClientRect(); });
+        var r = pts.reduce(function (m, a) { return a.left > m.left ? a : m; });
+        var x = r.left - b.left, y = r.top - b.top;
+        var top = Math.max(y - 10, lastTop + li.offsetHeight + 16); lastTop = top;
+        li.style.top = top + 'px';
+        var ty = top + 10, path = document.createElementNS(NS, 'path');
+        path.setAttribute('d', 'M' + (x + 6) + ' ' + y + ' L ' + (lx - 70) + ' ' + y + ' L ' + (lx - 16) + ' ' + ty);
+        svg.appendChild(path);
+        var c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 3);
+        svg.appendChild(c);
       });
     }
-    function tick(now) {
-      if (!t0) t0 = now;
-      place(now - t0);
-      raf = (now - t0 < 5000 || hover) ? requestAnimationFrame(tick) : 0;
-    }
-    function start() { if (!reduce.matches && !raf) raf = requestAnimationFrame(tick); }
-    layout(); start();
-    sys.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hover = true; start(); } });
-    sys.addEventListener('pointerleave', function () { hover = false; });
-    if (reduce.addEventListener) reduce.addEventListener('change', function (e) { if (e.matches && raf) { cancelAnimationFrame(raf); raf = 0; } });
-    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(layout, 120); });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+    function build() { root.classList.add('is-built'); setTimeout(layout, reduce.matches ? 30 : 1050); }
+    if (reduce.matches) build(); else requestAnimationFrame(function () { requestAnimationFrame(build); });
+    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(layout, 150); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(layout, reduce.matches ? 0 : 1100); });
   }());
 
   /* ── Конфигуратор ── */
