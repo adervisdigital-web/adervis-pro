@@ -38,10 +38,145 @@
       });
     }
     function build() { root.classList.add('is-built'); setTimeout(layout, reduce.matches ? 30 : 1050); }
+    // лёгкий наклон стопки за мышью; выноски перерисовываются вместе с ней
+    var hero = root.closest('.hero'), tr = 0;
+    if (hero && fine.matches && !reduce.matches) {
+      hero.addEventListener('pointermove', function (e) {
+        if (reduce.matches) return;
+        var r = hero.getBoundingClientRect();
+        root.style.setProperty('--tz', (((e.clientX - r.left) / r.width - .5) * 10).toFixed(2) + 'deg');
+        root.style.setProperty('--tx', (((e.clientY - r.top) / r.height - .5) * -8).toFixed(2) + 'deg');
+        if (!tr) tr = requestAnimationFrame(function () { tr = 0; layout(); });
+      });
+      hero.addEventListener('pointerleave', function () { root.style.setProperty('--tz', '0deg'); root.style.setProperty('--tx', '0deg'); setTimeout(layout, 450); });
+    }
     if (reduce.matches) build(); else requestAnimationFrame(function () { requestAnimationFrame(build); });
     var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(layout, 150); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(layout, reduce.matches ? 0 : 1100); });
   }());
+
+  /* ── «Одна система»: модули вокруг ядра. Нажатие на модуль подсвечивает его связь и показывает, что он делает ── */
+  (function system() {
+    var sys = document.getElementById('sys'), svg = document.getElementById('sysLines'), core = document.getElementById('sysCore');
+    if (!sys || !svg || !core) return;
+    var nodes = [].slice.call(sys.querySelectorAll('.node')), detail = document.getElementById('sysDetail'), princ = document.getElementById('sysPrinciples');
+    var MODS = [
+      { t: 'Сайт и лендинги', d: 'Приводит клиентов и принимает заявки. Каждая заявка сразу попадает в CRM.', l: [3, 4, 2], f: ['Формы и калькуляторы', 'Каталог и карточки', 'Аналитика и цели'] },
+      { t: 'Приложение для телефона', d: 'Ставится с сайта, напоминает о себе уведомлениями и возвращает клиентов.', l: [2, 3, 4], f: ['Push-уведомления', 'Повторный заказ в одно касание', 'Работает на слабом интернете'] },
+      { t: 'Личный кабинет клиента', d: 'Клиент сам видит заказы, документы и статусы — меньше звонков менеджерам.', l: [0, 4, 5], f: ['История заказов', 'Документы и счета', 'Статусы онлайн'] },
+      { t: 'CRM и сделки', d: 'Все заявки в одной воронке: видно, кто что делает, ни одна заявка не теряется.', l: [0, 4, 5], f: ['Воронка под ваши этапы', 'Задачи и напоминания', 'Отчёты по менеджерам'] },
+      { t: 'Онлайн-оплата и СБП', d: 'Платежи приходят сами и сразу отмечаются в CRM и учёте — без ручной сверки.', l: [3, 2, 5], f: ['СБП и банковские карты', 'Ссылка на оплату и аванс', 'Онлайн-чеки'] },
+      { t: '1С, склад, отчёты', d: 'Остатки, заказы и деньги сходятся в одном месте, отчёты собираются сами.', l: [3, 4, 2], f: ['Обмен с 1С и МойСклад', 'Остатки в реальном времени', 'Отчёты для владельца'] }
+    ];
+    var dots = [], paths = [], t0 = 0, hover = false, raf = 0, sel = -1;
+
+    function layout() {
+      svg.innerHTML = ''; dots = []; paths = [];
+      if (getComputedStyle(svg).display === 'none') return;
+      var b = sys.getBoundingClientRect(), c = core.getBoundingClientRect();
+      svg.setAttribute('viewBox', '0 0 ' + b.width + ' ' + b.height);
+      nodes.forEach(function (n, i) {
+        var r = n.getBoundingClientRect(), left = n.parentNode.getAttribute('data-side') === 'l';
+        var x1 = (left ? r.right : r.left) - b.left, y1 = r.top + r.height / 2 - b.top;
+        var x2 = (left ? c.left : c.right) - b.left, y2 = c.top + c.height / 2 - b.top + (i % 3 - 1) * 22;
+        var mx = (x1 + x2) / 2, p = document.createElementNS(NS, 'path');
+        p.setAttribute('d', 'M' + x1 + ' ' + y1 + ' C ' + mx + ' ' + y1 + ', ' + mx + ' ' + y2 + ', ' + x2 + ' ' + y2);
+        if (i === sel) p.setAttribute('class', 'is-on');
+        svg.appendChild(p); paths.push(p);
+        var d = document.createElementNS(NS, 'circle'); d.setAttribute('r', '3.5'); d.setAttribute('class', 'dot');
+        svg.appendChild(d); dots.push({ el: d, path: p, len: p.getTotalLength(), speed: 0.28 + (i % 3) * 0.06, phase: i * 0.17, back: !left });
+      });
+      place(0);
+    }
+    function place(time) {
+      dots.forEach(function (d, i) {
+        var k = ((time / 1000) * d.speed * (i === sel ? 2.2 : 1) + d.phase) % 1; if (d.back) k = 1 - k;
+        var pt = d.path.getPointAtLength(k * d.len);
+        d.el.setAttribute('cx', pt.x); d.el.setAttribute('cy', pt.y);
+      });
+    }
+    function tick(now) {
+      if (!t0) t0 = now;
+      place(now - t0);
+      raf = (now - t0 < 5000) ? requestAnimationFrame(tick) : 0;
+    }
+    function start(restart) { if (reduce.matches) return; if (restart) t0 = 0; if (!raf) raf = requestAnimationFrame(tick); }
+
+    function select(i) {
+      sel = sel === i ? -1 : i;
+      nodes.forEach(function (n, k) {
+        n.setAttribute('aria-pressed', k === sel ? 'true' : 'false');
+        n.classList.toggle('is-linked', sel >= 0 && MODS[sel].l.indexOf(k) >= 0);
+      });
+      paths.forEach(function (p, k) { p.setAttribute('class', k === sel ? 'is-on' : (sel >= 0 && MODS[sel].l.indexOf(k) >= 0 ? 'is-linked' : '')); });
+      sys.classList.toggle('has-sel', sel >= 0);
+      if (sel < 0) { detail.innerHTML = ''; princ.hidden = false; return; }
+      var m = MODS[sel];
+      princ.hidden = true;
+      detail.innerHTML = '<p class="core__t">' + m.t + '</p><p class="core__d">' + m.d + '</p>' +
+        '<p class="core__l">Связан с: ' + m.l.map(function (k) { return MODS[k].t; }).join(' · ') + '</p>' +
+        '<ul class="core__f">' + m.f.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
+      start(true);
+      // на телефоне ядро над модулями: если оно ушло за край экрана — подкрутить к нему
+      var cr = core.getBoundingClientRect();
+      if (cr.top < 70 || cr.bottom > innerHeight) core.scrollIntoView({ block: 'nearest', behavior: reduce.matches ? 'auto' : 'smooth' });
+    }
+    nodes.forEach(function (n, i) { n.addEventListener('click', function () { select(i); }); });
+
+    layout();
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { start(true); io.disconnect(); } }, { threshold: .4 });
+      io.observe(sys);
+    } else start(true);
+    sys.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && !raf) start(true); });
+    sys.addEventListener('pointerleave', function () { hover = false; });
+    if (reduce.addEventListener) reduce.addEventListener('change', function (e) { if (e.matches && raf) { cancelAnimationFrame(raf); raf = 0; } });
+    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(layout, 120); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+  }());
+
+  /* ── «Рассчитать» в строках решений: выставить основу и модули в конфигураторе ── */
+  [].forEach.call(document.querySelectorAll('button.sol__calc'), function (b) {
+    b.addEventListener('click', function () {
+      var base = document.querySelector('#baseOpts input[value="' + b.getAttribute('data-base') + '"]');
+      if (!base) return;
+      base.checked = true; base.dispatchEvent(new Event('change', { bubbles: true }));
+      var add = (b.getAttribute('data-add') || '').split(',').filter(Boolean);
+      [].forEach.call(document.querySelectorAll('#modList input[name=addon]'), function (sw) {
+        var on = add.indexOf(sw.value) >= 0;
+        if (sw.checked !== on) { sw.checked = on; sw.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      document.getElementById('price').scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth' });
+      base.focus({ preventScroll: true });
+    });
+  });
+
+  /* ── Цифры под первым экраном набегают от нуля, когда видны (чтец слышит итоговое значение) ── */
+  (function countUp() {
+    if (reduce.matches || !('IntersectionObserver' in window)) return;
+    var els = [].filter.call(document.querySelectorAll('.metrics b'), function (b) { return /^\d+(?![\d-])/.test(b.textContent); });
+    els.forEach(function (b) {
+      var full = b.textContent, m = full.match(/^(\d+)(.*)$/);
+      b.innerHTML = '<span aria-hidden="true" class="cu">0' + m[2] + '</span><span class="sr-only">' + full + '</span>';
+      b.setAttribute('data-n', m[1]); b.setAttribute('data-s', m[2]);
+    });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return; io.unobserve(e.target);
+        var b = e.target, n = +b.getAttribute('data-n'), suf = b.getAttribute('data-s'), cu = b.querySelector('.cu'), t0 = 0;
+        (function step(now) { if (!t0) t0 = now; var k = Math.min((now - t0) / 1200, 1), v = Math.round(n * (1 - Math.pow(1 - k, 3))); cu.textContent = v + suf; if (k < 1) requestAnimationFrame(step); }(performance.now()));
+      });
+    }, { threshold: .6 });
+    els.forEach(function (b) { io.observe(b); });
+  }());
+
+  /* ── Подсветка карточек под курсором ── */
+  if (fine.matches) [].forEach.call(document.querySelectorAll('.case, .day, .sol__row, .guar__item'), function (el) {
+    el.addEventListener('pointermove', function (e) {
+      var r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
 
   /* ── Конфигуратор ── */
   (function config() {

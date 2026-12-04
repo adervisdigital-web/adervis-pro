@@ -49,40 +49,71 @@
         <p class="sol__n" aria-hidden="true">01</p>
         <div class="sol__main"><h3>Сайты</h3><p>Быстро открываются на&nbsp;телефоне и&nbsp;приводят заявки в&nbsp;Telegram и&nbsp;CRM.</p></div>
         <ul class="sol__tags"><li>Лендинг</li><li>Сайт компании</li><li>Каталог</li><li>Интернет-магазин</li></ul>
-        <p class="sol__price">от&nbsp;60&nbsp;тыс.&nbsp;₽</p>
+        <div class="sol__side"><p class="sol__price">от&nbsp;60&nbsp;тыс.&nbsp;₽</p><button type="button" class="sol__calc" data-base="site" data-add="">Рассчитать<span class="sr-only">: Сайты</span><span aria-hidden="true">&nbsp;→</span></button></div>
       </article>
       <article class="sol__row reveal">
         <p class="sol__n" aria-hidden="true">02</p>
         <div class="sol__main"><h3>Веб-платформы</h3><p>Когда готовый сервис не&nbsp;подходит: процессы компании переносятся в&nbsp;систему как есть.</p></div>
         <ul class="sol__tags"><li>Бронь и&nbsp;запись</li><li>CRM</li><li>Склад и&nbsp;учёт</li><li>Кабинет клиента</li><li>Портал партнёров</li></ul>
-        <p class="sol__price">от&nbsp;300&nbsp;тыс.&nbsp;₽</p>
+        <div class="sol__side"><p class="sol__price">от&nbsp;300&nbsp;тыс.&nbsp;₽</p><button type="button" class="sol__calc" data-base="platform" data-add="cab,pay">Рассчитать<span class="sr-only">: Веб-платформы</span><span aria-hidden="true">&nbsp;→</span></button></div>
       </article>
       <article class="sol__row reveal">
         <p class="sol__n" aria-hidden="true">03</p>
         <div class="sol__main"><h3>Приложения</h3><p>Ставятся с&nbsp;сайта на&nbsp;экран телефона, без&nbsp;магазинов и&nbsp;их&nbsp;комиссий.</p></div>
         <ul class="sol__tags"><li>Приложение с&nbsp;сайта</li><li>Push-уведомления</li><li>Telegram Mini App</li><li>Боты</li></ul>
-        <p class="sol__price">от&nbsp;120&nbsp;тыс.&nbsp;₽</p>
+        <div class="sol__side"><p class="sol__price">от&nbsp;120&nbsp;тыс.&nbsp;₽</p><button type="button" class="sol__calc" data-base="site" data-add="pwa">Рассчитать<span class="sr-only">: Приложения</span><span aria-hidden="true">&nbsp;→</span></button></div>
       </article>
       <article class="sol__row reveal">
         <p class="sol__n" aria-hidden="true">04</p>
         <div class="sol__main"><h3>Интеграции и&nbsp;ИИ</h3><p>Данные сами ходят между системами, рутину берёт на&nbsp;себя ИИ.</p></div>
         <ul class="sol__tags"><li>1С и&nbsp;МойСклад</li><li>ЮKassa и&nbsp;СБП</li><li>amoCRM, Битрикс24</li><li>ИИ-помощник</li></ul>
-        <p class="sol__price">от&nbsp;40&nbsp;тыс.&nbsp;₽</p>
+        <div class="sol__side"><p class="sol__price">от&nbsp;40&nbsp;тыс.&nbsp;₽</p><button type="button" class="sol__calc" data-base="site" data-add="int,ai">Рассчитать<span class="sr-only">: Интеграции и ИИ</span><span aria-hidden="true">&nbsp;→</span></button></div>
       </article>
       <article class="sol__row reveal">
         <p class="sol__n" aria-hidden="true">05</p>
         <div class="sol__main"><h3>Поддержка</h3><p>Доработки, сервер, резервные копии, аналитика и&nbsp;продвижение после запуска.</p></div>
         <ul class="sol__tags"><li>Доработки</li><li>Мониторинг</li><li>Резервные копии</li><li>Аналитика</li></ul>
-        <p class="sol__price">от&nbsp;25&nbsp;тыс.&nbsp;₽/мес</p>
+        <div class="sol__side"><p class="sol__price">от&nbsp;25&nbsp;тыс.&nbsp;₽/мес</p><a class="sol__calc" href="#brief">Обсудить<span class="sr-only"> поддержку</span><span aria-hidden="true">&nbsp;→</span></a></div>
       </article>
     </div>
   </div>
 </section>
 
-<section class="section section--alt" id="price" aria-labelledby="priceTitle">
+<section class="section section--alt" id="system" aria-labelledby="sysTitle">
   <div class="container">
     <div class="section-head reveal">
-      <p class="kicker">03 · Расчёт</p>
+      <p class="kicker">03 · Система</p>
+      <h2 id="sysTitle">Одна система. <span class="dim">Вместо десятка разрозненных сервисов.</span></h2>
+      <p class="lead">Каждый модуль решает свою задачу, но все берут данные из&nbsp;одной базы&nbsp;— ничего не&nbsp;нужно переносить вручную. Нажмите на&nbsp;модуль, чтобы увидеть, как он связан с&nbsp;остальными.</p>
+    </div>
+    <div class="sys" id="sys">
+      <svg class="sys__lines" id="sysLines" aria-hidden="true" focusable="false"></svg>
+      <div class="core" id="sysCore">
+        <div class="core__h"><img src="/favicon.svg" alt="" width="34" height="34"><span><b>Ваш бизнес</b><small>единые данные и&nbsp;логика</small></span></div>
+        <ul class="log" id="sysPrinciples" aria-label="Как устроена система">
+          <li>Одна база для&nbsp;всех модулей</li>
+          <li>Модули обмениваются данными сами</li>
+          <li>Вся картина бизнеса&nbsp;— онлайн</li>
+          <li class="now">Растёт по&nbsp;шагам, модуль за&nbsp;модулем</li>
+        </ul>
+        <div class="core__detail" id="sysDetail" aria-live="polite"></div>
+      </div>
+      <ul class="sys__nodes" aria-label="Модули системы: нажмите, чтобы увидеть связи">
+        <li data-side="l"><button type="button" class="node" aria-pressed="false" aria-controls="sysDetail"><span class="node__k" aria-hidden="true">01 · Сайт</span><b>Сайт и&nbsp;лендинги</b><span class="node__e"><i aria-hidden="true"></i>привлекает и&nbsp;принимает заявки</span></button></li>
+        <li data-side="l"><button type="button" class="node" aria-pressed="false" aria-controls="sysDetail"><span class="node__k" aria-hidden="true">02 · Приложение</span><b>Приложение для&nbsp;телефона</b><span class="node__e"><i aria-hidden="true"></i>уведомления и&nbsp;повторные продажи</span></button></li>
+        <li data-side="l"><button type="button" class="node" aria-pressed="false" aria-controls="sysDetail"><span class="node__k" aria-hidden="true">03 · Кабинет</span><b>Личный кабинет клиента</b><span class="node__e"><i aria-hidden="true"></i>заказы, документы, статусы</span></button></li>
+        <li data-side="r"><button type="button" class="node" aria-pressed="false" aria-controls="sysDetail"><span class="node__k" aria-hidden="true">04 · CRM</span><b>CRM и&nbsp;сделки</b><span class="node__e"><i aria-hidden="true"></i>воронка и&nbsp;контроль продаж</span></button></li>
+        <li data-side="r"><button type="button" class="node" aria-pressed="false" aria-controls="sysDetail"><span class="node__k" aria-hidden="true">05 · Оплата</span><b>Онлайн-оплата и&nbsp;СБП</b><span class="node__e"><i aria-hidden="true"></i>платежи без&nbsp;ручной сверки</span></button></li>
+        <li data-side="r"><button type="button" class="node" aria-pressed="false" aria-controls="sysDetail"><span class="node__k" aria-hidden="true">06 · Учёт</span><b>1С, склад, отчёты</b><span class="node__e"><i aria-hidden="true"></i>остатки и&nbsp;отчёты онлайн</span></button></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="price" aria-labelledby="priceTitle">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="kicker">04 · Расчёт</p>
       <h2 id="priceTitle">Соберите проект. <span class="dim">Цена и&nbsp;срок&nbsp;— сразу.</span></h2>
     </div>
     <div class="cfg reveal" id="cfg">
@@ -112,10 +143,10 @@
   </div>
 </section>
 
-<section class="section" id="cases" aria-labelledby="casesTitle">
+<section class="section section--alt" id="cases" aria-labelledby="casesTitle">
   <div class="container">
     <div class="section-head reveal">
-      <p class="kicker">04 · Кейсы</p>
+      <p class="kicker">05 · Кейсы</p>
       <h2 id="casesTitle">Кейсы. <span class="dim">Красиво снаружи, чисто внутри.</span></h2>
       <p class="lead">Наведите на&nbsp;экран проекта или нажмите «Рентген»&nbsp;— увидите упрощённый кусок логики, которая работает под&nbsp;дизайном.</p>
     </div>
@@ -198,10 +229,10 @@ metrika.reachGoal(<i>'brief_sent'</i>)</pre>
   </div>
 </section>
 
-<section class="section section--alt" id="process" aria-labelledby="processTitle">
+<section class="section" id="process" aria-labelledby="processTitle">
   <div class="container">
     <div class="section-head reveal">
-      <p class="kicker">05 · Процесс</p>
+      <p class="kicker">06 · Процесс</p>
       <h2 id="processTitle">Первая неделя. <span class="dim">По&nbsp;дням.</span></h2>
       <p class="lead">Через пять рабочих дней после заявки у&nbsp;вас прототип, точная цена и&nbsp;срок.</p>
     </div>
@@ -219,10 +250,10 @@ metrika.reachGoal(<i>'brief_sent'</i>)</pre>
   </div>
 </section>
 
-<section class="section" id="guarantees" aria-labelledby="guarTitle">
+<section class="section section--alt" id="guarantees" aria-labelledby="guarTitle">
   <div class="container">
     <div class="section-head reveal">
-      <p class="kicker">06 · Гарантии</p>
+      <p class="kicker">07 · Гарантии</p>
       <h2 id="guarTitle">Гарантии. <span class="dim">Записаны в&nbsp;договоре.</span></h2>
     </div>
     <div class="guar">
@@ -240,10 +271,10 @@ metrika.reachGoal(<i>'brief_sent'</i>)</pre>
   </div>
 </section>
 
-<section class="section section--alt" id="faq" aria-labelledby="faqTitle">
+<section class="section" id="faq" aria-labelledby="faqTitle">
   <div class="container">
     <div class="section-head reveal">
-      <p class="kicker">07 · Вопросы</p>
+      <p class="kicker">08 · Вопросы</p>
       <h2 id="faqTitle">Про цены и&nbsp;сроки</h2>
     </div>
     <dl class="faq">
@@ -257,10 +288,10 @@ metrika.reachGoal(<i>'brief_sent'</i>)</pre>
   </div>
 </section>
 
-<section class="section" id="brief" aria-labelledby="briefTitle">
+<section class="section section--alt" id="brief" aria-labelledby="briefTitle">
   <div class="container brief">
     <div class="reveal">
-      <p class="kicker">08 · Заявка</p>
+      <p class="kicker">09 · Заявка</p>
       <h2 id="briefTitle">Расскажите о&nbsp;задаче</h2>
       <p class="lead">Ответим в&nbsp;течение рабочего дня и&nbsp;договоримся о&nbsp;созвоне. Если удобнее&nbsp;— напишите напрямую.</p>
       <ul class="brief__contacts">
