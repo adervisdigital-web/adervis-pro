@@ -28,14 +28,16 @@ HEAD = """<!doctype html>
 <link rel="stylesheet" href="/css/site.css?v={ver}">
 {robots}</head>
 <body>
+<div class="grain" aria-hidden="true"></div>
 <a class="skip" href="#main">Перейти к содержимому</a>
 <header class="site-header">
   <div class="container">
     <a class="logo" href="/" aria-label="ADERVIS — веб-разработка, на главную"><img src="/assets/brand/logo.svg" alt="" width="108" height="26"><span class="logo__tag" aria-hidden="true">web</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <nav class="nav" id="nav" aria-label="Основное меню">
+      <a href="/#can">Возможности</a>
       <a href="/#cases"{cur_cases}>Кейсы</a>
-      <a href="/#products">Свои продукты</a>
+      <a href="/#price">Цены</a>
       <a href="/#process">Как работаем</a>
       <a class="btn btn--gold" href="/#brief">Обсудить проект</a>
     </nav>
@@ -53,8 +55,9 @@ FOOT = """</main>
     </div>
     <nav aria-label="Разделы">
       <ul>
+        <li><a href="/#can">Возможности</a></li>
         <li><a href="/#cases">Кейсы</a></li>
-        <li><a href="/#products">Свои продукты</a></li>
+        <li><a href="/#price">Цены и калькулятор</a></li>
         <li><a href="/#process">Как работаем</a></li>
         <li><a href="/#brief">Обсудить проект</a></li>
       </ul>
@@ -68,10 +71,10 @@ FOOT = """</main>
         <li><a href="/consent/">Согласие на обработку данных</a></li>
       </ul>
     </div>
-    <p class="footer__copy">© {year} ADERVIS. Пермь, работаем по всей России.</p>
+    <p class="footer__copy">© {year} ADERVIS. Работаем удалённо с клиентами из любого города и страны.</p>
   </div>
 </footer>
-<script src="/js/site.js?v={ver}" defer></script>
+{scripts}<script src="/js/site.js?v={ver}" defer></script>
 </body>
 </html>
 """
@@ -88,10 +91,11 @@ def build():
         out = meta(src, "out"); title = meta(src, "title"); desc = meta(src, "description")
         assert out and title and desc, "нет out/title/description в " + f
         path = "/" + out.replace("index.html", "").replace("\\", "/")
-        body = re.sub(r"<!--\s*(title|description|out|og|nav|robots):.*?-->\n?", "", src)
+        body = re.sub(r"<!--\s*(title|description|out|og|nav|robots|scripts):.*?-->\n?", "", src)
+        scripts = "".join(f'<script src="{s}?v={ver}" defer></script>\n' for s in meta(src, "scripts").split())
         html = HEAD.format(title=title, description=desc, url=SITE + (path if path != "/404.html" else "/"), og=meta(src, "og", "/assets/og.jpg"), SITE=SITE, ver=ver,
                            robots='<meta name="robots" content="noindex">\n' if meta(src, "robots") == "noindex" else "",
-                           cur_cases=' aria-current="page"' if meta(src, "nav") == "cases" else "") + body + FOOT.format(year=datetime.date.today().year, ver=ver)
+                           cur_cases=' aria-current="page"' if meta(src, "nav") == "cases" else "") + body + FOOT.format(year=datetime.date.today().year, ver=ver, scripts=scripts)
         dst = os.path.join(ROOT, out); os.makedirs(os.path.dirname(dst) or ROOT, exist_ok=True)
         open(dst, "w", encoding="utf-8", newline="\n").write(html)
         if meta(src, "robots") != "noindex": pages.append(path)

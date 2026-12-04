@@ -19,6 +19,48 @@ def status(path):
     try: return urllib.request.urlopen(BASE + path.split("#")[0]).status
     except Exception as e: return getattr(e, "code", 0)
 
+async def home_checks(b, fails):
+    """Живое окно, калькулятор, знак, подвал — на главной, с включённым движением."""
+    for w, h in [(1440, 900), (390, 844)]:
+        ctx = await b.new_context(viewport={"width": w, "height": h}); pg = await ctx.new_page(); pg.set_default_timeout(5000); tag = f"/ главная @{w}"
+        errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
+        await pg.goto(BASE + "/", wait_until="load"); await pg.wait_for_timeout(300)
+        def bad(msg): fails.append(f"{tag}: {msg}")
+        try:
+            tabs = pg.locator("#demo [role=tablist] [role=tab]")
+            if await tabs.count() != 3: bad(f"во окне продуктов {await tabs.count()} вкладок вместо 3")
+            else:
+                await tabs.nth(0).focus(); await pg.keyboard.press("ArrowRight")
+                if await tabs.nth(1).get_attribute("aria-selected") != "true": bad("стрелка вправо не переключает вкладку")
+                await tabs.nth(0).click()
+                await pg.locator("#demoBook [data-slot]").first.click(); await pg.locator("#demoBookGo").click()
+                if "подтверждена" not in (await pg.locator("#demoBookStatus").inner_text()).lower(): bad("демо брони не подтверждает бронь")
+            pause = pg.locator("#demoPause")
+            if not await pause.count(): bad("нет кнопки паузы окна")
+            else:
+                before = await pause.get_attribute("aria-pressed"); await pause.click()
+                if await pause.get_attribute("aria-pressed") == before: bad("пауза не меняет aria-pressed")
+            await pg.locator("#calc label:has(input[value=landing])").click()
+            price = await pg.locator("#calcPrice").inner_text()
+            if not ("60" in price and "150" in price): bad(f"калькулятор: лендинг = «{price}»")
+            await pg.locator("#calc label:has(input[value=pwa])").click()
+            price = await pg.locator("#calcPrice").inner_text()
+            if not ("180" in price and "450" in price): bad(f"калькулятор: лендинг + приложение = «{price}»")
+            if not (await pg.locator("#calcTerm").inner_text()).strip(): bad("калькулятор: нет срока")
+            if await pg.locator("#calcResult").get_attribute("aria-live") != "polite": bad("результат калькулятора без aria-live")
+            await pg.locator("#calcSend").click(); await pg.wait_for_timeout(200)
+            if "Лендинг" not in await pg.locator("#fTask").input_value(): bad("расчёт не попал в заявку")
+            if "добавлен" not in await pg.locator("#calcAdded").inner_text(): bad("нет сообщения о переносе расчёта")
+            if await pg.locator("#demoStatus").get_attribute("role") != "status": bad("нет общей области статуса окна")
+            if await pg.evaluate("document.activeElement && document.activeElement.id") != "fName": bad("после «Отправить расчёт» фокус не на имени")
+            if await pg.locator(".sign3d").get_attribute("aria-hidden") != "true": bad("знак не скрыт от экранных чтецов")
+            if "Пермь" in await pg.locator(".site-footer").inner_text(): bad("в подвале осталась Пермь")
+            skip = await pg.evaluate("() => { const l = [...document.querySelectorAll('main h1,main h2,main h3,main h4')].map(h => +h.tagName[1]); return l.some((v, i) => i && v - l[i-1] > 1); }")
+            if skip: bad("заголовки перескакивают уровень")
+        except Exception as e: bad("ошибка проверки: " + str(e)[:160])
+        if errs: bad(f"ошибки JS {errs[:2]}")
+        await ctx.close()
+
 async def main():
     fails = []
     async with async_playwright() as p:
@@ -55,6 +97,7 @@ async def main():
                     os.makedirs(SHOTS, exist_ok=True)
                     await pg.screenshot(path=os.path.join(SHOTS, (path.strip("/").replace("/", "_") or "home") + f"_{w}.png"), full_page=True)
                 await ctx.close()
+        await home_checks(b, fails)
         await b.close()
     srv.shutdown()
     if fails:
