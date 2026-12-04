@@ -1,102 +1,127 @@
 <!-- out: index.html -->
-<!-- title: Соберите сайт, платформу или приложение из блоков — ADERVIS -->
-<!-- description: Сайты, веб-платформы и приложения для бизнеса: соберите проект из блоков и сразу увидите цену и срок. Бронь, CRM, кабинеты, оплата, 1С. Работаем удалённо. -->
+<!-- title: Разработка сайтов, платформ, CRM и приложений для бизнеса — ADERVIS -->
+<!-- description: Цифровая система бизнеса под ключ: сайты, веб-платформы, CRM, кабинеты и приложения. Прототип за 5 дней, фиксированная цена этапа, расчёт стоимости онлайн. -->
 <!-- scripts: /js/prices.js /js/home.js -->
-<section class="hero" id="build" aria-labelledby="heroTitle">
+<section class="hero" aria-labelledby="heroTitle">
   <div class="container">
-    <p class="kicker">ADERVIS · веб-разработка</p>
-    <h1 id="heroTitle">Соберите продукт <span class="mark">из&nbsp;блоков</span></h1>
-    <div class="hero__grid">
-      <p class="lead">Сайт, платформа или приложение&nbsp;— из&nbsp;проверенных блоков и&nbsp;того, что придумаем под&nbsp;вас. Цена и&nbsp;срок видны сразу.</p>
-      <fieldset class="bases">
-        <legend>Основа проекта</legend>
-        <div class="bases__opts" id="baseOpts"></div>
-      </fieldset>
-
-      <div class="stage" id="stage">
-        <div class="tray" id="tray" role="group" aria-label="Блоки, которые можно добавить или убрать"></div>
-        <div class="browser">
-          <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>ваш-проект.рф</span></div>
-          <div class="board" id="board">
-            <p class="sr-only" id="boardTitle">Ваша сборка</p>
-            <ul class="board__list" id="boardList" aria-labelledby="boardTitle"></ul>
-            <p class="board__hint" aria-hidden="true"><span class="hint-fine">Перетащите блок сюда или нажмите на&nbsp;него</span><span class="hint-touch">Нажмите на&nbsp;блок выше, чтобы добавить</span></p>
-          </div>
-        </div>
-      </div>
-
-      <div class="total">
-        <div id="buildResult" aria-atomic="true">
-          <p class="sr-only" id="buildAction"></p>
-          <p class="total__label" id="buildCount">Собираем…</p>
-          <p class="total__price" id="buildPrice">от&nbsp;60&nbsp;тыс.&nbsp;₽</p>
-          <p class="total__term" id="buildTerm">Срок: от&nbsp;2&nbsp;недель</p>
-        </div>
-        <p class="total__note">Ориентир по&nbsp;нашим проектам. Точную цену фиксируем в&nbsp;договоре на&nbsp;каждый этап.</p>
-        <button class="btn btn--gold" id="buildSend" type="button">Добавить сборку в&nbsp;заявку</button>
-      </div>
+    <p class="kicker">ADERVIS · Разработка для бизнеса</p>
+    <h1 id="heroTitle">Цифровая система<br>бизнеса. <span class="dim">Под&nbsp;ключ.</span></h1>
+    <div class="hero__row">
+      <p class="lead">Сайты, платформы, CRM и&nbsp;приложения, на&nbsp;которых работает компания. Прототип через 5&nbsp;дней, цена фиксируется в&nbsp;договоре.</p>
+      <div class="hero__actions"><a class="btn btn--gold" href="#price">Рассчитать проект</a><a class="btn btn--ghost" href="#cases">Смотреть кейсы</a></div>
     </div>
-    <noscript><p class="lead">Конструктор работает с&nbsp;включённым JavaScript. Цены&nbsp;— в&nbsp;разделе «Вопросы» ниже.</p></noscript>
+
+    <div class="sys" id="sys">
+      <svg class="sys__lines" id="sysLines" aria-hidden="true" focusable="false"></svg>
+      <div class="core" id="sysCore">
+        <div class="core__h"><img src="/favicon.svg" alt="" width="34" height="34"><span><b>Ваш бизнес</b><small>единые данные и&nbsp;логика</small></span></div>
+        <ol class="log" aria-label="Пример журнала событий системы">
+          <li><time>12:04</time>Заявка с&nbsp;сайта → CRM</li>
+          <li><time>12:05</time>Оплата 18&nbsp;400&nbsp;₽ → 1С</li>
+          <li><time>12:06</time>Клиенту: «Заказ готов»</li>
+          <li class="now"><time>12:07</time>Отчёт за&nbsp;день собран</li>
+        </ol>
+      </div>
+      <ul class="sys__nodes" aria-label="Модули, из которых собираем систему">
+        <li class="node" data-side="l"><span class="node__k">01 · Сайт</span><b>Сайт и&nbsp;лендинги</b><span class="node__e"><i aria-hidden="true"></i>+12 заявок сегодня</span></li>
+        <li class="node" data-side="l"><span class="node__k">02 · Приложение</span><b>Приложение для&nbsp;телефона</b><span class="node__e"><i aria-hidden="true"></i>push: заказ готов</span></li>
+        <li class="node" data-side="l"><span class="node__k">03 · Кабинет</span><b>Личный кабинет клиента</b><span class="node__e"><i aria-hidden="true"></i>3 документа подписано</span></li>
+        <li class="node" data-side="r"><span class="node__k">04 · CRM</span><b>CRM и&nbsp;сделки</b><span class="node__e"><i aria-hidden="true"></i>сделка → «Аванс получен»</span></li>
+        <li class="node" data-side="r"><span class="node__k">05 · Оплата</span><b>Онлайн-оплата и&nbsp;СБП</b><span class="node__e"><i aria-hidden="true"></i>18&nbsp;400&nbsp;₽ зачислено</span></li>
+        <li class="node" data-side="r"><span class="node__k">06 · Учёт</span><b>1С, склад, отчёты</b><span class="node__e"><i aria-hidden="true"></i>остатки обновлены</span></li>
+      </ul>
+    </div>
   </div>
 </section>
 
-<div class="tape" aria-hidden="true">
-  <div class="tape__track"><span>Бронь</span><span>CRM</span><span>Склад</span><span>Кабинеты</span><span>Приложения</span><span>Магазины</span><span>Боты</span><span>Порталы</span><span>Калькуляторы</span><span>Бронь</span><span>CRM</span><span>Склад</span><span>Кабинеты</span><span>Приложения</span></div>
+<div class="metrics">
+  <div class="container metrics__grid">
+    <p><b>5&nbsp;дней</b><span>до&nbsp;прототипа и&nbsp;точной цены</span></p>
+    <p><b>Фикс</b><span>цена каждого этапа в&nbsp;договоре</span></p>
+    <p><b>152-ФЗ</b><span>данные клиентов на&nbsp;серверах в&nbsp;РФ</span></p>
+    <p><b>100%</b><span>код и&nbsp;права&nbsp;— у&nbsp;заказчика</span></p>
+  </div>
 </div>
 
-<section class="section" id="blocks" aria-labelledby="blocksTitle">
+<section class="section" id="solutions" aria-labelledby="solTitle">
   <div class="container">
     <div class="section-head reveal">
-      <p class="kicker">Блоки</p>
-      <h2 id="blocksTitle">Из&nbsp;чего собираем <span class="dim">и&nbsp;где уже собирали</span></h2>
-      <p class="lead">Каждый блок мы уже делали в&nbsp;живых проектах. Чего нет в&nbsp;списке&nbsp;— придумаем и&nbsp;сделаем под&nbsp;вашу задачу.</p>
+      <p class="kicker">02 · Решения</p>
+      <h2 id="solTitle">Что строим. <span class="dim">От&nbsp;лендинга до&nbsp;своей CRM.</span></h2>
     </div>
-    <div class="blocks">
-      <article class="bl bl--white reveal">
-        <h3>Сайты</h3>
-        <p>Быстро открываются на&nbsp;телефоне и&nbsp;приводят заявки.</p>
-        <ul><li>Лендинг под&nbsp;рекламу</li><li>Сайт компании</li><li>Каталог</li><li>Интернет-магазин</li><li>Сайт с&nbsp;онлайн-записью</li></ul>
-        <p class="bl__done">Уже делали: <a href="/cases/adervis-ru/">adervis.ru</a></p>
+    <div class="sol">
+      <article class="sol__row reveal">
+        <p class="sol__n" aria-hidden="true">01</p>
+        <div class="sol__main"><h3>Сайты</h3><p>Быстро открываются на&nbsp;телефоне и&nbsp;приводят заявки в&nbsp;Telegram и&nbsp;CRM.</p></div>
+        <ul class="sol__tags"><li>Лендинг</li><li>Сайт компании</li><li>Каталог</li><li>Интернет-магазин</li></ul>
+        <p class="sol__price">от&nbsp;60&nbsp;тыс.&nbsp;₽</p>
       </article>
-      <article class="bl bl--yellow reveal">
-        <h3>Платформы</h3>
-        <p>Когда готовый сервис не&nbsp;подходит под&nbsp;ваш процесс.</p>
-        <ul><li>Бронь и&nbsp;запись</li><li>CRM под&nbsp;ваши этапы</li><li>Склад и&nbsp;учёт</li><li>Кабинет клиента</li><li>Портал для&nbsp;партнёров</li><li>Отчёты</li></ul>
-        <p class="bl__done">Уже делали: <a href="/cases/chp-booking/">«Чёрный пистолет»</a>, <a href="/cases/adervis-crm/">Adervis CRM</a></p>
+      <article class="sol__row reveal">
+        <p class="sol__n" aria-hidden="true">02</p>
+        <div class="sol__main"><h3>Веб-платформы</h3><p>Когда готовый сервис не&nbsp;подходит: процессы компании переносятся в&nbsp;систему как есть.</p></div>
+        <ul class="sol__tags"><li>Бронь и&nbsp;запись</li><li>CRM</li><li>Склад и&nbsp;учёт</li><li>Кабинет клиента</li><li>Портал партнёров</li></ul>
+        <p class="sol__price">от&nbsp;300&nbsp;тыс.&nbsp;₽</p>
       </article>
-      <article class="bl bl--pink reveal">
-        <h3>Приложения</h3>
-        <p>Ставятся с&nbsp;сайта на&nbsp;экран телефона, без&nbsp;магазинов и&nbsp;комиссий.</p>
-        <ul><li>Приложение с&nbsp;сайта</li><li>Push-уведомления</li><li>Мини-приложение в&nbsp;Telegram</li><li>Бот</li><li>Мини-приложение ВКонтакте</li></ul>
-        <p class="bl__done">Уже делали: приложение гостя <a href="/cases/chp-booking/">«Чёрного пистолета»</a></p>
+      <article class="sol__row reveal">
+        <p class="sol__n" aria-hidden="true">03</p>
+        <div class="sol__main"><h3>Приложения</h3><p>Ставятся с&nbsp;сайта на&nbsp;экран телефона, без&nbsp;магазинов и&nbsp;их&nbsp;комиссий.</p></div>
+        <ul class="sol__tags"><li>Приложение с&nbsp;сайта</li><li>Push-уведомления</li><li>Telegram Mini App</li><li>Боты</li></ul>
+        <p class="sol__price">от&nbsp;120&nbsp;тыс.&nbsp;₽</p>
       </article>
-      <article class="bl bl--lilac reveal">
-        <h3>Связки</h3>
-        <p>Данные сами ходят между системами&nbsp;— без&nbsp;ручного переноса.</p>
-        <ul><li>ЮKassa и&nbsp;СБП</li><li>1С и&nbsp;МойСклад</li><li>amoCRM и&nbsp;Битрикс24</li><li>Telegram</li><li>Яндекс Карты</li><li>Excel</li></ul>
-        <p class="bl__done">Уже делали: оплата в&nbsp;<a href="/cases/adervis-stock/">Adervis Stock</a></p>
+      <article class="sol__row reveal">
+        <p class="sol__n" aria-hidden="true">04</p>
+        <div class="sol__main"><h3>Интеграции и&nbsp;ИИ</h3><p>Данные сами ходят между системами, рутину берёт на&nbsp;себя ИИ.</p></div>
+        <ul class="sol__tags"><li>1С и&nbsp;МойСклад</li><li>ЮKassa и&nbsp;СБП</li><li>amoCRM, Битрикс24</li><li>ИИ-помощник</li></ul>
+        <p class="sol__price">от&nbsp;40&nbsp;тыс.&nbsp;₽</p>
       </article>
-      <article class="bl bl--sky reveal">
-        <h3>ИИ внутри</h3>
-        <p>Там, где он&nbsp;экономит часы, а&nbsp;не&nbsp;для&nbsp;галочки.</p>
-        <ul><li>Помощник по&nbsp;базе знаний</li><li>Разбор заявок</li><li>Описания товаров</li><li>Распознавание документов</li></ul>
-        <p class="bl__done">Под&nbsp;задачу: начинаем с&nbsp;одного сценария</p>
-      </article>
-      <article class="bl bl--mint reveal">
-        <h3>После запуска</h3>
-        <p>Не&nbsp;пропадаем, когда сайт заработал.</p>
-        <ul><li>Поддержка и&nbsp;доработки</li><li>Сервер и&nbsp;копии</li><li>Аналитика</li><li>Продвижение в&nbsp;поиске</li></ul>
-        <p class="bl__done">Тариф поддержки&nbsp;— от&nbsp;25&nbsp;тыс.&nbsp;₽ в&nbsp;месяц</p>
+      <article class="sol__row reveal">
+        <p class="sol__n" aria-hidden="true">05</p>
+        <div class="sol__main"><h3>Поддержка</h3><p>Доработки, сервер, резервные копии, аналитика и&nbsp;продвижение после запуска.</p></div>
+        <ul class="sol__tags"><li>Доработки</li><li>Мониторинг</li><li>Резервные копии</li><li>Аналитика</li></ul>
+        <p class="sol__price">от&nbsp;25&nbsp;тыс.&nbsp;₽/мес</p>
       </article>
     </div>
   </div>
 </section>
 
-<section class="section section--alt" id="cases" aria-labelledby="casesTitle">
+<section class="section section--alt" id="price" aria-labelledby="priceTitle">
   <div class="container">
     <div class="section-head reveal">
-      <p class="kicker">Кейсы</p>
-      <h2 id="casesTitle">Красиво снаружи <span class="dim">и&nbsp;чисто внутри</span></h2>
+      <p class="kicker">03 · Расчёт</p>
+      <h2 id="priceTitle">Соберите проект. <span class="dim">Цена и&nbsp;срок&nbsp;— сразу.</span></h2>
+    </div>
+    <div class="cfg reveal" id="cfg">
+      <div class="cfg__l">
+        <fieldset class="seg">
+          <legend>Основа проекта</legend>
+          <div class="seg__opts" id="baseOpts"></div>
+        </fieldset>
+        <fieldset class="mods">
+          <legend>Модули <span class="cfg__hint">— включите нужные</span></legend>
+          <div class="mods__head" aria-hidden="true"><span>Модуль</span><span>Стоимость</span><span></span></div>
+          <div id="modList"></div>
+        </fieldset>
+        <noscript><p class="cfg__hint">Расчёт работает с&nbsp;включённым JavaScript. Цены&nbsp;— в&nbsp;разделе «Вопросы».</p></noscript>
+      </div>
+      <div class="cfg__r">
+        <div id="buildResult" aria-atomic="true">
+          <p class="kicker" id="buildCount">Итог</p>
+          <p class="cfg__total" id="buildPrice">от&nbsp;60&nbsp;тыс.&nbsp;₽</p>
+          <p class="cfg__term" id="buildTerm">Срок: от&nbsp;2&nbsp;недель</p>
+        </div>
+        <ul class="cfg__lines" id="buildLines" aria-label="Состав расчёта"></ul>
+        <p class="cfg__note">Ориентир по&nbsp;нашим проектам. Точную цену фиксируем в&nbsp;договоре на&nbsp;каждый этап.</p>
+        <button class="btn btn--gold" id="buildSend" type="button">Добавить расчёт в&nbsp;заявку</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="cases" aria-labelledby="casesTitle">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="kicker">04 · Кейсы</p>
+      <h2 id="casesTitle">Кейсы. <span class="dim">Красиво снаружи, чисто внутри.</span></h2>
       <p class="lead">Наведите на&nbsp;экран проекта или нажмите «Рентген»&nbsp;— увидите упрощённый кусок логики, которая работает под&nbsp;дизайном.</p>
     </div>
     <div class="cases">
@@ -178,11 +203,11 @@ metrika.reachGoal(<i>'brief_sent'</i>)</pre>
   </div>
 </section>
 
-<section class="section" id="process" aria-labelledby="processTitle">
+<section class="section section--alt" id="process" aria-labelledby="processTitle">
   <div class="container">
     <div class="section-head reveal">
-      <p class="kicker">Как работаем</p>
-      <h2 id="processTitle">Первая неделя <span class="dim">по&nbsp;дням</span></h2>
+      <p class="kicker">05 · Процесс</p>
+      <h2 id="processTitle">Первая неделя. <span class="dim">По&nbsp;дням.</span></h2>
       <p class="lead">Через пять рабочих дней после заявки у&nbsp;вас прототип, точная цена и&nbsp;срок.</p>
     </div>
     <ol class="days">
@@ -199,11 +224,11 @@ metrika.reachGoal(<i>'brief_sent'</i>)</pre>
   </div>
 </section>
 
-<section class="section section--alt" id="guarantees" aria-labelledby="guarTitle">
+<section class="section" id="guarantees" aria-labelledby="guarTitle">
   <div class="container">
     <div class="section-head reveal">
-      <p class="kicker">Гарантии</p>
-      <h2 id="guarTitle">Что обещаем <span class="dim">и&nbsp;пишем в&nbsp;договоре</span></h2>
+      <p class="kicker">06 · Гарантии</p>
+      <h2 id="guarTitle">Гарантии. <span class="dim">Записаны в&nbsp;договоре.</span></h2>
     </div>
     <div class="guar">
       <div class="guar__item reveal"><b>Код и&nbsp;права ваши</b><span>Исходный код, домен и&nbsp;доступы остаются у&nbsp;вас. Можно уйти к&nbsp;другому подрядчику без&nbsp;потерь.</span></div>
@@ -220,10 +245,10 @@ metrika.reachGoal(<i>'brief_sent'</i>)</pre>
   </div>
 </section>
 
-<section class="section" id="faq" aria-labelledby="faqTitle">
+<section class="section section--alt" id="faq" aria-labelledby="faqTitle">
   <div class="container">
     <div class="section-head reveal">
-      <p class="kicker">Вопросы</p>
+      <p class="kicker">07 · Вопросы</p>
       <h2 id="faqTitle">Про цены и&nbsp;сроки</h2>
     </div>
     <dl class="faq">
@@ -237,10 +262,10 @@ metrika.reachGoal(<i>'brief_sent'</i>)</pre>
   </div>
 </section>
 
-<section class="section section--alt" id="brief" aria-labelledby="briefTitle">
+<section class="section" id="brief" aria-labelledby="briefTitle">
   <div class="container brief">
     <div class="reveal">
-      <p class="kicker">Обсудить проект</p>
+      <p class="kicker">08 · Заявка</p>
       <h2 id="briefTitle">Расскажите о&nbsp;задаче</h2>
       <p class="lead">Ответим в&nbsp;течение рабочего дня и&nbsp;договоримся о&nbsp;созвоне. Если удобнее&nbsp;— напишите напрямую.</p>
       <ul class="brief__contacts">

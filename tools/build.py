@@ -34,11 +34,11 @@ HEAD = """<!doctype html>
     <a class="logo" href="/" aria-label="ADERVIS — веб-разработка, на главную"><img src="/assets/brand/logo.svg" alt="" width="108" height="26"></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <nav class="nav" id="nav" aria-label="Основное меню">
-      <a href="/#blocks">Блоки</a>
+      <a href="/#solutions">Решения</a>
+      <a href="/#price">Цены</a>
       <a href="/#cases"{cur_cases}>Кейсы</a>
-      <a href="/#process">Как работаем</a>
-      <a href="/#faq">Вопросы</a>
-      <a class="btn btn--gold" href="/#build">Собрать проект</a>
+      <a href="/#process">Процесс</a>
+      <a class="btn btn--gold" href="/#brief">Обсудить проект</a>
     </nav>
   </div>
 </header>
@@ -54,10 +54,10 @@ FOOT = """</main>
     </div>
     <nav aria-label="Разделы">
       <ul>
-        <li><a href="/#build">Конструктор и цены</a></li>
-        <li><a href="/#blocks">Блоки</a></li>
+        <li><a href="/#solutions">Решения</a></li>
+        <li><a href="/#price">Цены и расчёт</a></li>
         <li><a href="/#cases">Кейсы</a></li>
-        <li><a href="/#process">Как работаем</a></li>
+        <li><a href="/#process">Процесс</a></li>
         <li><a href="/#brief">Обсудить проект</a></li>
       </ul>
     </nav>
