@@ -103,9 +103,10 @@ h1 .dim, h2 .dim { color: var(--dim2); }
 .core__h b { display: block; font-weight: 600; }
 .core__h small { color: var(--dim); font-size: 13px; }
 .log { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; font: 400 12.5px/1.35 var(--mono); color: var(--muted); }
-.log time { color: var(--dim); margin-right: 10px; }
+.log li { display: flex; gap: 10px; align-items: baseline; }
+.log li::before { content: ""; width: 5px; height: 5px; flex: none; background: var(--dim); transform: translateY(-2px); }
 .log .now { color: var(--text); }
-.log .now time { color: var(--y); }
+.log .now::before { background: var(--y); }
 @media (min-width: 1000px) {
   .sys { display: block; min-height: 470px; }
   .sys__lines { display: block; }
