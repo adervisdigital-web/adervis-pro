@@ -21,26 +21,35 @@ HEAD = """<!doctype html>
 <meta property="og:description" content="{description}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}{og}">
-<meta name="theme-color" content="#141414">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/unbounded-700-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/golostext-600-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css?v={ver}">
-{robots}</head>
+{styles}{robots}</head>
 <body>
-<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <a class="skip" href="#main">Перейти к содержимому</a>
+<nav class="gbar" aria-label="Направления ADERVIS">
+  <div class="container">
+    <a class="gbar__logo" href="https://adervis.ru/" aria-label="ADERVIS — сайт студии"><img src="/assets/brand/logo.svg" alt="" width="92" height="22"></a>
+    <div class="gbar__nav">
+      <a href="https://adervis.ru/video/">Видео</a><a href="https://adervis.ru/design/">Дизайн</a><a href="https://adervis.ru/photo/">Фото</a><a href="https://adervis.ru/ai/">ИИ-контент</a><a href="/" aria-current="true">Веб</a>
+    </div>
+  </div>
+</nav>
 <header class="site-header">
   <div class="container">
-    <a class="logo" href="/" aria-label="ADERVIS — веб-разработка, на главную"><img src="/assets/brand/logo.svg" alt="" width="108" height="26"></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brandname" href="/" aria-label="ADERVIS Web — веб-разработка, на главную">ADERVIS <span>Web</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
     <nav class="nav" id="nav" aria-label="Основное меню">
       <a href="/#solutions">Решения</a>
       <a href="/#price">Цены</a>
       <a href="/#cases"{cur_cases}>Кейсы</a>
-      <a href="/#process">Процесс</a>
-      <a class="btn btn--gold" href="/#brief">Обсудить проект</a>
+      <a href="/#process">Как работаем</a>
+      <a href="/#faq">Вопросы</a>
+      <span class="nav__dirs" role="group" aria-labelledby="dirsT"><span class="nav__dirs-t" id="dirsT">Другие направления ADERVIS</span><a href="https://adervis.ru/video/">Видео</a><a href="https://adervis.ru/design/">Дизайн</a><a href="https://adervis.ru/photo/">Фото</a><a href="https://adervis.ru/ai/">ИИ-контент</a></span>
     </nav>
+    <a class="btn btn--gold btn--sm" href="/#brief">Обсудить</a>
   </div>
 </header>
 <main id="main">
@@ -50,7 +59,7 @@ FOOT = """</main>
 <footer class="site-footer">
   <div class="container">
     <div>
-      <a class="logo" href="/" aria-label="ADERVIS — веб-разработка, на главную"><img src="/assets/brand/logo.svg" alt="" width="100" height="24"></a>
+      <a class="brandname" href="/" aria-label="ADERVIS Web — веб-разработка, на главную">ADERVIS <span>Web</span></a>
       <p style="margin-top:16px;max-width:42ch">Веб-направление ADERVIS: сайты, веб-платформы и приложения. Видео, дизайн, фото и ИИ-контент — на <a href="https://adervis.ru/">adervis.ru</a>.</p>
     </div>
     <nav aria-label="Разделы">
@@ -58,7 +67,7 @@ FOOT = """</main>
         <li><a href="/#solutions">Решения</a></li>
         <li><a href="/#price">Цены и расчёт</a></li>
         <li><a href="/#cases">Кейсы</a></li>
-        <li><a href="/#process">Процесс</a></li>
+        <li><a href="/#process">Как работаем</a></li>
         <li><a href="/#brief">Обсудить проект</a></li>
       </ul>
     </nav>
@@ -100,11 +109,12 @@ def build():
         out = meta(src, "out"); title = meta(src, "title"); desc = meta(src, "description")
         assert out and title and desc, "нет out/title/description в " + f
         path = "/" + out.replace("index.html", "").replace("\\", "/")
-        body = re.sub(r"<!--\s*(title|description|out|og|nav|robots|scripts):.*?-->\n?", "", src)
+        body = re.sub(r"<!--\s*(title|description|out|og|nav|robots|scripts|styles):.*?-->\n?", "", src)
+        styles = "".join(f'<link rel="stylesheet" href="{s}?v={ver}">\n' for s in meta(src, "styles").split())
         scripts = "".join(f'<script src="{s}?v={ver}" defer></script>\n' for s in meta(src, "scripts").split())
-        html = HEAD.format(title=title, description=desc, url=SITE + (path if path != "/404.html" else "/"), og=meta(src, "og", "/assets/og.jpg"), SITE=SITE, ver=ver,
+        html = HEAD.format(title=title, description=desc, url=SITE + (path if path != "/404.html" else "/"), og=meta(src, "og", "/assets/og.jpg"), SITE=SITE, ver=ver, styles=styles,
                            robots='<meta name="robots" content="noindex">\n' if meta(src, "robots") == "noindex" else "",
-                           cur_cases=' aria-current="page"' if meta(src, "nav") == "cases" else "") + body + FOOT.format(year=datetime.date.today().year, ver=ver, scripts=scripts)
+                           cur_cases=' aria-current="true"' if meta(src, "nav") == "cases" else "") + body + FOOT.format(year=datetime.date.today().year, ver=ver, scripts=scripts)
         html = icons(html)
         dst = os.path.join(ROOT, out); os.makedirs(os.path.dirname(dst) or ROOT, exist_ok=True)
         open(dst, "w", encoding="utf-8", newline="\n").write(html)

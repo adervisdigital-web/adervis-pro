@@ -13,412 +13,339 @@
 <meta property="og:description" content="Цифровая система бизнеса под ключ: сайты, веб-платформы, CRM, кабинеты и приложения. Прототип за 5 дней, фиксированная цена этапа, расчёт стоимости онлайн.">
 <meta property="og:url" content="https://adervis.pro/">
 <meta property="og:image" content="https://adervis.pro/assets/og.jpg">
-<meta name="theme-color" content="#141414">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/unbounded-700-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=202612051818">
+<link rel="preload" href="/fonts/golostext-600-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=202612052209">
+<link rel="stylesheet" href="/css/home.css?v=202612052209">
 </head>
 <body>
-<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <a class="skip" href="#main">Перейти к содержимому</a>
+<nav class="gbar" aria-label="Направления ADERVIS">
+  <div class="container">
+    <a class="gbar__logo" href="https://adervis.ru/" aria-label="ADERVIS — сайт студии"><img src="/assets/brand/logo.svg" alt="" width="92" height="22"></a>
+    <div class="gbar__nav">
+      <a href="https://adervis.ru/video/">Видео</a><a href="https://adervis.ru/design/">Дизайн</a><a href="https://adervis.ru/photo/">Фото</a><a href="https://adervis.ru/ai/">ИИ-контент</a><a href="/" aria-current="true">Веб</a>
+    </div>
+  </div>
+</nav>
 <header class="site-header">
   <div class="container">
-    <a class="logo" href="/" aria-label="ADERVIS — веб-разработка, на главную"><img src="/assets/brand/logo.svg" alt="" width="108" height="26"></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brandname" href="/" aria-label="ADERVIS Web — веб-разработка, на главную">ADERVIS <span>Web</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
     <nav class="nav" id="nav" aria-label="Основное меню">
       <a href="/#solutions">Решения</a>
       <a href="/#price">Цены</a>
       <a href="/#cases">Кейсы</a>
-      <a href="/#process">Процесс</a>
-      <a class="btn btn--gold" href="/#brief">Обсудить проект</a>
+      <a href="/#process">Как работаем</a>
+      <a href="/#faq">Вопросы</a>
+      <span class="nav__dirs" role="group" aria-labelledby="dirsT"><span class="nav__dirs-t" id="dirsT">Другие направления ADERVIS</span><a href="https://adervis.ru/video/">Видео</a><a href="https://adervis.ru/design/">Дизайн</a><a href="https://adervis.ru/photo/">Фото</a><a href="https://adervis.ru/ai/">ИИ-контент</a></span>
     </nav>
+    <a class="btn btn--gold btn--sm" href="/#brief">Обсудить</a>
   </div>
 </header>
 <main id="main">
-<section class="hero" aria-labelledby="heroTitle">
-  <pre class="codebg" aria-hidden="true">const site = page('/').form('lead').to(crm)
-crm.pipeline(['Заявка', 'КП', 'Аванс', 'В работе'])
-payments.sbp().onPaid(order => onec.sync(order))
-app.pwa({ push: true, offline: true })
-export default createSystem({ site, crm, payments, app })
-router.get('/api/slots', schedule.free)
-db.bookings.create({ hall, slot, guest })
-notify.telegram(manager, lead)
-await deploy({ server: 'ru', https: true })
-const site = page('/').form('lead').to(crm)
-crm.pipeline(['Заявка', 'КП', 'Аванс', 'В работе'])
-payments.sbp().onPaid(order => onec.sync(order))
-app.pwa({ push: true, offline: true })
-export default createSystem({ site, crm, payments, app })
-router.get('/api/slots', schedule.free)
-db.bookings.create({ hall, slot, guest })
-notify.telegram(manager, lead)
-await deploy({ server: 'ru', https: true })
-const site = page('/').form('lead').to(crm)
-crm.pipeline(['Заявка', 'КП', 'Аванс', 'В работе'])
-payments.sbp().onPaid(order => onec.sync(order))
-app.pwa({ push: true, offline: true })
-export default createSystem({ site, crm, payments, app })
-router.get('/api/slots', schedule.free)
-db.bookings.create({ hall, slot, guest })
-notify.telegram(manager, lead)
-await deploy({ server: 'ru', https: true })</pre>
-  <div class="container hero__in">
-    <p class="pill glass"><b>WEB</b><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></svg>Прототип за&nbsp;5&nbsp;дней&nbsp;— цена фиксируется в&nbsp;договоре</p>
-    <h1 id="heroTitle">Цифровая система вашего бизнеса</h1>
-    <p class="lead">Сайты, платформы, CRM и&nbsp;приложения, которые работают как одно целое. Проектируем, разрабатываем, запускаем и&nbsp;поддерживаем.</p>
-    <div class="hero__actions"><a class="btn btn--gold" href="#price"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M80,120h96a8,8,0,0,0,8-8V64a8,8,0,0,0-8-8H80a8,8,0,0,0-8,8v48A8,8,0,0,0,80,120Zm8-48h80v32H88ZM200,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V40A16,16,0,0,0,200,24Zm0,192H56V40H200ZM100,148a12,12,0,1,1-12-12A12,12,0,0,1,100,148Zm40,0a12,12,0,1,1-12-12A12,12,0,0,1,140,148Zm40,0a12,12,0,1,1-12-12A12,12,0,0,1,180,148Zm-80,40a12,12,0,1,1-12-12A12,12,0,0,1,100,188Zm40,0a12,12,0,1,1-12-12A12,12,0,0,1,140,188Zm40,0a12,12,0,1,1-12-12A12,12,0,0,1,180,188Z"/></svg> Рассчитать проект</a><a class="btn btn--ghost glass" href="#cases">Смотреть кейсы <span aria-hidden="true">→</span></a></div>
-    <div class="stage">
-      <img class="float float--1" src="/assets/3d/site.webp" alt="" width="420" height="316" data-depth="18" aria-hidden="true">
-      <img class="float float--2" src="/assets/3d/ai.webp" alt="" width="418" height="420" data-depth="-24" aria-hidden="true">
-      <img class="float float--3" src="/assets/3d/pay.webp" alt="" width="420" height="289" data-depth="14" aria-hidden="true">
-      <img class="float float--4" src="/assets/3d/link.webp" alt="" width="420" height="269" data-depth="-16" aria-hidden="true">
-      <div class="win win--code glass" role="region" aria-label="Пример кода системы">
-        <div class="win__bar"><span class="win__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <div class="win__tabs" role="tablist" aria-label="Файлы проекта">
-            <button class="win__tab" type="button" role="tab" id="tSys" aria-controls="pSys" aria-selected="true">system.ts</button>
-            <button class="win__tab" type="button" role="tab" id="tApi" aria-controls="pApi" aria-selected="false" tabindex="-1">api.ts</button>
-            <button class="win__tab" type="button" role="tab" id="tApp" aria-controls="pApp" aria-selected="false" tabindex="-1">app.ts</button>
-          </div></div>
-        <pre class="code" id="pSys" role="tabpanel" aria-labelledby="tSys" tabindex="0"><span class="l"><span class="k">import</span> { <span class="p">site</span>, <span class="p">crm</span>, <span class="p">payments</span>, <span class="p">app</span> } <span class="k">from</span> <span class="s">'./modules'</span></span><span class="l"> </span><span class="l"><span class="c">// цифровая система вашего бизнеса</span></span><span class="l"><span class="k">export default</span> <span class="f">createSystem</span>({</span><span class="l">  site:     <span class="f">site</span>(<span class="s">'/'</span>).<span class="f">leadsTo</span>(crm),</span><span class="l">  crm:      <span class="f">crm</span>.<span class="f">pipeline</span>([<span class="s">'Заявка'</span>, <span class="s">'КП'</span>, <span class="s">'Аванс'</span>]),</span><span class="l">  payments: <span class="f">payments</span>.<span class="f">sbp</span>().<span class="f">sync</span>(<span class="s">'1С'</span>),</span><span class="l">  app:      <span class="f">app</span>.<span class="f">pwa</span>({ push: <span class="k">true</span> }),</span><span class="l">})</span></pre>
-        <pre class="code" id="pApi" role="tabpanel" aria-labelledby="tApi" tabindex="0" hidden><span class="l"><span class="k">import</span> { <span class="p">router</span>, <span class="p">db</span>, <span class="p">notify</span> } <span class="k">from</span> <span class="s">'./core'</span></span><span class="l"> </span><span class="l"><span class="f">router</span>.<span class="f">post</span>(<span class="s">'/api/lead'</span>, <span class="k">async</span> (req) =&gt; {</span><span class="l">  <span class="k">const</span> lead = <span class="k">await</span> db.leads.<span class="f">create</span>(req.body)</span><span class="l">  <span class="k">await</span> notify.<span class="f">telegram</span>(manager, lead)</span><span class="l">  <span class="k">return</span> { ok: <span class="k">true</span> }  <span class="c">// 200 OK</span></span><span class="l">})</span></pre>
-        <pre class="code" id="pApp" role="tabpanel" aria-labelledby="tApp" tabindex="0" hidden><span class="l"><span class="k">import</span> { <span class="p">pwa</span>, <span class="p">push</span> } <span class="k">from</span> <span class="s">'./app'</span></span><span class="l"> </span><span class="l"><span class="f">pwa</span>.<span class="f">install</span>({ name: <span class="s">'Ваш бизнес'</span>, offline: <span class="k">true</span> })</span><span class="l"> </span><span class="l"><span class="f">push</span>.<span class="f">on</span>(<span class="s">'order.ready'</span>, order =&gt;</span><span class="l">  push.<span class="f">send</span>(order.client, <span class="s">'Заказ готов'</span>)</span><span class="l">)</span></pre>
-      </div>
-      <div class="win win--dash glass" aria-hidden="true"><div class="win__bar"><span class="win__dots"><i></i><i></i><i></i></span><span class="win__url">ваш-бизнес.рф</span><span>панель управления</span></div>
-        <div class="dash">
-          <div class="tile glass tile--big"><span class="tile__k"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24C74.17,24,32,48.6,32,80v96c0,31.4,42.17,56,96,56s96-24.6,96-56V80C224,48.6,181.83,24,128,24Zm80,104c0,9.62-7.88,19.43-21.61,26.92C170.93,163.35,150.19,168,128,168s-42.93-4.65-58.39-13.08C55.88,147.43,48,137.62,48,128V111.36c17.06,15,46.23,24.64,80,24.64s62.94-9.68,80-24.64ZM69.61,53.08C85.07,44.65,105.81,40,128,40s42.93,4.65,58.39,13.08C200.12,60.57,208,70.38,208,80s-7.88,19.43-21.61,26.92C170.93,115.35,150.19,120,128,120s-42.93-4.65-58.39-13.08C55.88,99.43,48,89.62,48,80S55.88,60.57,69.61,53.08ZM186.39,202.92C170.93,211.35,150.19,216,128,216s-42.93-4.65-58.39-13.08C55.88,195.43,48,185.62,48,176V159.36c17.06,15,46.23,24.64,80,24.64s62.94-9.68,80-24.64V176C208,185.62,200.12,195.43,186.39,202.92Z"/></svg> Выручка · неделя</span><b>Всё в&nbsp;одной системе</b><span>Заявки, оплаты и&nbsp;склад сходятся сами</span><span class="chart"></span></div>
-          <div class="tile glass"><span class="tile__k"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V88H40V56Zm0,144H40V104H216v96Z"/></svg> Сайт → CRM</span><b>Заявки без ручного ввода</b><span class="prog"><i style="width:72%"></i></span></div>
-          <div class="tile glass"><span class="tile__k"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M232,64a32,32,0,1,0-40,31v17a8,8,0,0,1-8,8H96a23.84,23.84,0,0,0-8,1.38V95a32,32,0,1,0-16,0v66a32,32,0,1,0,16,0V144a8,8,0,0,1,8-8h88a24,24,0,0,0,24-24V95A32.06,32.06,0,0,0,232,64ZM64,64A16,16,0,1,1,80,80,16,16,0,0,1,64,64ZM96,192a16,16,0,1,1-16-16A16,16,0,0,1,96,192ZM200,80a16,16,0,1,1,16-16A16,16,0,0,1,200,80Z"/></svg> CRM</span><b>Воронка продаж</b><span class="prog"><i style="width:58%"></i></span></div>
-          <div class="tile glass"><span class="tile__k"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,48H32A16,16,0,0,0,16,64V192a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V64A16,16,0,0,0,224,48Zm0,16V88H32V64Zm0,128H32V104H224v88Zm-16-24a8,8,0,0,1-8,8H168a8,8,0,0,1,0-16h32A8,8,0,0,1,208,168Zm-64,0a8,8,0,0,1-8,8H120a8,8,0,0,1,0-16h16A8,8,0,0,1,144,168Z"/></svg> Оплата</span><b>СБП и&nbsp;карты</b><span class="prog"><i style="width:86%"></i></span></div>
-          <div class="tile glass"><span class="tile__k"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M176,16H80A24,24,0,0,0,56,40V216a24,24,0,0,0,24,24h96a24,24,0,0,0,24-24V40A24,24,0,0,0,176,16ZM72,64H184V192H72Zm8-32h96a8,8,0,0,1,8,8v8H72V40A8,8,0,0,1,80,32Zm96,192H80a8,8,0,0,1-8-8v-8H184v8A8,8,0,0,1,176,224Z"/></svg> Приложение</span><b>Push клиентам</b><span class="prog"><i style="width:44%"></i></span></div>
-        </div></div>
-      <div class="win win--term glass">
-        <div class="win__bar"><span class="win__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win__url">терминал</span>
-          <button class="term__run" type="button" id="termRun"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,128a8,8,0,0,1-3,6.25l-40,32a8,8,0,1,1-10-12.5L107.19,128,75,102.25a8,8,0,1,1,10-12.5l40,32A8,8,0,0,1,128,128Zm48,24H136a8,8,0,0,0,0,16h40a8,8,0,0,0,0-16Zm56-96V200a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56ZM216,200V56H40V200H216Z"/></svg> Запустить<span class="sr-only"> демо публикации</span></button></div>
-<pre class="term" id="termOut" aria-hidden="true"><span class="tl"><span class="ok">$</span> adervis deploy --prod</span><span class="tl"><span class="ok">✓</span> тесты пройдены</span><span class="tl"><span class="ok">✓</span> сервер в&nbsp;России · HTTPS · копии базы</span><span class="tl"><span class="ok">✓</span> опубликовано</span></pre>
-        <p class="sr-only" id="termStatus" role="status"></p>
-      </div>
-      <span class="chip glass chip--1" aria-hidden="true">&lt;Сайт /&gt;</span>
-      <span class="chip glass chip--2" aria-hidden="true">POST /api/lead → 200 OK</span>
-      <span class="chip glass chip--3" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M176,16H80A24,24,0,0,0,56,40V216a24,24,0,0,0,24,24h96a24,24,0,0,0,24-24V40A24,24,0,0,0,176,16ZM72,64H184V192H72Zm8-32h96a8,8,0,0,1,8,8v8H72V40A8,8,0,0,1,80,32Zm96,192H80a8,8,0,0,1-8-8v-8H184v8A8,8,0,0,1,176,224Z"/></svg> PWA · push</span>
-      <span class="chip glass chip--4" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M237.66,18.34a8,8,0,0,0-11.32,0l-52.4,52.41-5.37-5.38a32.05,32.05,0,0,0-45.26,0L100,88.69l-6.34-6.35A8,8,0,0,0,82.34,93.66L88.69,100,65.37,123.31a32,32,0,0,0,0,45.26l5.38,5.37-52.41,52.4a8,8,0,0,0,11.32,11.32l52.4-52.41,5.37,5.38a32,32,0,0,0,45.26,0L156,167.31l6.34,6.35a8,8,0,0,0,11.32-11.32L167.31,156l23.32-23.31a32,32,0,0,0,0-45.26l-5.38-5.37,52.41-52.4A8,8,0,0,0,237.66,18.34Zm-116.29,161a16,16,0,0,1-22.62,0L76.69,157.25a16,16,0,0,1,0-22.62L100,111.31,144.69,156Zm57.94-57.94L156,144.69,111.31,100l23.32-23.31a16,16,0,0,1,22.62,0l22.06,22A16,16,0,0,1,179.31,121.37ZM88.57,35A8,8,0,0,1,103.43,29l8,20A8,8,0,0,1,96.57,55ZM24.57,93A8,8,0,0,1,35,88.57l20,8A8,8,0,0,1,49,111.43l-20-8A8,8,0,0,1,24.57,93ZM231.43,163a8,8,0,0,1-10.4,4.46l-20-8A8,8,0,1,1,207,144.57l20,8A8,8,0,0,1,231.43,163Zm-64,58.06A8,8,0,0,1,152.57,227l-8-20A8,8,0,0,1,159.43,201Z"/></svg> 1С ⇄ CRM</span>
+<section class="explode" aria-labelledby="heroTitle">
+  <div class="stick">
+    <div class="halo" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="htxt">
+      <p class="ey"><span aria-hidden="true">&lt;</span>ADERVIS <span class="str">Web</span><span aria-hidden="true"> /&gt;</span></p>
+      <h1 id="heroTitle">Сайты. Платформы. CRM.<span class="caret" aria-hidden="true"></span></h1>
+      <p class="sub">Разрабатываем цифровые системы для&nbsp;бизнеса. От&nbsp;прототипа за&nbsp;5&nbsp;дней до&nbsp;поддержки.</p>
+      <div class="acts"><a class="btn btn--gold" href="#brief">Обсудить проект</a><a class="link" href="#price">Рассчитать стоимость</a></div>
     </div>
-    <p class="stack-row"><span class="stack-row__l">Связываем с&nbsp;тем, что уже работает:</span> <span>1С</span><span>МойСклад</span><span>Битрикс24</span><span>amoCRM</span><span>ЮKassa</span><span>СБП</span><span>Telegram</span><span>Яндекс Карты</span></p>
+    <div class="stage" aria-hidden="true"><div class="stack" id="stack">
+      <div class="layer l3 glass"><span class="lbl">03 · база</span><div class="db"><div class="tn"><span class="kw">table</span> leads <span class="cm">· 4 строки</span></div>
+        <div class="tr th"><span>id</span><span>клиент</span><span>сумма</span><span>статус</span></div>
+        <div class="tr"><span>1042</span><span>Ирина</span><span>18&nbsp;400</span><em class="fn">оплачено</em></div>
+        <div class="tr"><span>1043</span><span>ООО «Север»</span><span>62&nbsp;000</span><em class="str">новая</em></div>
+        <div class="tr"><span>1044</span><span>Максим</span><span>7&nbsp;900</span><em class="kw">бронь</em></div>
+        <div class="tr"><span>1045</span><span>Ольга</span><span>24&nbsp;500</span><em class="cm">в работе</em></div></div></div>
+      <div class="layer l2 glass"><span class="lbl">02 · код</span><div class="ed"><span class="tab">api/lead.js</span><pre class="code"><span><span class="kw">import</span> { db, notify } <span class="kw">from</span> <span class="str">'./core'</span></span><span> </span><span>router.<span class="fn">post</span>(<span class="str">'/api/lead'</span>, <span class="kw">async</span> (req) =&gt; {</span><span>  <span class="kw">const</span> lead = <span class="kw">await</span> db.leads.<span class="fn">create</span>(req.body)</span><span>  <span class="kw">await</span> notify.<span class="fn">telegram</span>(manager, lead)</span><span>  <span class="kw">return</span> { status: <span class="fn">201</span> } <span class="cm">// в CRM</span></span><span>})</span></pre></div></div>
+      <div class="layer l1 glass"><span class="lbl">01 · интерфейс</span><div class="bar"><i></i><i></i><i></i><span>ваш-бизнес.рф/booking</span></div><div class="ui"><div class="ui__l"><i class="h"></i><i></i><i class="w8"></i><i class="w6"></i><i class="b"></i></div><div class="bars"><i style="height:40%"></i><i style="height:65%"></i><i style="height:52%"></i><i style="height:90%"></i><i style="height:74%"></i></div></div><div class="rows"><span><i></i>Заявка с&nbsp;сайта<em>новая</em></span><span><i></i>Оплата СБП · 18&nbsp;400&nbsp;₽<em>оплачено</em></span><span><i></i>Бронь · Большой зал<em>подтверждена</em></span></div></div>
+    </div></div>
+    <ul class="caps" aria-label="Из чего состоит система">
+      <li class="cap c1"><b>Интерфейс</b>Сайт, кабинет и&nbsp;приложение&nbsp;— то, что видит клиент.</li>
+      <li class="cap c2"><b>Код</b>Заявки, оплаты и&nbsp;уведомления. Пишем сами, под&nbsp;ваш процесс.</li>
+      <li class="cap c3"><b>База данных</b>Одна для&nbsp;всего. Отчёты&nbsp;— онлайн.</li>
+    </ul>
+    <span class="hint" aria-hidden="true">Прокрутите</span>
   </div>
 </section>
 
-<div class="metrics">
-  <div class="container metrics__grid">
-    <p><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M232,136.66A104.12,104.12,0,1,1,119.34,24,8,8,0,0,1,120.66,40,88.12,88.12,0,1,0,216,135.34,8,8,0,0,1,232,136.66ZM120,72v56a8,8,0,0,0,8,8h56a8,8,0,0,0,0-16H136V72a8,8,0,0,0-16,0Zm40-24a12,12,0,1,0-12-12A12,12,0,0,0,160,48Zm36,24a12,12,0,1,0-12-12A12,12,0,0,0,196,72Zm24,36a12,12,0,1,0-12-12A12,12,0,0,0,220,108Z"/></svg><b>5&nbsp;дней</b><span>до&nbsp;прототипа и&nbsp;точной цены</span></p>
-    <p><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,112a28,28,0,0,0-8,54.83V184a8,8,0,0,0,16,0V166.83A28,28,0,0,0,128,112Zm0,40a12,12,0,1,1,12-12A12,12,0,0,1,128,152Zm80-72H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z"/></svg><b>Фикс</b><span>цена каждого этапа в&nbsp;договоре</span></p>
-    <p><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></svg><b>152-ФЗ</b><span>данные клиентов на&nbsp;серверах в&nbsp;РФ</span></p>
-    <p><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg><b>100%</b><span>код и&nbsp;права&nbsp;— у&nbsp;заказчика</span></p>
-  </div>
-</div>
+<section class="mani" aria-label="Коротко о подходе"><div class="container">
+  <p><span class="mani__c" aria-hidden="true">// как мы работаем</span><span>Сайт, заявки, оплаты, учёт и&nbsp;приложение&nbsp;—</span> <span>в&nbsp;одной системе.</span> <span>Проектируем её под&nbsp;ваш процесс,</span> <span>показываем прототип через 5&nbsp;дней,</span> <span>запускаем по&nbsp;шагам</span> <span>и&nbsp;остаёмся на&nbsp;поддержке.</span></p>
+</div></section>
 
-<section class="section" id="solutions" aria-labelledby="solTitle">
-  <div class="container">
-    <div class="section-head reveal">
-      <p class="kicker">02 · Решения</p>
-      <h2 id="solTitle">Что строим. <span class="dim">От&nbsp;лендинга до&nbsp;своей CRM.</span></h2>
-    </div>
-    <div class="sol">
-      <article class="sol__row reveal">
-        <img class="sol__3d" src="/assets/3d/site.webp" alt="" loading="lazy" width="120" height="100">
-        <div class="sol__main"><code class="sol__code" aria-hidden="true">site('/').leadsTo(crm)</code><h3>Сайты</h3><p>Быстро открываются на&nbsp;телефоне и&nbsp;приводят заявки в&nbsp;Telegram и&nbsp;CRM.</p></div>
-        <ul class="sol__tags"><li>Лендинг</li><li>Сайт компании</li><li>Каталог</li><li>Интернет-магазин</li></ul>
-        <div class="sol__side"><p class="sol__price">от&nbsp;60&nbsp;тыс.&nbsp;₽</p><button type="button" class="sol__calc" data-base="site" data-add="">Рассчитать<span class="sr-only">: Сайты</span><span aria-hidden="true">&nbsp;→</span></button></div>
-      </article>
-      <article class="sol__row reveal">
-        <img class="sol__3d" src="/assets/3d/crm.webp" alt="" loading="lazy" width="120" height="100">
-        <div class="sol__main"><code class="sol__code" aria-hidden="true">platform.booking().crm()</code><h3>Веб-платформы</h3><p>Когда готовый сервис не&nbsp;подходит: процессы компании переносятся в&nbsp;систему как есть.</p></div>
-        <ul class="sol__tags"><li>Бронь и&nbsp;запись</li><li>CRM</li><li>Склад и&nbsp;учёт</li><li>Кабинет клиента</li><li>Портал партнёров</li></ul>
-        <div class="sol__side"><p class="sol__price">от&nbsp;300&nbsp;тыс.&nbsp;₽</p><button type="button" class="sol__calc" data-base="platform" data-add="cab,pay">Рассчитать<span class="sr-only">: Веб-платформы</span><span aria-hidden="true">&nbsp;→</span></button></div>
-      </article>
-      <article class="sol__row reveal">
-        <img class="sol__3d" src="/assets/3d/app.webp" alt="" loading="lazy" width="120" height="100">
-        <div class="sol__main"><code class="sol__code" aria-hidden="true">app.pwa({ push: true })</code><h3>Приложения</h3><p>Ставятся с&nbsp;сайта на&nbsp;экран телефона, без&nbsp;магазинов и&nbsp;их&nbsp;комиссий.</p></div>
-        <ul class="sol__tags"><li>Приложение с&nbsp;сайта</li><li>Push-уведомления</li><li>Telegram Mini App</li><li>Боты</li></ul>
-        <div class="sol__side"><p class="sol__price">от&nbsp;120&nbsp;тыс.&nbsp;₽</p><button type="button" class="sol__calc" data-base="site" data-add="pwa">Рассчитать<span class="sr-only">: Приложения</span><span aria-hidden="true">&nbsp;→</span></button></div>
-      </article>
-      <article class="sol__row reveal">
-        <img class="sol__3d" src="/assets/3d/link.webp" alt="" loading="lazy" width="120" height="100">
-        <div class="sol__main"><code class="sol__code" aria-hidden="true">onec.sync() · ai.assist()</code><h3>Интеграции и&nbsp;ИИ</h3><p>Данные сами ходят между системами, рутину берёт на&nbsp;себя ИИ.</p></div>
-        <ul class="sol__tags"><li>1С и&nbsp;МойСклад</li><li>ЮKassa и&nbsp;СБП</li><li>amoCRM, Битрикс24</li><li>ИИ-помощник</li></ul>
-        <div class="sol__side"><p class="sol__price">от&nbsp;40&nbsp;тыс.&nbsp;₽</p><button type="button" class="sol__calc" data-base="site" data-add="int,ai">Рассчитать<span class="sr-only">: Интеграции и ИИ</span><span aria-hidden="true">&nbsp;→</span></button></div>
-      </article>
-      <article class="sol__row reveal">
-        <img class="sol__3d" src="/assets/3d/server.webp" alt="" loading="lazy" width="120" height="100">
-        <div class="sol__main"><code class="sol__code" aria-hidden="true">monitor.uptime() · backup()</code><h3>Поддержка</h3><p>Доработки, сервер, резервные копии, аналитика и&nbsp;продвижение после запуска.</p></div>
-        <ul class="sol__tags"><li>Доработки</li><li>Мониторинг</li><li>Резервные копии</li><li>Аналитика</li></ul>
-        <div class="sol__side"><p class="sol__price">от&nbsp;25&nbsp;тыс.&nbsp;₽/мес</p><a class="sol__calc" href="#brief">Обсудить<span class="sr-only"> поддержку</span><span aria-hidden="true">&nbsp;→</span></a></div>
-      </article>
-    </div>
+<section class="section" aria-labelledby="hlTitle"><div class="container">
+  <h2 class="h2c reveal" id="hlTitle">Главное.</h2>
+  <div class="hl">
+    <div class="t t4 spot io"><div class="t__l"><p><b>Прототип и&nbsp;точная цена</b> через пять рабочих дней после первого созвона.</p><span class="big str">5 дней</span></div>
+      <ol class="wk" aria-label="Неделя до прототипа"><li style="--i:0">Пн<i></i></li><li style="--i:1">Вт<i></i></li><li style="--i:2">Ср<i></i></li><li style="--i:3">Чт<i></i></li><li style="--i:4">Пт<i></i><em>прототип</em></li></ol></div>
+    <div class="t t2 spot" style="--c:#3b82f6"><p><b>Цена этапа</b> фиксируется в&nbsp;договоре.</p><span class="big">Фикс</span></div>
+    <div class="t t2 spot io" style="--c:#8b5cf6"><p><b>Автотестов</b> проходит каждая выкладка проекта брони.</p><div class="sq" id="sq" aria-hidden="true"></div><span class="big">43</span><span class="sm">«Чёрный пистолет»</span></div>
+    <div class="t t2 spot"><p><b>Исходный код,</b> домен и&nbsp;доступы&nbsp;— у&nbsp;вас.</p><span class="big">100%</span></div>
+    <div class="t t2 spot" style="--c:#3b82f6"><p><b>Данные клиентов</b> на&nbsp;серверах в&nbsp;России.</p><span class="big">152-ФЗ</span></div>
   </div>
-</section>
+</div></section>
 
-<section class="section section--alt" id="system" aria-labelledby="sysTitle">
-  <div class="container">
-    <div class="section-head reveal">
-      <p class="kicker">03 · Система</p>
-      <h2 id="sysTitle">Одна система. <span class="dim">Вместо десятка разрозненных сервисов.</span></h2>
-      <p class="lead">Каждый модуль решает свою задачу, но все берут данные из&nbsp;одной базы&nbsp;— ничего не&nbsp;нужно переносить вручную. Нажмите на&nbsp;модуль, чтобы увидеть, как он связан с&nbsp;остальными.</p>
-    </div>
-    <div class="sys" id="sys">
-      <svg class="sys__lines" id="sysLines" aria-hidden="true" focusable="false"></svg>
-      <div class="core" id="sysCore">
-        <div class="core__h"><img src="/favicon.svg" alt="" width="34" height="34"><span><b>Ваш бизнес</b><small>единые данные и&nbsp;логика</small></span></div>
-        <ul class="log" id="sysPrinciples" aria-label="Как устроена система">
-          <li>Одна база для&nbsp;всех модулей</li>
-          <li>Модули обмениваются данными сами</li>
-          <li>Вся картина бизнеса&nbsp;— онлайн</li>
-          <li class="now">Растёт по&nbsp;шагам, модуль за&nbsp;модулем</li>
-        </ul>
-        <div class="core__detail" id="sysDetail" aria-live="polite"></div>
-      </div>
-      <ul class="sys__nodes" aria-label="Модули системы: нажмите, чтобы увидеть связи">
-        <li data-side="l"><button type="button" class="node" aria-pressed="false" aria-controls="sysDetail"><span class="node__k"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V88H40V56Zm0,144H40V104H216v96Z"/></svg><span aria-hidden="true">01 · </span>Сайт</span><b>Сайт и&nbsp;лендинги</b><span class="node__e"><i aria-hidden="true"></i>привлекает и&nbsp;принимает заявки</span></button></li>
-        <li data-side="l"><button type="button" class="node" aria-pressed="false" aria-controls="sysDetail"><span class="node__k"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M176,16H80A24,24,0,0,0,56,40V216a24,24,0,0,0,24,24h96a24,24,0,0,0,24-24V40A24,24,0,0,0,176,16ZM72,64H184V192H72Zm8-32h96a8,8,0,0,1,8,8v8H72V40A8,8,0,0,1,80,32Zm96,192H80a8,8,0,0,1-8-8v-8H184v8A8,8,0,0,1,176,224Z"/></svg><span aria-hidden="true">02 · </span>Приложение</span><b>Приложение для&nbsp;телефона</b><span class="node__e"><i aria-hidden="true"></i>уведомления и&nbsp;повторные продажи</span></button></li>
-        <li data-side="l"><button type="button" class="node" aria-pressed="false" aria-controls="sysDetail"><span class="node__k"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,112a28,28,0,0,0-8,54.83V184a8,8,0,0,0,16,0V166.83A28,28,0,0,0,128,112Zm0,40a12,12,0,1,1,12-12A12,12,0,0,1,128,152Zm80-72H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z"/></svg><span aria-hidden="true">03 · </span>Кабинет</span><b>Личный кабинет клиента</b><span class="node__e"><i aria-hidden="true"></i>заказы, документы, статусы</span></button></li>
-        <li data-side="r"><button type="button" class="node" aria-pressed="false" aria-controls="sysDetail"><span class="node__k"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M232,64a32,32,0,1,0-40,31v17a8,8,0,0,1-8,8H96a23.84,23.84,0,0,0-8,1.38V95a32,32,0,1,0-16,0v66a32,32,0,1,0,16,0V144a8,8,0,0,1,8-8h88a24,24,0,0,0,24-24V95A32.06,32.06,0,0,0,232,64ZM64,64A16,16,0,1,1,80,80,16,16,0,0,1,64,64ZM96,192a16,16,0,1,1-16-16A16,16,0,0,1,96,192ZM200,80a16,16,0,1,1,16-16A16,16,0,0,1,200,80Z"/></svg><span aria-hidden="true">04 · </span>CRM</span><b>CRM и&nbsp;сделки</b><span class="node__e"><i aria-hidden="true"></i>воронка и&nbsp;контроль продаж</span></button></li>
-        <li data-side="r"><button type="button" class="node" aria-pressed="false" aria-controls="sysDetail"><span class="node__k"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,48H32A16,16,0,0,0,16,64V192a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V64A16,16,0,0,0,224,48Zm0,16V88H32V64Zm0,128H32V104H224v88Zm-16-24a8,8,0,0,1-8,8H168a8,8,0,0,1,0-16h32A8,8,0,0,1,208,168Zm-64,0a8,8,0,0,1-8,8H120a8,8,0,0,1,0-16h16A8,8,0,0,1,144,168Z"/></svg><span aria-hidden="true">05 · </span>Оплата</span><b>Онлайн-оплата и&nbsp;СБП</b><span class="node__e"><i aria-hidden="true"></i>платежи без&nbsp;ручной сверки</span></button></li>
-        <li data-side="r"><button type="button" class="node" aria-pressed="false" aria-controls="sysDetail"><span class="node__k"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24C74.17,24,32,48.6,32,80v96c0,31.4,42.17,56,96,56s96-24.6,96-56V80C224,48.6,181.83,24,128,24Zm80,104c0,9.62-7.88,19.43-21.61,26.92C170.93,163.35,150.19,168,128,168s-42.93-4.65-58.39-13.08C55.88,147.43,48,137.62,48,128V111.36c17.06,15,46.23,24.64,80,24.64s62.94-9.68,80-24.64ZM69.61,53.08C85.07,44.65,105.81,40,128,40s42.93,4.65,58.39,13.08C200.12,60.57,208,70.38,208,80s-7.88,19.43-21.61,26.92C170.93,115.35,150.19,120,128,120s-42.93-4.65-58.39-13.08C55.88,99.43,48,89.62,48,80S55.88,60.57,69.61,53.08ZM186.39,202.92C170.93,211.35,150.19,216,128,216s-42.93-4.65-58.39-13.08C55.88,195.43,48,185.62,48,176V159.36c17.06,15,46.23,24.64,80,24.64s62.94-9.68,80-24.64V176C208,185.62,200.12,195.43,186.39,202.92Z"/></svg><span aria-hidden="true">06 · </span>Учёт</span><b>1С, склад, отчёты</b><span class="node__e"><i aria-hidden="true"></i>остатки и&nbsp;отчёты онлайн</span></button></li>
+<section class="section" id="solutions" aria-labelledby="solTitle"><div class="container">
+  <h2 class="h2c reveal" id="solTitle">Что разрабатываем.</h2>
+  <div class="svc">
+    <article class="st spot reveal"><p class="tag"><span aria-hidden="true">&lt;</span><span class="str">Сайт</span><span aria-hidden="true"> /&gt;</span></p><h3><span class="sr-only">Сайты. </span>Быстрые. Продающие.</h3><p class="ds">Лендинги, сайты компаний и&nbsp;магазины. Заявки сразу в&nbsp;CRM и&nbsp;Telegram.</p>
+      <div class="row"><button type="button" class="link sol__calc" data-base="site" data-add="">Рассчитать<span class="sr-only">: сайт</span></button><span class="pr">60–600&nbsp;тыс.&nbsp;₽</span></div>
+      <div class="media"><div class="scr"><img src="/assets/cases/adervis-ru/home-1440.webp" alt="Главная страница сайта adervis.ru" width="1600" height="1000" loading="lazy"></div></div></article>
+    <article class="st spot reveal" style="--c:rgba(59,130,246,.5)"><p class="tag"><span aria-hidden="true">&lt;</span><span class="fn">Платформа</span><span aria-hidden="true"> /&gt;</span></p><h3><span class="sr-only">Веб-платформы. </span>Под ваш процесс.</h3><p class="ds">Бронь, запись, кабинеты и&nbsp;порталы&nbsp;— когда готовый сервис не&nbsp;подходит.</p>
+      <div class="row"><button type="button" class="link sol__calc" data-base="platform" data-add="cab,pay">Рассчитать<span class="sr-only">: веб-платформу</span></button><span class="pr">300–700&nbsp;тыс.&nbsp;₽</span></div>
+      <div class="media"><div class="scr"><img src="/assets/cases/chp-booking/admin-1440.webp" alt="Кабинет администратора «Чёрного пистолета» с расписанием залов" width="1600" height="1000" loading="lazy"></div></div></article>
+    <article class="st spot reveal" style="--c:rgba(139,92,246,.5)"><p class="tag"><span aria-hidden="true">&lt;</span><span class="kw">CRM</span><span aria-hidden="true"> /&gt;</span></p><h3><span class="sr-only">CRM и учёт. </span>Вместо пяти таблиц.</h3><p class="ds">Сделки, сметы, КП, склад и&nbsp;отчёты в&nbsp;одной системе.</p>
+      <div class="row"><button type="button" class="link sol__calc" data-base="system" data-add="int">Рассчитать<span class="sr-only">: CRM и учёт</span></button><span class="pr">0,5–1,5&nbsp;млн&nbsp;₽</span></div>
+      <div class="media"><div class="scr"><img src="/assets/cases/adervis-crm/deal.webp" alt="Карточка новой сделки в Adervis CRM" width="1280" height="576" loading="lazy"></div></div></article>
+    <article class="st spot reveal"><p class="tag"><span aria-hidden="true">&lt;</span><span class="str">Приложение</span><span aria-hidden="true"> /&gt;</span></p><h3><span class="sr-only">Приложения. </span>Прямо с&nbsp;сайта.</h3><p class="ds">Ставятся на&nbsp;экран телефона, присылают push. Без&nbsp;магазинов и&nbsp;их&nbsp;комиссий.</p>
+      <div class="row"><button type="button" class="link sol__calc" data-base="site" data-add="pwa">Рассчитать<span class="sr-only">: приложение</span></button><span class="pr">от&nbsp;120&nbsp;тыс.&nbsp;₽</span></div>
+      <div class="media"><div class="phone"><img src="/assets/cases/chp-booking/home-390.webp" alt="Приложение брони «Чёрного пистолета» на экране телефона" width="640" height="1385" loading="lazy"></div></div></article>
+  </div>
+  <div class="svc2">
+    <article class="st2 spot reveal"><img src="/assets/3d/link.webp" alt="" width="420" height="269" loading="lazy"><div><h3>Интеграции и&nbsp;ИИ</h3><p>1С, МойСклад, amoCRM, Битрикс24, ЮKassa и&nbsp;СБП. ИИ-помощник берёт рутину на&nbsp;себя.</p></div>
+      <div class="row"><button type="button" class="link sol__calc" data-base="site" data-add="int,ai">Рассчитать<span class="sr-only">: интеграции и ИИ</span></button><span class="pr">от&nbsp;40&nbsp;тыс.&nbsp;₽</span></div></article>
+    <article class="st2 spot reveal"><img src="/assets/3d/server.webp" alt="" width="420" height="381" loading="lazy"><div><h3>Поддержка</h3><p>Доработки, сервер, резервные копии и&nbsp;аналитика после запуска.</p></div>
+      <div class="row"><a class="link" href="#brief">Обсудить<span class="sr-only"> поддержку</span></a><span class="pr">от&nbsp;25&nbsp;тыс.&nbsp;₽/мес</span></div></article>
+  </div>
+</div></section>
+
+<section class="section" id="system" aria-labelledby="sysTitle"><div class="container">
+  <div class="section-head reveal">
+    <h2 id="sysTitle">Одна система.<br><span class="dim">Вместо десятка сервисов.</span></h2>
+    <p class="lead">Каждый модуль решает свою задачу, но все берут данные из&nbsp;одной базы. Нажмите на&nbsp;модуль, чтобы увидеть его связи.</p>
+  </div>
+  <div class="sys" id="sys">
+    <svg class="sys__lines" id="sysLines" aria-hidden="true" focusable="false"></svg>
+    <div class="core glass" id="sysCore">
+      <div class="core__h"><img src="/favicon.svg" alt="" width="34" height="34"><span><b>Ваш бизнес</b><small>единые данные и&nbsp;логика</small></span></div>
+      <ul class="log" id="sysPrinciples" aria-label="Как устроена система">
+        <li>Одна база для&nbsp;всех модулей</li>
+        <li>Модули обмениваются данными сами</li>
+        <li>Вся картина бизнеса&nbsp;— онлайн</li>
+        <li class="now">Растёт по&nbsp;шагам, модуль за&nbsp;модулем</li>
       </ul>
+      <div class="core__detail" id="sysDetail" aria-live="polite"></div>
     </div>
-  </div>
-</section>
-
-<section class="section" id="price" aria-labelledby="priceTitle">
-  <div class="container">
-    <div class="section-head reveal">
-      <p class="kicker">04 · Расчёт</p>
-      <h2 id="priceTitle">Соберите проект. <span class="dim">Цена и&nbsp;срок&nbsp;— сразу.</span></h2>
-    </div>
-    <div class="cfg reveal" id="cfg">
-      <div class="cfg__l">
-        <fieldset class="seg">
-          <legend>Основа проекта</legend>
-          <div class="seg__opts" id="baseOpts"></div>
-        </fieldset>
-        <fieldset class="mods">
-          <legend>Модули <span class="cfg__hint">— включите нужные</span></legend>
-          <div class="mods__head" aria-hidden="true"><span>Модуль</span><span>Стоимость</span><span></span></div>
-          <div id="modList"></div>
-        </fieldset>
-        <noscript><p class="cfg__hint">Расчёт работает с&nbsp;включённым JavaScript. Цены&nbsp;— в&nbsp;разделе «Вопросы».</p></noscript>
-      </div>
-      <div class="cfg__r">
-        <div id="buildResult" aria-atomic="true">
-          <p class="kicker" id="buildCount">Итог</p>
-          <p class="cfg__total" id="buildPrice">от&nbsp;60&nbsp;тыс.&nbsp;₽</p>
-          <p class="cfg__term" id="buildTerm">Срок: от&nbsp;2&nbsp;недель</p>
-        </div>
-        <ul class="cfg__lines" id="buildLines" aria-label="Состав расчёта"></ul>
-        <p class="cfg__note">Ориентир по&nbsp;нашим проектам. Точную цену фиксируем в&nbsp;договоре на&nbsp;каждый этап.</p>
-        <button class="btn btn--gold" id="buildSend" type="button">Добавить расчёт в&nbsp;заявку</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section section--alt" id="cases" aria-labelledby="casesTitle">
-  <div class="container">
-    <div class="section-head reveal">
-      <p class="kicker">05 · Кейсы</p>
-      <h2 id="casesTitle">Кейсы. <span class="dim">Красиво снаружи, чисто внутри.</span></h2>
-      <p class="lead">Наведите на&nbsp;экран проекта или нажмите «Рентген»&nbsp;— увидите упрощённый кусок логики, которая работает под&nbsp;дизайном.</p>
-    </div>
-    <div class="cases">
-      <article class="case reveal">
-        <div class="xray">
-          <img src="/assets/cases/chp-booking/home-1440.webp" alt="Главный экран сайта «Чёрный пистолет»: название, адрес, кнопка «Забронировать зал»" width="1600" height="1000" loading="lazy">
-<button class="xray__btn" type="button" aria-pressed="false">Рентген<span class="sr-only">: показать код, который работает под экраном «Чёрного пистолета»</span></button>
-<pre class="xray__code" aria-hidden="true"><i>// бронь зала: проверить, создать, уведомить</i>
-<b>async function</b> book(hall, slot, guest) {
-  <b>if</b> (!(<b>await</b> slots.isFree(hall, slot)))
-    <b>throw new</b> Busy(<i>'Зал занят — предложим соседний'</i>)
-  <b>const</b> b = <b>await</b> bookings.create({ hall, slot, guest })
-  <b>await</b> notify.admin(<i>`Новая бронь: ${hall.name}`</i>)
-  <b>await</b> push.send(guest, <i>'Бронь подтверждена'</i>)
-  <b>return</b> b
-}</pre>
-        </div>
-        <div class="case__body">
-          <p class="case__facts">2026 · Клиент · Сайт, приложение, кабинет</p>
-          <h3><a href="/cases/chp-booking/">«Чёрный пистолет»</a></h3>
-          <p>Онлайн-бронь залов караоке: бронь в&nbsp;три шага, приложение для&nbsp;гостей и&nbsp;кабинет администратора.</p>
-          <p class="case__num"><b>10</b> залов в&nbsp;одной системе брони</p>
-        </div>
-      </article>
-      <article class="case reveal">
-        <div class="xray">
-          <img src="/assets/cases/adervis-crm/total.webp" alt="Экран Adervis CRM: смета проекта и итог для клиента" width="1280" height="576" loading="lazy">
-<button class="xray__btn" type="button" aria-pressed="false">Рентген<span class="sr-only">: показать код, который работает под экраном Adervis CRM</span></button>
-<pre class="xray__code" aria-hidden="true"><i>// смета → КП → аванс по ссылке</i>
-<b>const</b> total = items.reduce((s, i) =&gt; s + i.price * i.qty, 0)
-<b>const</b> offer = <b>await</b> offers.create({ deal, total })
-<b>const</b> link = payments.link(offer, { advance: 0.5 })
-<b>await</b> deal.moveTo(<i>'КП отправлено'</i>)
-send(client, <i>`Ваше КП: ${link}`</i>)</pre>
-        </div>
-        <div class="case__body">
-          <p class="case__facts">2026 · Свой продукт · Веб-платформа</p>
-          <h3><a href="/cases/adervis-crm/">Adervis CRM</a></h3>
-          <p>Система для&nbsp;продакшн-студий: сделки, сметы, КП и&nbsp;аванс по&nbsp;ссылке, календарь команды.</p>
-          <p class="case__num"><b>1</b> ссылка&nbsp;— клиент утверждает КП и&nbsp;платит аванс</p>
-        </div>
-      </article>
-      <article class="case reveal">
-        <div class="xray">
-          <img src="/assets/cases/adervis-stock/home-1440.webp" alt="Экран входа Adervis Stock и описание сервиса" width="1600" height="1000" loading="lazy">
-<button class="xray__btn" type="button" aria-pressed="false">Рентген<span class="sr-only">: показать код, который работает под экраном Adervis Stock</span></button>
-<pre class="xray__code" aria-hidden="true"><i>// ссылка Envato → оригинал файла</i>
-<b>const</b> item = <b>await</b> envato.resolve(url)
-<b>if</b> (!user.plan.active) <b>return</b> paywall(user)
-<b>const</b> file = <b>await</b> vault.fetch(item.id)
-<b>await</b> downloads.log(user, item)
-<b>return</b> signedUrl(file, { ttl: <i>'15m'</i> })</pre>
-        </div>
-        <div class="case__body">
-          <p class="case__facts">2026 · Свой продукт · Сервис с&nbsp;оплатой</p>
-          <h3><a href="/cases/adervis-stock/">Adervis Stock</a></h3>
-          <p>Видео, шаблоны и&nbsp;музыка Envato Elements по&nbsp;прямой ссылке, с&nbsp;личным кабинетом и&nbsp;оплатой.</p>
-          <p class="case__num"><b>24/7</b> скачивание без&nbsp;участия менеджера</p>
-        </div>
-      </article>
-      <article class="case reveal">
-        <div class="xray">
-          <img src="/assets/cases/adervis-ru/design-1440.webp" alt="Страница «Дизайн» на adervis.ru: заголовок и макеты фирменного стиля" width="1600" height="1000" loading="lazy">
-<button class="xray__btn" type="button" aria-pressed="false">Рентген<span class="sr-only">: показать код, который работает под экраном adervis.ru</span></button>
-<pre class="xray__code" aria-hidden="true"><i>// заявка → менеджеру в Telegram + копия в CRM</i>
-<b>const</b> lead = { name, contact, page, utm, lastCase }
-<b>await</b> telegram.send(MANAGER, format(lead))
-<b>await</b> hub.leads.insert(lead)
-metrika.reachGoal(<i>'brief_sent'</i>)</pre>
-        </div>
-        <div class="case__body">
-          <p class="case__facts">2026 · Свой проект · Сайт</p>
-          <h3><a href="/cases/adervis-ru/">Сайт adervis.ru</a></h3>
-          <p>Сайт продакшн-студии: четыре направления со&nbsp;своими цветами, кейсы, заявки сразу в&nbsp;Telegram и&nbsp;CRM.</p>
-          <p class="case__num"><b>30</b> страниц, 4&nbsp;направления</p>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="process" aria-labelledby="processTitle">
-  <div class="container">
-    <div class="section-head reveal">
-      <p class="kicker">06 · Процесс</p>
-      <h2 id="processTitle">Первая неделя. <span class="dim">По&nbsp;дням.</span></h2>
-      <p class="lead">Через пять рабочих дней после заявки у&nbsp;вас прототип, точная цена и&nbsp;срок.</p>
-    </div>
-    <ol class="days">
-      <li class="day reveal"><span class="day__ic"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,82.87,40a.61.61,0,0,0,0,.12l21,47L83.2,111.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,8.44,8.44,0,0,0,.74-.56L168.89,152l47,21.05h0s.08,0,.11,0A40.21,40.21,0,0,1,176,208Z"/></svg></span><span class="day__n">День 1</span><b>Созвон</b><span>30–60 минут: задача, сроки, бюджет, что считать результатом.</span></li>
-      <li class="day reveal"><span class="day__ic"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M88,24V16a8,8,0,0,1,16,0v8a8,8,0,0,1-16,0ZM16,104h8a8,8,0,0,0,0-16H16a8,8,0,0,0,0,16ZM124.42,39.16a8,8,0,0,0,10.74-3.58l8-16a8,8,0,0,0-14.31-7.16l-8,16A8,8,0,0,0,124.42,39.16Zm-96,81.69-16,8a8,8,0,0,0,7.16,14.31l16-8a8,8,0,1,0-7.16-14.31ZM219.31,184a16,16,0,0,1,0,22.63l-12.68,12.68a16,16,0,0,1-22.63,0L132.7,168,115,214.09c0,.1-.08.21-.13.32a15.83,15.83,0,0,1-14.6,9.59l-.79,0a15.83,15.83,0,0,1-14.41-11L32.8,52.92A16,16,0,0,1,52.92,32.8L213,85.07a16,16,0,0,1,1.41,29.8l-.32.13L168,132.69ZM208,195.31,156.69,144h0a16,16,0,0,1,4.93-26l.32-.14,45.95-17.64L48,48l52.2,159.86,17.65-46c0-.11.08-.22.13-.33a16,16,0,0,1,11.69-9.34,16.72,16.72,0,0,1,3-.28,16,16,0,0,1,11.3,4.69L195.31,208Z"/></svg></span><span class="day__n">Дни 2–3</span><b>Прототип</b><span>Главные экраны и&nbsp;сценарии: что видит клиент, что делает сотрудник.</span></li>
-      <li class="day day--hot reveal"><span class="day__ic"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M225.86,102.82c-3.77-3.94-7.67-8-9.14-11.57-1.36-3.27-1.44-8.69-1.52-13.94-.15-9.76-.31-20.82-8-28.51s-18.75-7.85-28.51-8c-5.25-.08-10.67-.16-13.94-1.52-3.56-1.47-7.63-5.37-11.57-9.14C146.28,23.51,138.44,16,128,16s-18.27,7.51-25.18,14.14c-3.94,3.77-8,7.67-11.57,9.14C88,40.64,82.56,40.72,77.31,40.8c-9.76.15-20.82.31-28.51,8S41,67.55,40.8,77.31c-.08,5.25-.16,10.67-1.52,13.94-1.47,3.56-5.37,7.63-9.14,11.57C23.51,109.72,16,117.56,16,128s7.51,18.27,14.14,25.18c3.77,3.94,7.67,8,9.14,11.57,1.36,3.27,1.44,8.69,1.52,13.94.15,9.76.31,20.82,8,28.51s18.75,7.85,28.51,8c5.25.08,10.67.16,13.94,1.52,3.56,1.47,7.63,5.37,11.57,9.14C109.72,232.49,117.56,240,128,240s18.27-7.51,25.18-14.14c3.94-3.77,8-7.67,11.57-9.14,3.27-1.36,8.69-1.44,13.94-1.52,9.76-.15,20.82-.31,28.51-8s7.85-18.75,8-28.51c.08-5.25.16-10.67,1.52-13.94,1.47-3.56,5.37-7.63,9.14-11.57C232.49,146.28,240,138.44,240,128S232.49,109.73,225.86,102.82Zm-11.55,39.29c-4.79,5-9.75,10.17-12.38,16.52-2.52,6.1-2.63,13.07-2.73,19.82-.1,7-.21,14.33-3.32,17.43s-10.39,3.22-17.43,3.32c-6.75.1-13.72.21-19.82,2.73-6.35,2.63-11.52,7.59-16.52,12.38S132,224,128,224s-9.15-4.92-14.11-9.69-10.17-9.75-16.52-12.38c-6.1-2.52-13.07-2.63-19.82-2.73-7-.1-14.33-.21-17.43-3.32s-3.22-10.39-3.32-17.43c-.1-6.75-.21-13.72-2.73-19.82-2.63-6.35-7.59-11.52-12.38-16.52S32,132,32,128s4.92-9.15,9.69-14.11,9.75-10.17,12.38-16.52c2.52-6.1,2.63-13.07,2.73-19.82.1-7,.21-14.33,3.32-17.43S70.51,56.9,77.55,56.8c6.75-.1,13.72-.21,19.82-2.73,6.35-2.63,11.52-7.59,16.52-12.38S124,32,128,32s9.15,4.92,14.11,9.69,10.17,9.75,16.52,12.38c6.1,2.52,13.07,2.63,19.82,2.73,7,.1,14.33.21,17.43,3.32s3.22,10.39,3.32,17.43c.1,6.75.21,13.72,2.73,19.82,2.63,6.35,7.59,11.52,12.38,16.52S224,124,224,128,219.08,137.15,214.31,142.11ZM173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34Z"/></svg></span><span class="day__n">День 5</span><b>Цена и&nbsp;договор</b><span>Точная цена и&nbsp;срок первого этапа, договор.</span></li>
-    </ol>
-    <ol class="next reveal" aria-label="Что дальше">
-      <li><b>Дизайн</b><span>в&nbsp;вашем стиле, сразу для&nbsp;телефона</span></li>
-      <li><b>Разработка</b><span>рабочая версия по&nbsp;ссылке каждую неделю</span></li>
-      <li><b>Запуск</b><span>сервер, домен, перенос данных, памятка</span></li>
-      <li><b>Поддержка</b><span>доработки и&nbsp;присмотр за&nbsp;сервером</span></li>
-    </ol>
-  </div>
-</section>
-
-<section class="section section--alt" id="guarantees" aria-labelledby="guarTitle">
-  <div class="container">
-    <div class="section-head reveal">
-      <p class="kicker">07 · Гарантии</p>
-      <h2 id="guarTitle">Гарантии. <span class="dim">Записаны в&nbsp;договоре.</span></h2>
-    </div>
-    <div class="guar">
-      <div class="guar__item reveal"><span class="guar__ic"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg></span><b>Код и&nbsp;права ваши</b><span>Исходный код, домен и&nbsp;доступы остаются у&nbsp;вас. Можно уйти к&nbsp;другому подрядчику без&nbsp;потерь.</span></div>
-      <div class="guar__item reveal"><span class="guar__ic"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,112a28,28,0,0,0-8,54.83V184a8,8,0,0,0,16,0V166.83A28,28,0,0,0,128,112Zm0,40a12,12,0,1,1,12-12A12,12,0,0,1,128,152Zm80-72H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z"/></svg></span><b>Цена этапа фиксирована</b><span>Договорились о&nbsp;составе этапа&nbsp;— цена не&nbsp;растёт по&nbsp;ходу работы.</span></div>
-      <div class="guar__item reveal"><span class="guar__ic"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M232,64a32,32,0,1,0-40,31v17a8,8,0,0,1-8,8H96a23.84,23.84,0,0,0-8,1.38V95a32,32,0,1,0-16,0v66a32,32,0,1,0,16,0V144a8,8,0,0,1,8-8h88a24,24,0,0,0,24-24V95A32.06,32.06,0,0,0,232,64ZM64,64A16,16,0,1,1,80,80,16,16,0,0,1,64,64ZM96,192a16,16,0,1,1-16-16A16,16,0,0,1,96,192ZM200,80a16,16,0,1,1,16-16A16,16,0,0,1,200,80Z"/></svg></span><b>Видно, что происходит</b><span>Каждую неделю&nbsp;— рабочая версия по&nbsp;ссылке. Можно нажимать и&nbsp;сразу давать правки.</span></div>
-      <div class="guar__item reveal"><span class="guar__ic"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></svg></span><b>Не&nbsp;пропадаем после запуска</b><span>Исправляем ошибки, следим за&nbsp;сервером, дорабатываем по&nbsp;тарифу поддержки.</span></div>
-    </div>
-    <ul class="badges reveal">
-      <li>Серверы в&nbsp;России для&nbsp;проектов клиентов</li>
-      <li>Данные по&nbsp;152-ФЗ</li>
-      <li>Автотесты перед выкладкой</li>
-      <li>Проверка доступности WCAG&nbsp;2.2</li>
+    <ul class="sys__nodes" aria-label="Модули системы: нажмите, чтобы увидеть связи">
+      <li data-side="l"><button type="button" class="node" aria-pressed="false" aria-controls="sysDetail"><span class="node__k"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V88H40V56Zm0,144H40V104H216v96Z"/></svg><span aria-hidden="true">01 · </span>Сайт</span><b>Сайт и&nbsp;лендинги</b><span class="node__e"><i aria-hidden="true"></i>привлекает и&nbsp;принимает заявки</span></button></li>
+      <li data-side="l"><button type="button" class="node" aria-pressed="false" aria-controls="sysDetail"><span class="node__k"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M176,16H80A24,24,0,0,0,56,40V216a24,24,0,0,0,24,24h96a24,24,0,0,0,24-24V40A24,24,0,0,0,176,16ZM72,64H184V192H72Zm8-32h96a8,8,0,0,1,8,8v8H72V40A8,8,0,0,1,80,32Zm96,192H80a8,8,0,0,1-8-8v-8H184v8A8,8,0,0,1,176,224Z"/></svg><span aria-hidden="true">02 · </span>Приложение</span><b>Приложение для&nbsp;телефона</b><span class="node__e"><i aria-hidden="true"></i>уведомления и&nbsp;повторные продажи</span></button></li>
+      <li data-side="l"><button type="button" class="node" aria-pressed="false" aria-controls="sysDetail"><span class="node__k"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,112a28,28,0,0,0-8,54.83V184a8,8,0,0,0,16,0V166.83A28,28,0,0,0,128,112Zm0,40a12,12,0,1,1,12-12A12,12,0,0,1,128,152Zm80-72H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z"/></svg><span aria-hidden="true">03 · </span>Кабинет</span><b>Личный кабинет клиента</b><span class="node__e"><i aria-hidden="true"></i>заказы, документы, статусы</span></button></li>
+      <li data-side="r"><button type="button" class="node" aria-pressed="false" aria-controls="sysDetail"><span class="node__k"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M232,64a32,32,0,1,0-40,31v17a8,8,0,0,1-8,8H96a23.84,23.84,0,0,0-8,1.38V95a32,32,0,1,0-16,0v66a32,32,0,1,0,16,0V144a8,8,0,0,1,8-8h88a24,24,0,0,0,24-24V95A32.06,32.06,0,0,0,232,64ZM64,64A16,16,0,1,1,80,80,16,16,0,0,1,64,64ZM96,192a16,16,0,1,1-16-16A16,16,0,0,1,96,192ZM200,80a16,16,0,1,1,16-16A16,16,0,0,1,200,80Z"/></svg><span aria-hidden="true">04 · </span>CRM</span><b>CRM и&nbsp;сделки</b><span class="node__e"><i aria-hidden="true"></i>воронка и&nbsp;контроль продаж</span></button></li>
+      <li data-side="r"><button type="button" class="node" aria-pressed="false" aria-controls="sysDetail"><span class="node__k"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,48H32A16,16,0,0,0,16,64V192a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V64A16,16,0,0,0,224,48Zm0,16V88H32V64Zm0,128H32V104H224v88Zm-16-24a8,8,0,0,1-8,8H168a8,8,0,0,1,0-16h32A8,8,0,0,1,208,168Zm-64,0a8,8,0,0,1-8,8H120a8,8,0,0,1,0-16h16A8,8,0,0,1,144,168Z"/></svg><span aria-hidden="true">05 · </span>Оплата</span><b>Онлайн-оплата и&nbsp;СБП</b><span class="node__e"><i aria-hidden="true"></i>платежи без&nbsp;ручной сверки</span></button></li>
+      <li data-side="r"><button type="button" class="node" aria-pressed="false" aria-controls="sysDetail"><span class="node__k"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24C74.17,24,32,48.6,32,80v96c0,31.4,42.17,56,96,56s96-24.6,96-56V80C224,48.6,181.83,24,128,24Zm80,104c0,9.62-7.88,19.43-21.61,26.92C170.93,163.35,150.19,168,128,168s-42.93-4.65-58.39-13.08C55.88,147.43,48,137.62,48,128V111.36c17.06,15,46.23,24.64,80,24.64s62.94-9.68,80-24.64ZM69.61,53.08C85.07,44.65,105.81,40,128,40s42.93,4.65,58.39,13.08C200.12,60.57,208,70.38,208,80s-7.88,19.43-21.61,26.92C170.93,115.35,150.19,120,128,120s-42.93-4.65-58.39-13.08C55.88,99.43,48,89.62,48,80S55.88,60.57,69.61,53.08ZM186.39,202.92C170.93,211.35,150.19,216,128,216s-42.93-4.65-58.39-13.08C55.88,195.43,48,185.62,48,176V159.36c17.06,15,46.23,24.64,80,24.64s62.94-9.68,80-24.64V176C208,185.62,200.12,195.43,186.39,202.92Z"/></svg><span aria-hidden="true">06 · </span>Учёт</span><b>1С, склад, отчёты</b><span class="node__e"><i aria-hidden="true"></i>остатки и&nbsp;отчёты онлайн</span></button></li>
     </ul>
   </div>
-</section>
+</div></section>
 
-<section class="section" id="faq" aria-labelledby="faqTitle">
-  <div class="container">
-    <div class="section-head reveal">
-      <p class="kicker">08 · Вопросы</p>
-      <h2 id="faqTitle">Про цены и&nbsp;сроки</h2>
-    </div>
-    <dl class="faq">
-      <div class="reveal"><dt>Сколько стоит сайт?</dt><dd>Лендинг&nbsp;— 60–150&nbsp;тыс.&nbsp;₽, сайт компании&nbsp;— 150–350&nbsp;тыс.&nbsp;₽, интернет-магазин&nbsp;— 250–600&nbsp;тыс.&nbsp;₽. Точную цену называем после созвона.</dd></div>
-      <div class="reveal"><dt>А&nbsp;платформа или CRM?</dt><dd>Платформа с&nbsp;бронью, записью или кабинетом&nbsp;— 300–700&nbsp;тыс.&nbsp;₽. CRM, склад или учёт&nbsp;— от&nbsp;500&nbsp;тыс. до&nbsp;1,5&nbsp;млн&nbsp;₽.</dd></div>
-      <div class="reveal"><dt>Можно начать с&nbsp;небольшого?</dt><dd>Да. Делаем первую версию с&nbsp;главным сценарием, остальные блоки добавляем, когда первая часть уже работает.</dd></div>
-      <div class="reveal"><dt>Вы работаете с&nbsp;другими городами?</dt><dd>Да, со&nbsp;всеми. Работаем удалённо: созвоны, показ версий по&nbsp;ссылке. Неважно, где вы и&nbsp;где ваши клиенты.</dd></div>
-      <div class="reveal"><dt>Нужно ли приложение в&nbsp;App Store?</dt><dd>Чаще всего нет: приложение ставится с&nbsp;сайта на&nbsp;экран телефона и&nbsp;присылает уведомления. Если магазин нужен&nbsp;— обсудим.</dd></div>
-      <div class="reveal"><dt>Что нужно от&nbsp;нас для&nbsp;старта?</dt><dd>Пара слов о&nbsp;задаче и&nbsp;контакт. Остальное спросим на&nbsp;созвоне.</dd></div>
-    </dl>
+<section class="section" id="price" aria-labelledby="priceTitle"><div class="container">
+  <h2 class="h2c reveal" id="priceTitle">Какой проект вам подходит?</h2>
+  <div class="cmp">
+    <div class="col reveal"><div class="cmp__ic glass" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#5eead4" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18"/></svg></div><h3>Лендинг</h3><p class="p">60–150&nbsp;тыс.&nbsp;₽</p><p class="tm">2–3 недели</p>
+      <ul><li><b>1&nbsp;страница</b>под рекламу или продукт</li><li><b>Заявки в&nbsp;Telegram</b>и&nbsp;CRM</li><li><b>Оплата</b>по&nbsp;желанию</li><li class="no"><b>Кабинета нет</b>можно добавить позже</li></ul></div>
+    <div class="col reveal"><div class="cmp__ic glass" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#79c0ff" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18M9 8v12"/></svg></div><h3>Сайт компании</h3><p class="p">150–350&nbsp;тыс.&nbsp;₽</p><p class="tm">4–6 недель</p>
+      <ul><li><b>До&nbsp;30&nbsp;страниц</b>услуги, кейсы, блог</li><li><b>Заявки в&nbsp;Telegram</b>и&nbsp;CRM</li><li><b>Оплата</b>по&nbsp;желанию</li><li><b>Кабинет</b>по&nbsp;желанию</li></ul></div>
+    <div class="col reveal"><div class="cmp__ic glass" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#c4a7ff" stroke-width="1.6"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3>Платформа</h3><p class="p">300–700&nbsp;тыс.&nbsp;₽</p><p class="tm">6–10 недель</p>
+      <ul><li><b>Бронь и&nbsp;запись</b>как «Чёрный пистолет»</li><li><b>Кабинет администратора</b>входит</li><li><b>Оплата</b>по&nbsp;желанию</li><li><b>Приложение</b>по&nbsp;желанию</li></ul></div>
+    <div class="col reveal"><div class="cmp__ic glass" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#5eead4" stroke-width="1.6"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>CRM и&nbsp;учёт</h3><p class="p">0,5–1,5&nbsp;млн&nbsp;₽</p><p class="tm">8–16 недель</p>
+      <ul><li><b>Под ваш процесс</b>сделки, склад, отчёты</li><li><b>Связь с&nbsp;1С</b>по&nbsp;желанию</li><li><b>ИИ-помощник</b>по&nbsp;желанию</li><li><b>Запуск по&nbsp;шагам</b>модуль за&nbsp;модулем</li></ul></div>
   </div>
-</section>
 
-<section class="section section--alt" id="brief" aria-labelledby="briefTitle">
-  <div class="container brief">
-    <div class="reveal">
-      <p class="kicker">09 · Заявка</p>
-      <h2 id="briefTitle">Расскажите о&nbsp;задаче</h2>
-      <p class="lead">Ответим в&nbsp;течение рабочего дня и&nbsp;договоримся о&nbsp;созвоне. Если удобнее&nbsp;— напишите напрямую.</p>
-      <ul class="brief__contacts">
-        <li><a href="https://t.me/adervis_manager">@adervis_manager</a><span>Telegram</span></li>
-        <li><a href="tel:+79223018880">+7 922 301-88-80</a><span>Телефон</span></li>
-        <li><a href="mailto:adervis.digital@gmail.com">adervis.digital@gmail.com</a><span>Почта</span></li>
-      </ul>
-    </div>
-    <form class="form reveal" id="briefForm" novalidate>
-      <p class="form__calc" id="calcAdded" role="status"></p>
-      <div class="field">
-        <label for="fName">Как к&nbsp;вам обращаться</label>
-        <input type="text" id="fName" name="name" autocomplete="name" aria-describedby="nameErr calcAdded" required>
-        <p class="field__err" id="nameErr"></p>
-      </div>
-      <div class="field">
-        <label for="fContact">Телефон, Telegram или почта</label>
-        <input type="text" id="fContact" name="contact" autocomplete="off" aria-describedby="contactErr" required>
-        <p class="field__err" id="contactErr"></p>
-      </div>
-      <fieldset class="field">
-        <legend>Что нужно сделать</legend>
-        <div class="choice">
-          <label><input type="radio" name="kind" value="Сайт или лендинг"><span>Сайт или лендинг</span></label>
-          <label><input type="radio" name="kind" value="Веб-платформа"><span>Веб-платформа</span></label>
-          <label><input type="radio" name="kind" value="Приложение для телефона"><span>Приложение для&nbsp;телефона</span></label>
-          <label><input type="radio" name="kind" value="Пока не знаю"><span>Пока не&nbsp;знаю</span></label>
-        </div>
+  <h3 class="cfg-title reveal">Соберите свой проект. <span class="dim">Цена и&nbsp;срок&nbsp;— сразу.</span></h3>
+  <div class="cfg reveal" id="cfg">
+    <div class="cfg__l">
+      <fieldset class="seg">
+        <legend>Основа проекта</legend>
+        <div class="seg__opts" id="baseOpts"></div>
       </fieldset>
-      <div class="field">
-        <label for="fTask">Пара слов о&nbsp;задаче <span class="field__opt">(необязательно)</span></label>
-        <textarea id="fTask" name="task" rows="4"></textarea>
+      <fieldset class="mods">
+        <legend>Модули <span class="cfg__hint">— включите нужные</span></legend>
+        <div class="mods__head" aria-hidden="true"><span>Модуль</span><span>Стоимость</span><span></span></div>
+        <div id="modList"></div>
+      </fieldset>
+      <noscript><p class="cfg__hint">Расчёт работает с&nbsp;включённым JavaScript. Цены&nbsp;— выше и&nbsp;в&nbsp;разделе «Вопросы».</p></noscript>
+    </div>
+    <div class="cfg__r">
+      <div id="buildResult" aria-atomic="true">
+        <p class="cfg__k" id="buildCount">Итог</p>
+        <p class="cfg__total" id="buildPrice">от&nbsp;60&nbsp;тыс.&nbsp;₽</p>
+        <p class="cfg__term" id="buildTerm">Срок: от&nbsp;2&nbsp;недель</p>
       </div>
-      <div class="hp" aria-hidden="true"><label for="fWeb">Не заполняйте это поле</label><input type="text" id="fWeb" name="website" tabindex="-1" autocomplete="off"></div>
-      <div class="field">
-        <label class="agree"><input type="checkbox" name="agree" aria-describedby="agreeErr"><span>Даю <a href="/consent/">согласие на&nbsp;обработку персональных данных</a> и&nbsp;ознакомлен с&nbsp;<a href="/privacy/">политикой</a></span></label>
-        <p class="field__err" id="agreeErr"></p>
-      </div>
-      <button class="btn btn--gold" type="submit">Отправить заявку</button>
-      <p class="form__status" id="briefStatus" role="status" aria-live="polite"></p>
-    </form>
+      <ul class="cfg__lines" id="buildLines" aria-label="Состав расчёта"></ul>
+      <p class="cfg__note">Ориентир по&nbsp;нашим проектам. Точную цену фиксируем в&nbsp;договоре на&nbsp;каждый этап.</p>
+      <button class="btn btn--gold" id="buildSend" type="button">Добавить расчёт в&nbsp;заявку</button>
+    </div>
   </div>
+</div></section>
+
+<section class="section" id="cases" aria-labelledby="casesTitle">
+  <div class="container section-head reveal">
+    <h2 id="casesTitle">Проекты, которые работают каждый&nbsp;день.</h2>
+    <p class="lead">Нажмите «Рентген» или наведите на&nbsp;экран&nbsp;— увидите кусок логики, которая работает под&nbsp;дизайном.</p>
+  </div>
+  <ul class="rail" id="rail" aria-label="Кейсы">
+    <li class="rc spot">
+      <div class="rc__shot"><div class="xray">
+        <img src="/assets/cases/chp-booking/home-1440.webp" alt="Главный экран сайта «Чёрный пистолет»: название, адрес, кнопка «Забронировать зал»" width="1600" height="1000" loading="lazy">
+<button class="xray__btn" type="button" aria-pressed="false">Рентген<span class="sr-only">: показать код, который работает под экраном «Чёрного пистолета»</span></button>
+<pre class="xray__code" aria-hidden="true"><span class="c">// бронь зала: проверить, создать, уведомить</span>
+<span class="k">async function</span> book(hall, slot, guest) {
+  <span class="k">if</span> (!(<span class="k">await</span> slots.isFree(hall, slot)))
+    <span class="k">throw new</span> Busy(<span class="s">'Зал занят — предложим соседний'</span>)
+  <span class="k">const</span> b = <span class="k">await</span> bookings.create({ hall, slot, guest })
+  <span class="k">await</span> notify.admin(<span class="s">`Новая бронь: ${hall.name}`</span>)
+  <span class="k">await</span> push.send(guest, <span class="s">'Бронь подтверждена'</span>)
+  <span class="k">return</span> b
+}</pre>
+      </div></div>
+      <div class="rc__bd"><p class="rc__k">2026 · Клиент · сайт, приложение, кабинет</p><h3><a href="/cases/chp-booking/">«Чёрный пистолет»</a></h3><p>Онлайн-бронь залов караоке: бронь в&nbsp;три шага, приложение для&nbsp;гостей и&nbsp;кабинет администратора.</p>
+        <div class="rc__num"><div><b>10</b><span>залов</span></div><div><b>3</b><span>шага до&nbsp;брони</span></div><div><b>43</b><span>автотеста</span></div></div></div>
+    </li>
+    <li class="rc spot" style="--c:rgba(139,92,246,.3)">
+      <div class="rc__shot"><div class="xray">
+        <img src="/assets/cases/adervis-crm/cover.webp" alt="Обложка Adervis CRM: экран сделки и сметы" width="1600" height="1000" loading="lazy">
+<button class="xray__btn" type="button" aria-pressed="false">Рентген<span class="sr-only">: показать код, который работает под экраном Adervis CRM</span></button>
+<pre class="xray__code" aria-hidden="true"><span class="c">// смета → КП → аванс по ссылке</span>
+<span class="k">const</span> total = items.reduce((s, i) =&gt; s + i.price * i.qty, 0)
+<span class="k">const</span> offer = <span class="k">await</span> offers.create({ deal, total })
+<span class="k">const</span> link = payments.link(offer, { advance: 0.5 })
+<span class="k">await</span> deal.moveTo(<span class="s">'КП отправлено'</span>)
+send(client, <span class="s">`Ваше КП: ${link}`</span>)</pre>
+      </div></div>
+      <div class="rc__bd"><p class="rc__k">2026 · Свой продукт · веб-платформа</p><h3><a href="/cases/adervis-crm/">Adervis CRM</a></h3><p>Система для&nbsp;продакшн-студий: сделки, сметы, КП и&nbsp;аванс по&nbsp;ссылке, календарь команды.</p>
+        <div class="rc__num"><div><b>1</b><span>ссылка: КП и&nbsp;аванс</span></div></div></div>
+    </li>
+    <li class="rc spot" style="--c:rgba(59,130,246,.3)">
+      <div class="rc__shot"><div class="xray">
+        <img src="/assets/cases/adervis-stock/home-1440.webp" alt="Экран входа Adervis Stock и описание сервиса" width="1600" height="1000" loading="lazy">
+<button class="xray__btn" type="button" aria-pressed="false">Рентген<span class="sr-only">: показать код, который работает под экраном Adervis Stock</span></button>
+<pre class="xray__code" aria-hidden="true"><span class="c">// ссылка Envato → оригинал файла</span>
+<span class="k">const</span> item = <span class="k">await</span> envato.resolve(url)
+<span class="k">if</span> (!user.plan.active) <span class="k">return</span> paywall(user)
+<span class="k">const</span> file = <span class="k">await</span> vault.fetch(item.id)
+<span class="k">await</span> downloads.log(user, item)
+<span class="k">return</span> signedUrl(file, { ttl: <span class="s">'15m'</span> })</pre>
+      </div></div>
+      <div class="rc__bd"><p class="rc__k">2026 · Свой продукт · сервис с&nbsp;оплатой</p><h3><a href="/cases/adervis-stock/">Adervis Stock</a></h3><p>Видео, шаблоны и&nbsp;музыка Envato Elements по&nbsp;прямой ссылке, с&nbsp;личным кабинетом и&nbsp;оплатой.</p>
+        <div class="rc__num"><div><b>24/7</b><span>скачивание без&nbsp;менеджера</span></div></div></div>
+    </li>
+    <li class="rc spot">
+      <div class="rc__shot"><div class="xray">
+        <img src="/assets/cases/adervis-ru/design-1440.webp" alt="Страница «Дизайн» на adervis.ru: заголовок и макеты фирменного стиля" width="1600" height="1000" loading="lazy">
+<button class="xray__btn" type="button" aria-pressed="false">Рентген<span class="sr-only">: показать код, который работает под экраном adervis.ru</span></button>
+<pre class="xray__code" aria-hidden="true"><span class="c">// заявка → менеджеру в Telegram + копия в CRM</span>
+<span class="k">const</span> lead = { name, contact, page, utm, lastCase }
+<span class="k">await</span> telegram.send(MANAGER, format(lead))
+<span class="k">await</span> hub.leads.insert(lead)
+metrika.reachGoal(<span class="s">'brief_sent'</span>)</pre>
+      </div></div>
+      <div class="rc__bd"><p class="rc__k">2026 · Свой проект · сайт</p><h3><a href="/cases/adervis-ru/">Сайт adervis.ru</a></h3><p>Сайт продакшн-студии: четыре направления со&nbsp;своими цветами, кейсы, заявки сразу в&nbsp;Telegram и&nbsp;CRM.</p>
+        <div class="rc__num"><div><b>30</b><span>страниц</span></div><div><b>4</b><span>направления</span></div></div></div>
+    </li>
+  </ul>
+  <div class="container rnav"><button type="button" id="rPrev" aria-label="Предыдущий кейс" aria-controls="rail">‹</button><button type="button" id="rNext" aria-label="Следующий кейс" aria-controls="rail">›</button></div>
 </section>
+
+<section class="section" id="guarantees" aria-labelledby="guarTitle"><div class="container">
+  <div class="section-head reveal">
+    <h2 id="guarTitle">Надёжность.<br><span class="dim">Встроена.</span></h2>
+    <p class="lead">Каждое обновление проходит одни и&nbsp;те&nbsp;же проверки, прежде чем его увидят ваши клиенты.</p>
+  </div>
+  <div class="rel">
+    <div class="term glass"><div class="term__bar" aria-hidden="true"><i></i><i></i><i></i><span>deploy · production</span></div>
+<pre role="group" aria-label="Проверки перед выкладкой"><span class="q" style="--n:0"><span class="cm">$</span> adervis deploy --prod</span><span class="q" style="--n:1"><span class="ok">✓</span> копия базы сохранена</span><span class="q" style="--n:2"><span class="ok">✓</span> автотесты пройдены</span><span class="q" style="--n:3"><span class="ok">✓</span> экраны 320 · 390 · 1440</span><span class="q" style="--n:4"><span class="ok">✓</span> доступность WCAG 2.2</span><span class="q" style="--n:5"><span class="ok">✓</span> HTTPS · сервер в России</span><span class="q" style="--n:6"><span class="ok">✓</span> опубликовано</span></pre></div>
+    <ul class="guar">
+      <li class="spot"><span class="guar__ic"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg></span><b>Код и&nbsp;права ваши</b><span>Исходный код, домен и&nbsp;доступы остаются у&nbsp;вас. Можно уйти к&nbsp;другому подрядчику без&nbsp;потерь.</span></li>
+      <li class="spot"><span class="guar__ic"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,112a28,28,0,0,0-8,54.83V184a8,8,0,0,0,16,0V166.83A28,28,0,0,0,128,112Zm0,40a12,12,0,1,1,12-12A12,12,0,0,1,128,152Zm80-72H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z"/></svg></span><b>Цена этапа фиксирована</b><span>Договорились о&nbsp;составе этапа&nbsp;— цена не&nbsp;растёт по&nbsp;ходу работы.</span></li>
+      <li class="spot"><span class="guar__ic"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M232,64a32,32,0,1,0-40,31v17a8,8,0,0,1-8,8H96a23.84,23.84,0,0,0-8,1.38V95a32,32,0,1,0-16,0v66a32,32,0,1,0,16,0V144a8,8,0,0,1,8-8h88a24,24,0,0,0,24-24V95A32.06,32.06,0,0,0,232,64ZM64,64A16,16,0,1,1,80,80,16,16,0,0,1,64,64ZM96,192a16,16,0,1,1-16-16A16,16,0,0,1,96,192ZM200,80a16,16,0,1,1,16-16A16,16,0,0,1,200,80Z"/></svg></span><b>Видно, что происходит</b><span>Каждую неделю&nbsp;— рабочая версия по&nbsp;ссылке. Можно нажимать и&nbsp;сразу давать правки.</span></li>
+      <li class="spot"><span class="guar__ic"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></svg></span><b>Не&nbsp;пропадаем после запуска</b><span>Исправляем ошибки, следим за&nbsp;сервером, дорабатываем по&nbsp;тарифу поддержки.</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="section" id="process" aria-labelledby="processTitle"><div class="container">
+  <div class="section-head reveal">
+    <h2 id="processTitle">Как мы работаем.</h2>
+    <p class="lead">Через пять рабочих дней после заявки у&nbsp;вас прототип, точная цена и&nbsp;срок.</p>
+  </div>
+  <div class="flow"><div class="track" aria-hidden="true"><i></i></div>
+    <ol class="steps">
+      <li style="--n:0"><span class="n">День 1</span><b>Созвон</b><span>30–60 минут: задача, сроки, бюджет, что считать результатом.</span><em>→ резюме задачи</em></li>
+      <li style="--n:1"><span class="n">Дни 2–3</span><b>Прототип</b><span>Главные экраны: что видит клиент, что делает сотрудник.</span><em>→ прототип</em></li>
+      <li style="--n:2"><span class="n">День 5</span><b>Цена и&nbsp;договор</b><span>Точная цена и&nbsp;срок первого этапа.</span><em>→ договор</em></li>
+      <li style="--n:3"><span class="n">Каждую неделю</span><b>Разработка</b><span>Рабочая версия по&nbsp;ссылке, правки сразу.</span><em>→ рабочая версия</em></li>
+      <li style="--n:4"><span class="n">Запуск</span><b>Сервер и&nbsp;домен</b><span>Перенос данных, памятка, потом поддержка.</span><em>→ код и&nbsp;доступы</em></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="section" id="faq" aria-labelledby="faqTitle"><div class="container">
+  <h2 class="h2c reveal" id="faqTitle">Вопросы.</h2>
+  <dl class="faq">
+    <div class="reveal"><dt>Сколько стоит сайт?</dt><dd>Лендинг&nbsp;— 60–150&nbsp;тыс.&nbsp;₽, сайт компании&nbsp;— 150–350&nbsp;тыс.&nbsp;₽, интернет-магазин&nbsp;— 250–600&nbsp;тыс.&nbsp;₽. Точную цену называем после созвона.</dd></div>
+    <div class="reveal"><dt>А&nbsp;платформа или CRM?</dt><dd>Платформа с&nbsp;бронью, записью или кабинетом&nbsp;— 300–700&nbsp;тыс.&nbsp;₽. CRM, склад или учёт&nbsp;— от&nbsp;500&nbsp;тыс. до&nbsp;1,5&nbsp;млн&nbsp;₽.</dd></div>
+    <div class="reveal"><dt>Можно начать с&nbsp;небольшого?</dt><dd>Да. Делаем первую версию с&nbsp;главным сценарием, остальные блоки добавляем, когда первая часть уже работает.</dd></div>
+    <div class="reveal"><dt>Вы работаете с&nbsp;другими городами?</dt><dd>Да, со&nbsp;всеми. Работаем удалённо: созвоны, показ версий по&nbsp;ссылке. Неважно, где вы и&nbsp;где ваши клиенты.</dd></div>
+    <div class="reveal"><dt>Нужно ли приложение в&nbsp;App Store?</dt><dd>Чаще всего нет: приложение ставится с&nbsp;сайта на&nbsp;экран телефона и&nbsp;присылает уведомления. Если магазин нужен&nbsp;— обсудим.</dd></div>
+    <div class="reveal"><dt>Что нужно от&nbsp;нас для&nbsp;старта?</dt><dd>Пара слов о&nbsp;задаче и&nbsp;контакт. Остальное спросим на&nbsp;созвоне.</dd></div>
+  </dl>
+</div></section>
+
+<section class="section final" id="brief" aria-labelledby="briefTitle"><div class="container brief">
+  <div class="reveal">
+    <h2 id="briefTitle">Начнём с&nbsp;прототипа.</h2>
+    <p class="lead">Расскажите о&nbsp;задаче&nbsp;— через 5&nbsp;дней покажем первые экраны и&nbsp;назовём точную цену. Ответим в&nbsp;течение рабочего дня.</p>
+    <ul class="brief__pts"><li><b>Прототип за&nbsp;5&nbsp;дней</b>&nbsp;— главные экраны и&nbsp;смета</li><li><b>Цена этапа</b> фиксируется в&nbsp;договоре</li><li><b>Код и&nbsp;доступы</b> остаются у&nbsp;вас</li></ul>
+    <ul class="brief__contacts">
+      <li><a href="https://t.me/adervis_manager">@adervis_manager</a><span>Telegram</span></li>
+      <li><a href="tel:+79223018880">+7 922 301-88-80</a><span>Телефон</span></li>
+      <li><a href="mailto:adervis.digital@gmail.com">adervis.digital@gmail.com</a><span>Почта</span></li>
+    </ul>
+  </div>
+  <form class="form glass reveal" id="briefForm" novalidate>
+    <p class="form__calc" id="calcAdded" role="status"></p>
+    <div class="field">
+      <label for="fName">Как к&nbsp;вам обращаться</label>
+      <input type="text" id="fName" name="name" autocomplete="name" aria-describedby="nameErr calcAdded" required>
+      <p class="field__err" id="nameErr"></p>
+    </div>
+    <div class="field">
+      <label for="fContact">Телефон, Telegram или почта</label>
+      <input type="text" id="fContact" name="contact" autocomplete="off" aria-describedby="contactErr" required>
+      <p class="field__err" id="contactErr"></p>
+    </div>
+    <fieldset class="field">
+      <legend>Что нужно сделать</legend>
+      <div class="choice">
+        <label><input type="radio" name="kind" value="Сайт или лендинг"><span>Сайт или лендинг</span></label>
+        <label><input type="radio" name="kind" value="Веб-платформа"><span>Веб-платформа</span></label>
+        <label><input type="radio" name="kind" value="CRM и учёт"><span>CRM и&nbsp;учёт</span></label>
+        <label><input type="radio" name="kind" value="Приложение для телефона"><span>Приложение</span></label>
+        <label><input type="radio" name="kind" value="Пока не знаю"><span>Пока не&nbsp;знаю</span></label>
+      </div>
+    </fieldset>
+    <div class="field">
+      <label for="fTask">Пара слов о&nbsp;задаче <span class="field__opt">(необязательно)</span></label>
+      <textarea id="fTask" name="task" rows="3"></textarea>
+    </div>
+    <div class="hp" aria-hidden="true"><label for="fWeb">Не заполняйте это поле</label><input type="text" id="fWeb" name="website" tabindex="-1" autocomplete="off"></div>
+    <div class="field">
+      <label class="agree"><input type="checkbox" name="agree" aria-describedby="agreeErr"><span>Даю <a href="/consent/">согласие на&nbsp;обработку персональных данных</a> и&nbsp;ознакомлен с&nbsp;<a href="/privacy/">политикой</a></span></label>
+      <p class="field__err" id="agreeErr"></p>
+    </div>
+    <button class="btn btn--gold" type="submit">Отправить заявку</button>
+    <p class="form__status" id="briefStatus" role="status" aria-live="polite"></p>
+  </form>
+</div></section>
 </main>
 <footer class="site-footer">
   <div class="container">
     <div>
-      <a class="logo" href="/" aria-label="ADERVIS — веб-разработка, на главную"><img src="/assets/brand/logo.svg" alt="" width="100" height="24"></a>
+      <a class="brandname" href="/" aria-label="ADERVIS Web — веб-разработка, на главную">ADERVIS <span>Web</span></a>
       <p style="margin-top:16px;max-width:42ch">Веб-направление ADERVIS: сайты, веб-платформы и приложения. Видео, дизайн, фото и ИИ-контент — на <a href="https://adervis.ru/">adervis.ru</a>.</p>
     </div>
     <nav aria-label="Разделы">
@@ -426,7 +353,7 @@ metrika.reachGoal(<i>'brief_sent'</i>)</pre>
         <li><a href="/#solutions">Решения</a></li>
         <li><a href="/#price">Цены и расчёт</a></li>
         <li><a href="/#cases">Кейсы</a></li>
-        <li><a href="/#process">Процесс</a></li>
+        <li><a href="/#process">Как работаем</a></li>
         <li><a href="/#brief">Обсудить проект</a></li>
       </ul>
     </nav>
@@ -442,8 +369,8 @@ metrika.reachGoal(<i>'brief_sent'</i>)</pre>
     <p class="footer__copy">© 2026 ADERVIS. Работаем удалённо с клиентами из любого города и страны.</p>
   </div>
 </footer>
-<script src="/js/prices.js?v=202612051818" defer></script>
-<script src="/js/home.js?v=202612051818" defer></script>
-<script src="/js/site.js?v=202612051818" defer></script>
+<script src="/js/prices.js?v=202612052209" defer></script>
+<script src="/js/home.js?v=202612052209" defer></script>
+<script src="/js/site.js?v=202612052209" defer></script>
 </body>
 </html>

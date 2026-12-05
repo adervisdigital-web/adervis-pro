@@ -20,47 +20,45 @@ def status(path):
     except Exception as e: return getattr(e, "code", 0)
 
 async def home_checks(b, fails):
-    """Схема системы, конфигуратор, рентген, подвал — на главной, с включённым движением."""
-    for w, h in [(1440, 900), (390, 844)]:
-        ctx = await b.new_context(viewport={"width": w, "height": h}); pg = await ctx.new_page(); pg.set_default_timeout(5000); tag = f"/ главная @{w}"
+    """Первый экран со слоями, плитки, лента кейсов, схема системы, конфигуратор, рентген, подвал — на главной, с включённым движением."""
+    for w, h in [(1440, 900), (1280, 650), (390, 844), (360, 640)]:
+        ctx = await b.new_context(viewport={"width": w, "height": h}); pg = await ctx.new_page(); pg.set_default_timeout(5000); tag = f"/ главная @{w}x{h}"
         errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
-        await pg.goto(BASE + "/", wait_until="load"); await pg.wait_for_timeout(400)
+        await pg.goto(BASE + "/", wait_until="load"); await pg.wait_for_timeout(500)
         def bad(msg): fails.append(f"{tag}: {msg}")
         price = lambda: pg.locator("#buildPrice").inner_text()
         try:
-            await pg.wait_for_timeout(1300)
-            await pg.wait_for_timeout(2400)
-            if await pg.locator("#pSys .l.is-off").count(): bad("строки кода не допечатались")
-            tabs = pg.locator(".win--code [role=tab]")
-            if await tabs.count() != 3: bad("в окне кода не 3 вкладки")
-            else:
-                await tabs.nth(0).focus(); await pg.keyboard.press("ArrowRight")
-                if await tabs.nth(1).get_attribute("aria-selected") != "true" or await pg.locator("#pApi").is_hidden(): bad("вкладки кода не переключаются стрелкой")
-            await pg.locator("#termRun").click(); await pg.wait_for_timeout(2600)
-            if "опубликовано" not in await pg.locator("#termStatus").inner_text(): bad("терминал не сообщает итог")
-            if await pg.locator(".float").count() != 4: bad("нет 3D-объектов на первом экране")
-            hb = await pg.evaluate("() => { const h = document.querySelector('.hero h1').getBoundingClientRect(); return h.height > 0 && h.width > 0; }")
+            hb = await pg.evaluate("() => { const h = document.querySelector('#heroTitle').getBoundingClientRect(); return h.height > 0 && h.bottom < innerHeight; }")
             if not hb: bad("заголовок первого экрана не виден")
+            if await pg.locator("#stack .layer").count() != 3: bad("в первом экране не 3 слоя")
+            if await pg.locator(".caps .cap").count() != 3: bad("не 3 подписи слоёв")
+            # слои в разведённом состоянии не наезжают на подписи и не уходят под меню
+            await pg.evaluate("() => { const ex = document.querySelector('.explode'); scrollTo(0, ex.offsetTop + (ex.offsetHeight - innerHeight) * 0.78); }"); await pg.wait_for_timeout(500)
+            g = await pg.evaluate("""() => { const r = e => e.getBoundingClientRect(); const L = [...document.querySelectorAll('#stack .layer')].map(r); const c = r(document.querySelector('.caps'));
+              const hdr = r(document.querySelector('.site-header')).bottom; return { top: Math.min(...L.map(b => b.top)), bot: Math.max(...L.map(b => b.bottom)), caps: c.top, hdr }; }""")
+            if g["bot"] > g["caps"] + 4: bad(f"слои наезжают на подписи ({round(g['bot'])} > {round(g['caps'])})")
+            if g["top"] < g["hdr"] - 2: bad("верхний слой уходит под меню")
+            await pg.evaluate("scrollTo(0,0)")
+            if await pg.locator("#sq i").count() != 43: bad("в плитке не 43 квадрата")
+            nx = pg.locator("#rNext"); await nx.scroll_into_view_if_needed(); x0 = await pg.evaluate("document.getElementById('rail').scrollLeft")
+            await nx.click(); await pg.wait_for_timeout(700)
+            if await pg.evaluate("document.getElementById('rail').scrollLeft") <= x0: bad("лента кейсов не листается кнопкой")
+            if await pg.locator("#rPrev").get_attribute("aria-disabled") != "false": bad("кнопка «назад» не включилась")
             sysn = pg.locator("#sys button.node")
             if await sysn.count() != 6: bad("в схеме не 6 кнопок-модулей")
             await pg.locator("#sys").scroll_into_view_if_needed(); await pg.wait_for_timeout(300)
-            if w == 1440 and await pg.locator("#sysLines path").count() != 6: bad("в схеме не 6 линий")
+            if w >= 1280 and await pg.locator("#sysLines path").count() != 6: bad("в схеме не 6 линий")
             ov = await pg.evaluate("() => { const n = [...document.querySelectorAll('#sys button.node, #sysCore')].map(e => e.getBoundingClientRect()); for (let i = 0; i < n.length; i++) for (let j = i + 1; j < n.length; j++) { const a = n[i], c = n[j]; if (a.left < c.right - 1 && c.left < a.right - 1 && a.top < c.bottom - 1 && c.top < a.bottom - 1) return true; } return false; }")
             if ov: bad("карточки схемы наезжают друг на друга")
             await sysn.nth(3).click()
             if await sysn.nth(3).get_attribute("aria-pressed") != "true": bad("модуль схемы не выбирается")
             if "воронке" not in await pg.locator("#sysDetail").inner_text(): bad("в ядре не появилось описание модуля")
             if not await pg.locator("#sysPrinciples").is_hidden(): bad("принципы не скрываются при выборе модуля")
-            if w == 1440:
-                ov2 = await pg.evaluate("() => { const c = document.getElementById('sysCore').getBoundingClientRect(); return [...document.querySelectorAll('#sys button.node')].some(e => { const a = e.getBoundingClientRect(); return a.left < c.right - 1 && c.left < a.right - 1 && a.top < c.bottom - 1 && c.top < a.bottom - 1; }); }")
-                if ov2: bad("раскрытое ядро наезжает на модули")
             await sysn.nth(3).click()
             if await pg.locator("#sysPrinciples").is_hidden(): bad("повторное нажатие не возвращает принципы")
             await pg.locator("button.sol__calc[data-base=platform]").click(); await pg.wait_for_timeout(300)
             if not await pg.locator("#baseOpts input[value=platform]").is_checked(): bad("«Рассчитать» не выставил основу")
             await pg.locator("#baseOpts label:has(input[value=site])").click()
-            m = pg.locator(".metrics b").first; await m.scroll_into_view_if_needed(); await pg.wait_for_timeout(1500)
-            if "5" not in await m.inner_text(): bad("цифра в полосе не досчиталась")
             if await pg.locator("#baseOpts input[name=base]").count() != 5: bad("не 5 вариантов основы")
             if not ("270" in await price() and "650" in await price()): bad(f"стартовый расчёт = «{await price()}»")
             await pg.locator("#baseOpts label:has(input[value=landing])").click()
@@ -76,14 +74,21 @@ async def home_checks(b, fails):
             if "Лендинг" not in await pg.locator("#fTask").input_value(): bad("расчёт не попал в заявку")
             if "добавлен" not in await pg.locator("#calcAdded").inner_text(): bad("нет сообщения о переносе расчёта")
             if await pg.evaluate("document.activeElement && document.activeElement.id") != "fName": bad("после переноса фокус не на имени")
+            await pg.locator("#baseOpts label:has(input[value=system])").click(); await pg.locator("#buildSend").click(); await pg.wait_for_timeout(200)
+            if not await pg.locator("#briefForm input[value='CRM и учёт']").is_checked(): bad("для CRM в заявке не выбран тип «CRM и учёт»")
             xb = pg.locator(".xray__btn").first; await xb.scroll_into_view_if_needed(); await xb.click()
             if await xb.get_attribute("aria-pressed") != "true": bad("кнопка «Рентген» не включается")
             if await pg.locator(".xray__code").first.get_attribute("aria-hidden") is not None: bad("включённый рентген скрыт от чтеца")
-            order = await pg.evaluate("() => { const els = ['heroTitle', 'sys', 'baseOpts', 'modList', 'buildSend'].map(i => document.getElementById(i)); return els.every((e, k) => !k || (els[k-1].compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING)); }")
+            order = await pg.evaluate("() => { const els = ['heroTitle', 'sys', 'baseOpts', 'modList', 'buildSend', 'briefForm'].map(i => document.getElementById(i)); return els.every((e, k) => !k || (els[k-1].compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING)); }")
             if not order: bad("порядок в коде не совпадает с экраном")
             if "Пермь" in await pg.locator(".site-footer").inner_text(): bad("в подвале осталась Пермь")
             skip = await pg.evaluate("() => { const l = [...document.querySelectorAll('main h1,main h2,main h3,main h4')].map(h => +h.tagName[1]); return l.some((v, i) => i && v - l[i-1] > 1); }")
             if skip: bad("заголовки перескакивают уровень")
+            if w < 900:
+                await pg.evaluate("scrollTo(0,0)"); mb = pg.locator(".menu-btn"); await mb.click()
+                if not await pg.locator("#nav").is_visible(): bad("мобильное меню не открывается")
+                await pg.keyboard.press("Escape")
+                if await pg.locator("#nav").is_visible(): bad("меню не закрывается по Esc")
         except Exception as e: bad("ошибка проверки: " + str(e)[:160])
         if errs: bad(f"ошибки JS {errs[:2]}")
         await ctx.close()
@@ -129,6 +134,6 @@ async def main():
     srv.shutdown()
     if fails:
         print("ПРОВАЛ:"); [print(" -", f) for f in fails]; sys.exit(1)
-    print("ВСЁ ЗЕЛЁНОЕ:", len(PAGES), "страниц ×", len(WIDTHS), "ширины")
+    print("ВСЁ ЗЕЛЁНОЕ:", len(PAGES), "страниц x", len(WIDTHS), "ширины")
 
 asyncio.run(main())

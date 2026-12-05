@@ -1,77 +1,52 @@
-/* adervis.pro, главная: схема «цифровой системы», конфигуратор проекта, рентген в кейсах. */
+/* adervis.pro, главная: слои первого экрана, плитки, лента кейсов, схема «Одна система», конфигуратор, рентген. */
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
   var NS = 'http://www.w3.org/2000/svg';
 
-  /* ── Окно кода: вкладки system.ts / api.ts / app.ts; строки активной вкладки «набираются» (~2 с) ── */
-  (function codeTabs() {
-    var tabs = [].slice.call(document.querySelectorAll('.win--code [role=tab]'));
-    if (!tabs.length) return;
-    var timers = [];
-    function type(panel) {
-      timers.forEach(clearTimeout); timers = [];
-      var lines = [].slice.call(panel.querySelectorAll('.l'));
-      if (reduce.matches) { lines.forEach(function (l) { l.classList.remove('is-off'); }); return; }
-      lines.forEach(function (l) { l.classList.add('is-off'); });
-      lines.forEach(function (l, i) { timers.push(setTimeout(function () { l.classList.remove('is-off'); }, 250 + i * 200)); });
+  /* ── Первый экран: слои подстраиваются под размер экрана (масштаб --s) ── */
+  (function fit() {
+    var st = document.getElementById('stack');
+    if (!st) return;
+    function run() {
+      var d = innerWidth > 900;
+      st.style.setProperty('--s', Math.min(1, (innerHeight - 54) / (d ? 830 : 800), d ? innerWidth * .5 / 570 : 1).toFixed(3));
     }
-    function select(i, focus) {
-      tabs.forEach(function (t, k) {
-        var on = k === i, panel = document.getElementById(t.getAttribute('aria-controls'));
-        t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; panel.hidden = !on;
-        if (on) type(panel);
-      });
-      if (focus) tabs[i].focus();
-    }
-    tabs.forEach(function (t, i) {
-      t.addEventListener('click', function () { select(i); });
-      t.addEventListener('keydown', function (e) {
-        var k = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
-        if (k === undefined) return; e.preventDefault(); select((k + tabs.length) % tabs.length, true);
-      });
-    });
-    type(document.getElementById(tabs[0].getAttribute('aria-controls')));
+    run(); window.addEventListener('resize', run);
   }());
 
-  /* ── Терминал: «Запустить» — строки публикации появляются по очереди, чтец слышит итог ── */
-  (function terminal() {
-    var btn = document.getElementById('termRun'), out = document.getElementById('termOut'), st = document.getElementById('termStatus');
-    if (!btn || !out) return;
-    var lines = [].slice.call(out.querySelectorAll('.tl'));
-    btn.addEventListener('click', function () {
-      if (btn.getAttribute('aria-disabled') === 'true') return;   // фокус остаётся на кнопке, без disabled
-      btn.setAttribute('aria-disabled', 'true'); st.textContent = '';
-      var step = reduce.matches ? 0 : 450;
-      lines.forEach(function (l) { l.classList.add('is-off'); });
-      lines.forEach(function (l, i) { setTimeout(function () { l.classList.remove('is-off'); }, step ? 300 + i * step : 0); });
-      setTimeout(function () { st.textContent = 'Публикация: тесты пройдены, сервер в России, опубликовано.'; btn.removeAttribute('aria-disabled'); }, step ? 300 + lines.length * step : 200);
-    });
+  /* ── «Главное»: 43 квадрата-теста; полосы недели и квадраты загораются, когда плитка в кадре ── */
+  (function tiles() {
+    var sq = document.getElementById('sq');
+    if (sq) sq.innerHTML = Array.apply(null, Array(43)).map(function (_, i) { return '<i style="--i:' + i + '"></i>'; }).join('');
+    var els = document.querySelectorAll('.io');
+    if (!('IntersectionObserver' in window)) { [].forEach.call(els, function (e) { e.classList.add('on'); }); return; }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }); }, { threshold: .45 });
+    [].forEach.call(els, function (e) { io.observe(e); });
   }());
 
-  /* ── 3D-объекты первого экрана сдвигаются за мышью (глубина data-depth) ── */
-  (function parallax() {
-    var hero = document.querySelector('.hero'), fl = [].slice.call(document.querySelectorAll('.float'));
-    if (!hero || !fl.length || reduce.matches || !fine.matches) return;
-    var raf = 0, mx = 0, my = 0;
-    hero.addEventListener('pointermove', function (e) {
-      var r = hero.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - .5; my = (e.clientY - r.top) / r.height - .5;
-      if (!raf) raf = requestAnimationFrame(function () { raf = 0;
-        fl.forEach(function (f) { var d = +f.getAttribute('data-depth') || 10; f.style.transform = 'translate(' + (mx * d * 2).toFixed(1) + 'px,' + (my * d * 2).toFixed(1) + 'px) rotate(' + (mx * d * .3).toFixed(1) + 'deg)'; });
-      });
-    });
-    hero.addEventListener('pointerleave', function () { fl.forEach(function (f) { f.style.transform = ''; }); });
-  }());
-
-  /* ── Карточки слегка наклоняются под курсором ── */
-  if (fine.matches && !reduce.matches) [].forEach.call(document.querySelectorAll('.case, .day, .guar__item, .node, .tile, .sol__row'), function (el) {
+  /* ── Мягкий свет под курсором на плитках ── */
+  if (fine.matches) [].forEach.call(document.querySelectorAll('.spot'), function (el) {
     el.addEventListener('pointermove', function (e) {
-      var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      var k = el.classList.contains('sol__row') ? 1.2 : 4;
-      el.style.transform = 'perspective(900px) rotateX(' + (-y * k).toFixed(2) + 'deg) rotateY(' + (x * k).toFixed(2) + 'deg)';
+      var r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px');
     });
-    el.addEventListener('pointerleave', function () { el.style.transform = ''; });
   });
+
+  /* ── Лента кейсов: кнопки ‹ › ── */
+  (function rail() {
+    var r = document.getElementById('rail'), pv = document.getElementById('rPrev'), nx = document.getElementById('rNext');
+    if (!r || !pv || !nx) return;
+    function step() { var c = r.querySelector('.rc'); return c ? c.offsetWidth + 20 : 600; }
+    function go(k) { r.scrollBy({ left: k * step(), behavior: reduce.matches ? 'auto' : 'smooth' }); }
+    pv.addEventListener('click', function () { if (pv.getAttribute('aria-disabled') !== 'true') go(-1); });
+    nx.addEventListener('click', function () { if (nx.getAttribute('aria-disabled') !== 'true') go(1); });
+    function upd() {
+      pv.setAttribute('aria-disabled', r.scrollLeft < 8 ? 'true' : 'false');
+      nx.setAttribute('aria-disabled', r.scrollLeft > r.scrollWidth - r.clientWidth - 8 ? 'true' : 'false');
+    }
+    r.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
+  }());
 
   /* ── «Одна система»: модули вокруг ядра. Нажатие на модуль подсвечивает его связь и показывает, что он делает ── */
   (function system() {
@@ -164,35 +139,8 @@
         var on = add.indexOf(sw.value) >= 0;
         if (sw.checked !== on) { sw.checked = on; sw.dispatchEvent(new Event('change', { bubbles: true })); }
       });
-      document.getElementById('price').scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth' });
+      document.getElementById('cfg').scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth' });
       base.focus({ preventScroll: true });
-    });
-  });
-
-  /* ── Цифры под первым экраном набегают от нуля, когда видны (чтец слышит итоговое значение) ── */
-  (function countUp() {
-    if (reduce.matches || !('IntersectionObserver' in window)) return;
-    var els = [].filter.call(document.querySelectorAll('.metrics b'), function (b) { return /^\d+(?![\d-])/.test(b.textContent); });
-    els.forEach(function (b) {
-      var full = b.textContent, m = full.match(/^(\d+)(.*)$/);
-      b.innerHTML = '<span aria-hidden="true" class="cu">0' + m[2] + '</span><span class="sr-only">' + full + '</span>';
-      b.setAttribute('data-n', m[1]); b.setAttribute('data-s', m[2]);
-    });
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return; io.unobserve(e.target);
-        var b = e.target, n = +b.getAttribute('data-n'), suf = b.getAttribute('data-s'), cu = b.querySelector('.cu'), t0 = 0;
-        (function step(now) { if (!t0) t0 = now; var k = Math.min((now - t0) / 1200, 1), v = Math.round(n * (1 - Math.pow(1 - k, 3))); cu.textContent = v + suf; if (k < 1) requestAnimationFrame(step); }(performance.now()));
-      });
-    }, { threshold: .6 });
-    els.forEach(function (b) { io.observe(b); });
-  }());
-
-  /* ── Подсветка карточек под курсором ── */
-  if (fine.matches) [].forEach.call(document.querySelectorAll('.case, .day, .sol__row, .guar__item'), function (el) {
-    el.addEventListener('pointermove', function (e) {
-      var r = el.getBoundingClientRect();
-      el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px');
     });
   });
 
@@ -254,7 +202,7 @@
       var line = 'Расчёт с сайта: ' + names + '. Ориентир ' + priceEl.textContent + ', ' + termEl.textContent.replace('Срок: ', '').replace(' · фиксируем в договоре', '') + '.';
       var task = document.getElementById('fTask');
       task.value = (line + '\n' + task.value.replace(/^Расчёт с сайта:.*\n?/, '')).trim();
-      var kind = /^(platform|system)$/.test(state.base) ? 'Веб-платформа' : state.addons.indexOf('pwa') >= 0 ? 'Приложение для телефона' : 'Сайт или лендинг';
+      var kind = state.base === 'system' ? 'CRM и учёт' : state.base === 'platform' ? 'Веб-платформа' : state.addons.indexOf('pwa') >= 0 ? 'Приложение для телефона' : 'Сайт или лендинг';
       var radio = document.querySelector('#briefForm input[name=kind][value="' + kind + '"]');
       if (radio) radio.checked = true;
       var msg = document.getElementById('calcAdded');
