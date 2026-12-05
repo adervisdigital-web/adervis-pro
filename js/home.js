@@ -4,55 +4,15 @@
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
   var NS = 'http://www.w3.org/2000/svg';
 
-  /* ── Архитектура слоями: стопка раскрывается, выноски идут от углов пластин к подписям, наведение подсвечивает слой ── */
-  (function arch() {
-    var root = document.getElementById('arch'), svg = document.getElementById('archLines');
-    if (!root || !svg) return;
-    var plates = [].slice.call(root.querySelectorAll('.plate')), items = [].slice.call(root.querySelectorAll('.arch__list li'));
-    var list = root.querySelector('.arch__list');
-    function hot(i) {
-      plates.forEach(function (p) { p.classList.toggle('is-hot', +p.getAttribute('data-i') === i); });
-    }
-    hot(0);
-    items.forEach(function (li) { li.addEventListener('pointerenter', function () { hot(+li.getAttribute('data-i')); }); });
-    root.addEventListener('pointerleave', function () { hot(0); });
-
-    function layout() {
-      svg.innerHTML = '';
-      if (getComputedStyle(svg).display === 'none' || getComputedStyle(list).display !== 'block') { items.forEach(function (li) { li.style.top = ''; }); return; }
-      var b = root.getBoundingClientRect(), lx = list.getBoundingClientRect().left - b.left;
-      svg.setAttribute('viewBox', '0 0 ' + b.width + ' ' + b.height);
-      var lastTop = -Infinity;
-      items.forEach(function (li) {
-        var p = plates.filter(function (x) { return x.getAttribute('data-i') === li.getAttribute('data-i'); })[0];
-        var pts = [].map.call(p.querySelectorAll('.anc'), function (a) { return a.getBoundingClientRect(); });
-        var r = pts.reduce(function (m, a) { return a.left > m.left ? a : m; });
-        var x = r.left - b.left, y = r.top - b.top;
-        var top = Math.max(y - 10, lastTop + li.offsetHeight + 16); lastTop = top;
-        li.style.top = top + 'px';
-        var ty = top + 10, path = document.createElementNS(NS, 'path');
-        path.setAttribute('d', 'M' + (x + 6) + ' ' + y + ' L ' + (lx - 70) + ' ' + y + ' L ' + (lx - 16) + ' ' + ty);
-        svg.appendChild(path);
-        var c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 3);
-        svg.appendChild(c);
-      });
-    }
-    function build() { root.classList.add('is-built'); setTimeout(layout, reduce.matches ? 30 : 1050); }
-    // лёгкий наклон стопки за мышью; выноски перерисовываются вместе с ней
-    var hero = root.closest('.hero'), tr = 0;
-    if (hero && fine.matches && !reduce.matches) {
-      hero.addEventListener('pointermove', function (e) {
-        if (reduce.matches) return;
-        var r = hero.getBoundingClientRect();
-        root.style.setProperty('--tz', (((e.clientX - r.left) / r.width - .5) * 10).toFixed(2) + 'deg');
-        root.style.setProperty('--tx', (((e.clientY - r.top) / r.height - .5) * -8).toFixed(2) + 'deg');
-        if (!tr) tr = requestAnimationFrame(function () { tr = 0; layout(); });
-      });
-      hero.addEventListener('pointerleave', function () { root.style.setProperty('--tz', '0deg'); root.style.setProperty('--tx', '0deg'); setTimeout(layout, 450); });
-    }
-    if (reduce.matches) build(); else requestAnimationFrame(function () { requestAnimationFrame(build); });
-    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(layout, 150); });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(layout, reduce.matches ? 0 : 1100); });
+  /* ── Знак на первом экране: поворот один раз при загрузке (~3 с) и снова при наведении; при «уменьшить движение» — картинка ── */
+  (function heroSign() {
+    var v = document.getElementById('heroSign');
+    if (!v || reduce.matches) return;
+    v.loop = false;
+    var play = function () { try { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} };
+    v.addEventListener('canplay', function once() { v.removeEventListener('canplay', once); v.classList.add('is-ready'); play(); });
+    var hero = v.closest('.hero');
+    if (hero && fine.matches) hero.addEventListener('pointerenter', function () { if (v.paused || v.ended) play(); });
   }());
 
   /* ── «Одна система»: модули вокруг ядра. Нажатие на модуль подсвечивает его связь и показывает, что он делает ── */
