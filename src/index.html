@@ -61,7 +61,7 @@ await deploy({ server: 'ru', https: true })</pre>
         </div></div>
       <div class="win win--term glass">
         <div class="win__bar"><span class="win__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win__url">терминал</span>
-          <button class="term__run" type="button" id="termRun"><!--i:terminal-window--> Запустить</button></div>
+          <button class="term__run" type="button" id="termRun"><!--i:terminal-window--> Запустить<span class="sr-only"> демо публикации</span></button></div>
 <pre class="term" id="termOut" aria-hidden="true"><span class="tl"><span class="ok">$</span> adervis deploy --prod</span><span class="tl"><span class="ok">✓</span> тесты пройдены</span><span class="tl"><span class="ok">✓</span> сервер в&nbsp;России · HTTPS · копии базы</span><span class="tl"><span class="ok">✓</span> опубликовано</span></pre>
         <p class="sr-only" id="termStatus" role="status"></p>
       </div>
@@ -144,12 +144,12 @@ await deploy({ server: 'ru', https: true })</pre>
         <div class="core__detail" id="sysDetail" aria-live="polite"></div>
       </div>
       <ul class="sys__nodes" aria-label="Модули системы: нажмите, чтобы увидеть связи">
-        <li data-side="l"><button type="button" class="node" aria-pressed="false" aria-controls="sysDetail"><span class="node__k" aria-hidden="true"><!--i:browser-->01 · Сайт</span><b>Сайт и&nbsp;лендинги</b><span class="node__e"><i aria-hidden="true"></i>привлекает и&nbsp;принимает заявки</span></button></li>
-        <li data-side="l"><button type="button" class="node" aria-pressed="false" aria-controls="sysDetail"><span class="node__k" aria-hidden="true"><!--i:device-mobile-->02 · Приложение</span><b>Приложение для&nbsp;телефона</b><span class="node__e"><i aria-hidden="true"></i>уведомления и&nbsp;повторные продажи</span></button></li>
-        <li data-side="l"><button type="button" class="node" aria-pressed="false" aria-controls="sysDetail"><span class="node__k" aria-hidden="true"><!--i:lock-key-->03 · Кабинет</span><b>Личный кабинет клиента</b><span class="node__e"><i aria-hidden="true"></i>заказы, документы, статусы</span></button></li>
-        <li data-side="r"><button type="button" class="node" aria-pressed="false" aria-controls="sysDetail"><span class="node__k" aria-hidden="true"><!--i:git-branch-->04 · CRM</span><b>CRM и&nbsp;сделки</b><span class="node__e"><i aria-hidden="true"></i>воронка и&nbsp;контроль продаж</span></button></li>
-        <li data-side="r"><button type="button" class="node" aria-pressed="false" aria-controls="sysDetail"><span class="node__k" aria-hidden="true"><!--i:credit-card-->05 · Оплата</span><b>Онлайн-оплата и&nbsp;СБП</b><span class="node__e"><i aria-hidden="true"></i>платежи без&nbsp;ручной сверки</span></button></li>
-        <li data-side="r"><button type="button" class="node" aria-pressed="false" aria-controls="sysDetail"><span class="node__k" aria-hidden="true"><!--i:database-->06 · Учёт</span><b>1С, склад, отчёты</b><span class="node__e"><i aria-hidden="true"></i>остатки и&nbsp;отчёты онлайн</span></button></li>
+        <li data-side="l"><button type="button" class="node" aria-pressed="false" aria-controls="sysDetail"><span class="node__k"><!--i:browser--><span aria-hidden="true">01 · </span>Сайт</span><b>Сайт и&nbsp;лендинги</b><span class="node__e"><i aria-hidden="true"></i>привлекает и&nbsp;принимает заявки</span></button></li>
+        <li data-side="l"><button type="button" class="node" aria-pressed="false" aria-controls="sysDetail"><span class="node__k"><!--i:device-mobile--><span aria-hidden="true">02 · </span>Приложение</span><b>Приложение для&nbsp;телефона</b><span class="node__e"><i aria-hidden="true"></i>уведомления и&nbsp;повторные продажи</span></button></li>
+        <li data-side="l"><button type="button" class="node" aria-pressed="false" aria-controls="sysDetail"><span class="node__k"><!--i:lock-key--><span aria-hidden="true">03 · </span>Кабинет</span><b>Личный кабинет клиента</b><span class="node__e"><i aria-hidden="true"></i>заказы, документы, статусы</span></button></li>
+        <li data-side="r"><button type="button" class="node" aria-pressed="false" aria-controls="sysDetail"><span class="node__k"><!--i:git-branch--><span aria-hidden="true">04 · </span>CRM</span><b>CRM и&nbsp;сделки</b><span class="node__e"><i aria-hidden="true"></i>воронка и&nbsp;контроль продаж</span></button></li>
+        <li data-side="r"><button type="button" class="node" aria-pressed="false" aria-controls="sysDetail"><span class="node__k"><!--i:credit-card--><span aria-hidden="true">05 · </span>Оплата</span><b>Онлайн-оплата и&nbsp;СБП</b><span class="node__e"><i aria-hidden="true"></i>платежи без&nbsp;ручной сверки</span></button></li>
+        <li data-side="r"><button type="button" class="node" aria-pressed="false" aria-controls="sysDetail"><span class="node__k"><!--i:database--><span aria-hidden="true">06 · </span>Учёт</span><b>1С, склад, отчёты</b><span class="node__e"><i aria-hidden="true"></i>остатки и&nbsp;отчёты онлайн</span></button></li>
       </ul>
     </div>
   </div>

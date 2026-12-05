@@ -40,10 +40,12 @@
     if (!btn || !out) return;
     var lines = [].slice.call(out.querySelectorAll('.tl'));
     btn.addEventListener('click', function () {
-      btn.disabled = true; st.textContent = '';
+      if (btn.getAttribute('aria-disabled') === 'true') return;   // фокус остаётся на кнопке, без disabled
+      btn.setAttribute('aria-disabled', 'true'); st.textContent = '';
+      var step = reduce.matches ? 0 : 450;
       lines.forEach(function (l) { l.classList.add('is-off'); });
-      lines.forEach(function (l, i) { setTimeout(function () { l.classList.remove('is-off'); }, reduce.matches ? 0 : 300 + i * 450); });
-      setTimeout(function () { st.textContent = 'Публикация: тесты пройдены, сервер в России, опубликовано.'; btn.disabled = false; btn.focus(); }, reduce.matches ? 0 : 300 + lines.length * 450);
+      lines.forEach(function (l, i) { setTimeout(function () { l.classList.remove('is-off'); }, step ? 300 + i * step : 0); });
+      setTimeout(function () { st.textContent = 'Публикация: тесты пройдены, сервер в России, опубликовано.'; btn.removeAttribute('aria-disabled'); }, step ? 300 + lines.length * step : 200);
     });
   }());
 
