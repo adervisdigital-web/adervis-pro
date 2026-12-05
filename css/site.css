@@ -99,7 +99,7 @@ h1 .dim, h2 .dim { color: var(--dim2); }
 @media (max-width: 959px) { .hero__media { max-width: 360px; margin-top: -8px; } }
 @media (max-width: 520px) { .hero h1 { text-wrap: balance; } }
 .stack-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 34px; margin: clamp(40px, 5vw, 72px) 0 0; padding-top: 28px; border-top: 1px solid var(--line);
-  color: #7d7d7d; font: 500 16px/1.2 var(--ui); letter-spacing: -.01em; }
+  color: #858585; font: 500 16px/1.2 var(--ui); letter-spacing: -.01em; }
 .stack-row span { white-space: nowrap; }
 .stack-row .stack-row__l { flex-basis: 100%; font: 400 12.5px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--dim); }
 @media (min-width: 1100px) { .stack-row .stack-row__l { flex-basis: auto; margin-right: 6px; } }
@@ -392,8 +392,8 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
 
 /* ── Слой Resend: чёрный, тонкие рамки, светящаяся верхняя грань у карточек, заголовки разделов по центру ── */
 body { background: #000; }
-.site-header { background: rgba(0, 0, 0, .7); border-bottom-color: var(--line); }
-.nav a { color: #a1a1a1; font-size: 14.5px; }
+.site-header { background: rgba(0, 0, 0, .86); border-bottom-color: var(--line); }
+@media (min-width: 901px) { .nav a { color: #a1a1a1; font-size: 14.5px; } }
 .nav .btn { background: #ededed; color: #000; border-color: #ededed; }
 .btn { border-radius: 10px; min-height: 46px; font-weight: 500; }
 .btn--gold { background: #ededed; color: #000; }
@@ -420,7 +420,12 @@ h2 .dim { color: transparent; display: inline; }
 .metrics b { font-family: var(--ui); font-weight: 400; letter-spacing: -.04em; font-size: clamp(30px, 3.2vw, 44px); }
 .sol__price, .sol .sol__price { color: #d4d4d4; }
 .day--hot { border-color: rgba(246, 189, 58, .6); box-shadow: inset 0 1px 0 rgba(246, 189, 58, .4); }
-.field input[type=text], .field input[type=tel], .field textarea { background: #000; border-color: #5c5c5c; }
+.field input[type=text], .field input[type=tel], .field textarea { background: #000; border-color: #666; }
+.hero h1::selection, .hero h1 .dim::selection, h2::selection, h2 .dim::selection { color: #000; background: #ededed; -webkit-text-fill-color: #000; }
+@media (forced-colors: active) {
+  .hero h1, .hero h1 .dim, h2, h2 .dim { background: none; color: CanvasText; -webkit-text-fill-color: CanvasText; }
+  .btn { border-color: ButtonText; }
+}
 
 /* Появление при прокрутке — только если человек не просил «уменьшить движение» */
 .reveal { opacity: 1; transform: none; }
