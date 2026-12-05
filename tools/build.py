@@ -28,6 +28,7 @@ HEAD = """<!doctype html>
 <link rel="stylesheet" href="/css/site.css?v={ver}">
 {robots}</head>
 <body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <a class="skip" href="#main">Перейти к содержимому</a>
 <header class="site-header">
   <div class="container">

@@ -4,15 +4,13 @@
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
   var NS = 'http://www.w3.org/2000/svg';
 
-  /* ── Знак на первом экране: поворот один раз при загрузке (~3 с) и снова при наведении; при «уменьшить движение» — картинка ── */
-  (function heroSign() {
-    var v = document.getElementById('heroSign');
-    if (!v || reduce.matches) return;
-    v.loop = false;
-    var play = function () { try { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} };
-    v.addEventListener('canplay', function once() { v.removeEventListener('canplay', once); v.classList.add('is-ready'); play(); });
-    var hero = v.closest('.hero');
-    if (hero && fine.matches) hero.addEventListener('pointerenter', function () { if (v.paused || v.ended) play(); });
+  /* ── Окно кода на первом экране: строки «набираются» один раз (~2,5 с); при «уменьшить движение» сразу целиком ── */
+  (function typeCode() {
+    var pre = document.getElementById('heroCode');
+    if (!pre || reduce.matches) return;
+    var lines = [].slice.call(pre.querySelectorAll('.l'));
+    lines.forEach(function (l) { l.classList.add('is-off'); });
+    lines.forEach(function (l, i) { setTimeout(function () { l.classList.remove('is-off'); }, 350 + i * 240); });
   }());
 
   /* ── «Одна система»: модули вокруг ядра. Нажатие на модуль подсвечивает его связь и показывает, что он делает ── */

@@ -3,19 +3,59 @@
 <!-- description: Цифровая система бизнеса под ключ: сайты, веб-платформы, CRM, кабинеты и приложения. Прототип за 5 дней, фиксированная цена этапа, расчёт стоимости онлайн. -->
 <!-- scripts: /js/prices.js /js/home.js -->
 <section class="hero" aria-labelledby="heroTitle">
-  <div class="container hero__grid">
-    <div class="hero__text">
-      <p class="kicker">ADERVIS · Разработка для бизнеса</p>
-      <h1 id="heroTitle">Цифровая система<br>бизнеса. <span class="dim">Под&nbsp;ключ.</span></h1>
-      <p class="lead">Сайты, платформы, CRM и&nbsp;приложения, на&nbsp;которых работает компания. Прототип через 5&nbsp;дней, цена фиксируется в&nbsp;договоре.</p>
-      <div class="hero__actions"><a class="btn btn--gold" href="#price">Рассчитать проект</a><a class="btn btn--ghost" href="#cases">Смотреть кейсы <span aria-hidden="true">→</span></a></div>
+  <pre class="codebg" aria-hidden="true">const site = page('/').form('lead').to(crm)
+crm.pipeline(['Заявка', 'КП', 'Аванс', 'В работе'])
+payments.sbp().onPaid(order => onec.sync(order))
+app.pwa({ push: true, offline: true })
+export default createSystem({ site, crm, payments, app })
+router.get('/api/slots', schedule.free)
+db.bookings.create({ hall, slot, guest })
+notify.telegram(manager, lead)
+await deploy({ server: 'ru', https: true })
+const site = page('/').form('lead').to(crm)
+crm.pipeline(['Заявка', 'КП', 'Аванс', 'В работе'])
+payments.sbp().onPaid(order => onec.sync(order))
+app.pwa({ push: true, offline: true })
+export default createSystem({ site, crm, payments, app })
+router.get('/api/slots', schedule.free)
+db.bookings.create({ hall, slot, guest })
+notify.telegram(manager, lead)
+await deploy({ server: 'ru', https: true })
+const site = page('/').form('lead').to(crm)
+crm.pipeline(['Заявка', 'КП', 'Аванс', 'В работе'])
+payments.sbp().onPaid(order => onec.sync(order))
+app.pwa({ push: true, offline: true })
+export default createSystem({ site, crm, payments, app })
+router.get('/api/slots', schedule.free)
+db.bookings.create({ hall, slot, guest })
+notify.telegram(manager, lead)
+await deploy({ server: 'ru', https: true })</pre>
+  <div class="container hero__in">
+    <p class="pill glass"><b>WEB</b>Прототип за&nbsp;5&nbsp;дней&nbsp;— цена фиксируется в&nbsp;договоре</p>
+    <h1 id="heroTitle">Цифровая система вашего бизнеса</h1>
+    <p class="lead">Сайты, платформы, CRM и&nbsp;приложения, которые работают как одно целое. Проектируем, разрабатываем, запускаем и&nbsp;поддерживаем.</p>
+    <div class="hero__actions"><a class="btn btn--gold" href="#price">Рассчитать проект</a><a class="btn btn--ghost glass" href="#cases">Смотреть кейсы <span aria-hidden="true">→</span></a></div>
+    <div class="stage" aria-hidden="true">
+      <div class="win win--code glass"><div class="win__bar"><i></i><i></i><i></i><span class="win__tab">system.ts</span><span>adervis/project</span></div>
+<pre class="code" id="heroCode"><span class="l"><span class="k">import</span> { <span class="p">site</span>, <span class="p">crm</span>, <span class="p">payments</span>, <span class="p">app</span> } <span class="k">from</span> <span class="s">'./modules'</span></span><span class="l"> </span><span class="l"><span class="c">// цифровая система вашего бизнеса</span></span><span class="l"><span class="k">export default</span> <span class="f">createSystem</span>({</span><span class="l">  site:     <span class="f">site</span>(<span class="s">'/'</span>).<span class="f">leadsTo</span>(crm),</span><span class="l">  crm:      <span class="f">crm</span>.<span class="f">pipeline</span>([<span class="s">'Заявка'</span>, <span class="s">'КП'</span>, <span class="s">'Аванс'</span>]),</span><span class="l">  payments: <span class="f">payments</span>.<span class="f">sbp</span>().<span class="f">sync</span>(<span class="s">'1С'</span>),</span><span class="l">  app:      <span class="f">app</span>.<span class="f">pwa</span>({ push: <span class="k">true</span> }),</span><span class="l">})</span></pre></div>
+      <div class="win win--dash glass"><div class="win__bar"><i></i><i></i><i></i><span class="win__tab">ваш-бизнес.рф</span><span>панель управления</span></div>
+        <div class="dash">
+          <div class="tile glass tile--big"><span class="tile__k">Выручка · неделя</span><b>Всё в&nbsp;одной системе</b><span>Заявки, оплаты и&nbsp;склад сходятся сами</span><span class="chart"></span></div>
+          <div class="tile glass"><span class="tile__k">Сайт → CRM</span><b>Заявки без ручного ввода</b><span class="prog"><i style="width:72%"></i></span></div>
+          <div class="tile glass"><span class="tile__k">CRM</span><b>Воронка продаж</b><span class="prog"><i style="width:58%"></i></span></div>
+          <div class="tile glass"><span class="tile__k">Оплата</span><b>СБП и&nbsp;карты</b><span class="prog"><i style="width:86%"></i></span></div>
+          <div class="tile glass"><span class="tile__k">Приложение</span><b>Push клиентам</b><span class="prog"><i style="width:44%"></i></span></div>
+        </div></div>
+      <div class="win win--term glass"><div class="win__bar"><i></i><i></i><i></i><span class="win__tab">терминал</span></div>
+<pre class="term"><span class="ok">$</span> adervis deploy --prod
+<span class="ok">✓</span> тесты пройдены
+<span class="ok">✓</span> сервер в&nbsp;России · HTTPS · копии базы
+<span class="ok">✓</span> опубликовано</pre></div>
+      <span class="chip glass chip--1">&lt;Сайт /&gt;</span>
+      <span class="chip glass chip--2">POST /api/lead → 200 OK</span>
+      <span class="chip glass chip--3">PWA · push</span>
+      <span class="chip glass chip--4">1С ⇄ CRM</span>
     </div>
-    <div class="hero__media" aria-hidden="true">
-      <img class="hero__poster" src="/assets/hero/sign-still.webp" alt="" width="1000" height="1000" fetchpriority="high">
-      <video class="hero__video" id="heroSign" muted playsinline preload="auto" poster="/assets/hero/sign-still.webp" width="900" height="900"><source src="/assets/hero/sign-loop.mp4" type="video/mp4"></video>
-    </div>
-  </div>
-  <div class="container">
     <p class="stack-row"><span class="stack-row__l">Связываем с&nbsp;тем, что уже работает:</span> <span>1С</span><span>МойСклад</span><span>Битрикс24</span><span>amoCRM</span><span>ЮKassa</span><span>СБП</span><span>Telegram</span><span>Яндекс Карты</span></p>
   </div>
 </section>
@@ -38,31 +78,31 @@
     <div class="sol">
       <article class="sol__row reveal">
         <p class="sol__n" aria-hidden="true">01</p>
-        <div class="sol__main"><h3>Сайты</h3><p>Быстро открываются на&nbsp;телефоне и&nbsp;приводят заявки в&nbsp;Telegram и&nbsp;CRM.</p></div>
+        <div class="sol__main"><code class="sol__code" aria-hidden="true">site('/').leadsTo(crm)</code><h3>Сайты</h3><p>Быстро открываются на&nbsp;телефоне и&nbsp;приводят заявки в&nbsp;Telegram и&nbsp;CRM.</p></div>
         <ul class="sol__tags"><li>Лендинг</li><li>Сайт компании</li><li>Каталог</li><li>Интернет-магазин</li></ul>
         <div class="sol__side"><p class="sol__price">от&nbsp;60&nbsp;тыс.&nbsp;₽</p><button type="button" class="sol__calc" data-base="site" data-add="">Рассчитать<span class="sr-only">: Сайты</span><span aria-hidden="true">&nbsp;→</span></button></div>
       </article>
       <article class="sol__row reveal">
         <p class="sol__n" aria-hidden="true">02</p>
-        <div class="sol__main"><h3>Веб-платформы</h3><p>Когда готовый сервис не&nbsp;подходит: процессы компании переносятся в&nbsp;систему как есть.</p></div>
+        <div class="sol__main"><code class="sol__code" aria-hidden="true">platform.booking().crm()</code><h3>Веб-платформы</h3><p>Когда готовый сервис не&nbsp;подходит: процессы компании переносятся в&nbsp;систему как есть.</p></div>
         <ul class="sol__tags"><li>Бронь и&nbsp;запись</li><li>CRM</li><li>Склад и&nbsp;учёт</li><li>Кабинет клиента</li><li>Портал партнёров</li></ul>
         <div class="sol__side"><p class="sol__price">от&nbsp;300&nbsp;тыс.&nbsp;₽</p><button type="button" class="sol__calc" data-base="platform" data-add="cab,pay">Рассчитать<span class="sr-only">: Веб-платформы</span><span aria-hidden="true">&nbsp;→</span></button></div>
       </article>
       <article class="sol__row reveal">
         <p class="sol__n" aria-hidden="true">03</p>
-        <div class="sol__main"><h3>Приложения</h3><p>Ставятся с&nbsp;сайта на&nbsp;экран телефона, без&nbsp;магазинов и&nbsp;их&nbsp;комиссий.</p></div>
+        <div class="sol__main"><code class="sol__code" aria-hidden="true">app.pwa({ push: true })</code><h3>Приложения</h3><p>Ставятся с&nbsp;сайта на&nbsp;экран телефона, без&nbsp;магазинов и&nbsp;их&nbsp;комиссий.</p></div>
         <ul class="sol__tags"><li>Приложение с&nbsp;сайта</li><li>Push-уведомления</li><li>Telegram Mini App</li><li>Боты</li></ul>
         <div class="sol__side"><p class="sol__price">от&nbsp;120&nbsp;тыс.&nbsp;₽</p><button type="button" class="sol__calc" data-base="site" data-add="pwa">Рассчитать<span class="sr-only">: Приложения</span><span aria-hidden="true">&nbsp;→</span></button></div>
       </article>
       <article class="sol__row reveal">
         <p class="sol__n" aria-hidden="true">04</p>
-        <div class="sol__main"><h3>Интеграции и&nbsp;ИИ</h3><p>Данные сами ходят между системами, рутину берёт на&nbsp;себя ИИ.</p></div>
+        <div class="sol__main"><code class="sol__code" aria-hidden="true">onec.sync() · ai.assist()</code><h3>Интеграции и&nbsp;ИИ</h3><p>Данные сами ходят между системами, рутину берёт на&nbsp;себя ИИ.</p></div>
         <ul class="sol__tags"><li>1С и&nbsp;МойСклад</li><li>ЮKassa и&nbsp;СБП</li><li>amoCRM, Битрикс24</li><li>ИИ-помощник</li></ul>
         <div class="sol__side"><p class="sol__price">от&nbsp;40&nbsp;тыс.&nbsp;₽</p><button type="button" class="sol__calc" data-base="site" data-add="int,ai">Рассчитать<span class="sr-only">: Интеграции и ИИ</span><span aria-hidden="true">&nbsp;→</span></button></div>
       </article>
       <article class="sol__row reveal">
         <p class="sol__n" aria-hidden="true">05</p>
-        <div class="sol__main"><h3>Поддержка</h3><p>Доработки, сервер, резервные копии, аналитика и&nbsp;продвижение после запуска.</p></div>
+        <div class="sol__main"><code class="sol__code" aria-hidden="true">monitor.uptime() · backup()</code><h3>Поддержка</h3><p>Доработки, сервер, резервные копии, аналитика и&nbsp;продвижение после запуска.</p></div>
         <ul class="sol__tags"><li>Доработки</li><li>Мониторинг</li><li>Резервные копии</li><li>Аналитика</li></ul>
         <div class="sol__side"><p class="sol__price">от&nbsp;25&nbsp;тыс.&nbsp;₽/мес</p><a class="sol__calc" href="#brief">Обсудить<span class="sr-only"> поддержку</span><span aria-hidden="true">&nbsp;→</span></a></div>
       </article>

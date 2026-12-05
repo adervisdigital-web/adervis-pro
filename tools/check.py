@@ -29,8 +29,9 @@ async def home_checks(b, fails):
         price = lambda: pg.locator("#buildPrice").inner_text()
         try:
             await pg.wait_for_timeout(1300)
-            if await pg.locator(".hero__media").get_attribute("aria-hidden") != "true": bad("знак на первом экране не скрыт от чтеца")
-            if await pg.locator("#heroSign").get_attribute("loop") is not None: bad("знак крутится бесконечно (loop)")
+            if await pg.locator(".hero .stage").get_attribute("aria-hidden") != "true": bad("сцена с окнами кода не скрыта от чтеца")
+            await pg.wait_for_timeout(2800)
+            if await pg.locator("#heroCode .l.is-off").count(): bad("строки кода не допечатались")
             hb = await pg.evaluate("() => { const h = document.querySelector('.hero h1').getBoundingClientRect(); return h.height > 0 && h.width > 0; }")
             if not hb: bad("заголовок первого экрана не виден")
             sysn = pg.locator("#sys button.node")
