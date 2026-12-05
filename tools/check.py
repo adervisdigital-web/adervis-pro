@@ -20,7 +20,7 @@ def status(path):
     except Exception as e: return getattr(e, "code", 0)
 
 async def home_checks(b, fails):
-    """Первый экран со слоями, плитки, лента кейсов, схема системы, конфигуратор, рентген, подвал — на главной, с включённым движением."""
+    """Первый экран со слоями, плитки, лента кейсов, схема системы, конфигуратор, кейсы, подвал — на главной, с включённым движением."""
     for w, h in [(1440, 900), (1280, 650), (390, 844), (360, 640)]:
         ctx = await b.new_context(viewport={"width": w, "height": h}); pg = await ctx.new_page(); pg.set_default_timeout(5000); tag = f"/ главная @{w}x{h}"
         errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
@@ -39,7 +39,7 @@ async def home_checks(b, fails):
             if g["bot"] > g["caps"] + 4: bad(f"слои наезжают на подписи ({round(g['bot'])} > {round(g['caps'])})")
             if g["top"] < g["hdr"] - 2: bad("верхний слой уходит под меню")
             await pg.evaluate("scrollTo(0,0)")
-            if await pg.locator("#sq i").count() != 43: bad("в плитке не 43 квадрата")
+            if await pg.locator(".vers li").count() != 4: bad("в плитке не 4 версии")
             nx = pg.locator("#rNext"); await nx.scroll_into_view_if_needed(); x0 = await pg.evaluate("document.getElementById('rail').scrollLeft")
             await nx.click(); await pg.wait_for_timeout(700)
             if await pg.evaluate("document.getElementById('rail').scrollLeft") <= x0: bad("лента кейсов не листается кнопкой")
@@ -76,9 +76,8 @@ async def home_checks(b, fails):
             if await pg.evaluate("document.activeElement && document.activeElement.id") != "fName": bad("после переноса фокус не на имени")
             await pg.locator("#baseOpts label:has(input[value=system])").click(); await pg.locator("#buildSend").click(); await pg.wait_for_timeout(200)
             if not await pg.locator("#briefForm input[value='CRM и учёт']").is_checked(): bad("для CRM в заявке не выбран тип «CRM и учёт»")
-            xb = pg.locator(".xray__btn").first; await xb.scroll_into_view_if_needed(); await xb.click()
-            if await xb.get_attribute("aria-pressed") != "true": bad("кнопка «Рентген» не включается")
-            if await pg.locator(".xray__code").first.get_attribute("aria-hidden") is not None: bad("включённый рентген скрыт от чтеца")
+            if await pg.locator(".rc .rc__ba dt").count() != 8: bad("в кейсах нет «Было/Стало» в каждой карточке")
+            if await pg.locator(".rc h3 a[href^='/cases/']").count() != 4: bad("не у всех кейсов ссылка на страницу")
             order = await pg.evaluate("() => { const els = ['heroTitle', 'sys', 'baseOpts', 'modList', 'buildSend', 'briefForm'].map(i => document.getElementById(i)); return els.every((e, k) => !k || (els[k-1].compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING)); }")
             if not order: bad("порядок в коде не совпадает с экраном")
             if "Пермь" in await pg.locator(".site-footer").inner_text(): bad("в подвале осталась Пермь")

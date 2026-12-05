@@ -1,4 +1,4 @@
-/* adervis.pro, главная: слои первого экрана, плитки, лента кейсов, схема «Одна система», конфигуратор, рентген. */
+/* adervis.pro, главная: слои первого экрана, плитки, лента кейсов, схема «Одна система», конфигуратор. */
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
@@ -15,10 +15,8 @@
     run(); window.addEventListener('resize', run);
   }());
 
-  /* ── «Главное»: 43 квадрата-теста; полосы недели и квадраты загораются, когда плитка в кадре ── */
+  /* ── «Главное»: полосы недели и версии по неделям появляются, когда плитка в кадре ── */
   (function tiles() {
-    var sq = document.getElementById('sq');
-    if (sq) sq.innerHTML = Array.apply(null, Array(43)).map(function (_, i) { return '<i style="--i:' + i + '"></i>'; }).join('');
     var els = document.querySelectorAll('.io');
     if (!('IntersectionObserver' in window)) { [].forEach.call(els, function (e) { e.classList.add('on'); }); return; }
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }); }, { threshold: .45 });
@@ -212,21 +210,4 @@
     });
   }());
 
-  /* ── Рентген: под курсором виден код, кнопкой — показать целиком ── */
-  [].forEach.call(document.querySelectorAll('.xray'), function (x) {
-    var btn = x.querySelector('.xray__btn'), code = x.querySelector('.xray__code');
-    btn.addEventListener('click', function () {
-      var on = btn.getAttribute('aria-pressed') !== 'true';
-      btn.setAttribute('aria-pressed', on ? 'true' : 'false'); x.classList.toggle('is-on', on);
-      code.toggleAttribute('aria-hidden', !on);
-    });
-    x.addEventListener('keydown', function (e) { if (e.key === 'Escape') x.classList.remove('is-hover'); });
-    if (!fine.matches) return;
-    x.addEventListener('pointermove', function (e) {
-      var r = x.getBoundingClientRect();
-      x.style.setProperty('--lx', (e.clientX - r.left) + 'px'); x.style.setProperty('--ly', (e.clientY - r.top) + 'px');
-      x.classList.add('is-hover');
-    });
-    x.addEventListener('pointerleave', function () { x.classList.remove('is-hover'); });
-  });
 }());

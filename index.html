@@ -17,8 +17,8 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/golostext-600-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=202612060216">
-<link rel="stylesheet" href="/css/home.css?v=202612060216">
+<link rel="stylesheet" href="/css/site.css?v=202612060236">
+<link rel="stylesheet" href="/css/home.css?v=202612060236">
 </head>
 <body>
 <a class="skip" href="#main">Перейти к содержимому</a>
@@ -84,7 +84,8 @@
     <div class="t t4 spot io"><div class="t__l"><p><b>Через 5&nbsp;дней после созвона</b> вы увидите, как будет выглядеть ваш сайт, и&nbsp;узнаете точную цену.</p><span class="big str">5 дней</span></div>
       <ol class="wk" aria-label="Неделя до прототипа"><li style="--i:0">Пн<i></i></li><li style="--i:1">Вт<i></i></li><li style="--i:2">Ср<i></i></li><li style="--i:3">Чт<i></i></li><li style="--i:4">Пт<i></i><em>прототип</em></li></ol></div>
     <div class="t t2 spot" style="--c:#3b82f6"><p><b>Цена не&nbsp;вырастет.</b> Сумму за&nbsp;каждый этап записываем в&nbsp;договор&nbsp;— доплат по&nbsp;ходу работы не&nbsp;будет.</p><span class="big">Фикс</span></div>
-    <div class="t t2 spot io" style="--c:#8b5cf6"><p><b>Сайт не&nbsp;сломается после обновления.</b> Перед каждым изменением программа сама проверяет заявки, оплату и&nbsp;запись.</p><div class="sq" id="sq" aria-hidden="true"></div><span class="big">Тесты</span><span class="sm">автоматически, перед каждым обновлением</span></div>
+    <div class="t t2 spot io" style="--c:#8b5cf6"><p><b>Вы видите работу каждую неделю.</b> Присылаем ссылку на&nbsp;свежую версию&nbsp;— открываете с&nbsp;телефона и&nbsp;сразу пишете правки.</p>
+      <ol class="vers" aria-label="Пример: версии по неделям"><li style="--i:0"><span>неделя 1</span>главные экраны</li><li style="--i:1"><span>неделя 2</span>дизайн</li><li style="--i:2"><span>неделя 3</span>заявки и&nbsp;оплата</li><li style="--i:3" class="now"><span>неделя 4</span>запуск</li></ol></div>
     <div class="t t2 spot"><p><b>Сайт полностью ваш.</b> Код, домен и&nbsp;доступы оформлены на&nbsp;вас&nbsp;— можно сменить подрядчика и&nbsp;ничего не&nbsp;потерять.</p><span class="big">100%</span></div>
     <div class="t t2 spot" style="--c:#3b82f6"><p><b>Данные клиентов под защитой.</b> Храним их на&nbsp;серверах в&nbsp;России, как требует закон о&nbsp;персональных данных.</p><span class="big">152-ФЗ</span></div>
   </div>
@@ -185,65 +186,31 @@
 <section class="section" id="cases" aria-labelledby="casesTitle">
   <div class="container section-head reveal">
     <h2 id="casesTitle">Проекты, которые работают каждый&nbsp;день.</h2>
-    <p class="lead">Нажмите «Рентген» или наведите на&nbsp;экран&nbsp;— увидите кусок логики, которая работает под&nbsp;дизайном.</p>
+    <p class="lead">Что было до&nbsp;нас и&nbsp;что стало после. Подробности&nbsp;— на&nbsp;странице каждого проекта.</p>
   </div>
   <ul class="rail" id="rail" aria-label="Кейсы">
     <li class="rc spot">
-      <div class="rc__shot"><div class="xray">
-        <img src="/assets/cases/chp-booking/home-1440.webp" alt="Главный экран сайта «Чёрный пистолет»: название, адрес, кнопка «Забронировать зал»" width="1600" height="1000" loading="lazy">
-<button class="xray__btn" type="button" aria-pressed="false">Рентген<span class="sr-only">: показать код, который работает под экраном «Чёрного пистолета»</span></button>
-<pre class="xray__code" aria-hidden="true"><span class="c">// бронь зала: проверить, создать, уведомить</span>
-<span class="k">async function</span> book(hall, slot, guest) {
-  <span class="k">if</span> (!(<span class="k">await</span> slots.isFree(hall, slot)))
-    <span class="k">throw new</span> Busy(<span class="s">'Зал занят — предложим соседний'</span>)
-  <span class="k">const</span> b = <span class="k">await</span> bookings.create({ hall, slot, guest })
-  <span class="k">await</span> notify.admin(<span class="s">`Новая бронь: ${hall.name}`</span>)
-  <span class="k">await</span> push.send(guest, <span class="s">'Бронь подтверждена'</span>)
-  <span class="k">return</span> b
-}</pre>
-      </div></div>
-      <div class="rc__bd"><p class="rc__k">2026 · Клиент · сайт, приложение, кабинет</p><h3><a href="/cases/chp-booking/">«Чёрный пистолет»</a></h3><p>Онлайн-бронь залов караоке: бронь в&nbsp;три шага, приложение для&nbsp;гостей и&nbsp;кабинет администратора.</p>
-        <div class="rc__num"><div><b>10</b><span>залов</span></div><div><b>3</b><span>шага до&nbsp;брони</span></div><div><b>43</b><span>автотеста</span></div></div></div>
+      <div class="rc__shot"><img src="/assets/cases/chp-booking/home-1440.webp" alt="Главный экран сайта «Чёрный пистолет»: название, адрес, кнопка «Забронировать зал»" width="1600" height="1000" loading="lazy"></div>
+      <div class="rc__bd"><p class="rc__k">Караоке · сайт, приложение, кабинет</p><h3><a href="/cases/chp-booking/">«Чёрный пистолет»</a></h3>
+        <dl class="rc__ba"><div><dt>Было</dt><dd>Брони по&nbsp;телефону и&nbsp;в&nbsp;сообщениях, расписание десяти залов&nbsp;— в&nbsp;таблице.</dd></div><div><dt>Стало</dt><dd>Гость сам бронирует зал на&nbsp;сайте и&nbsp;получает напоминание. Администратор ведёт смену с&nbsp;телефона.</dd></div></dl>
+        <div class="rc__num"><div><b>10</b><span>залов в&nbsp;одной системе</span></div><div><b>2,8&nbsp;с</b><span>загрузка на&nbsp;мобильном</span></div></div></div>
     </li>
     <li class="rc spot" style="--c:rgba(139,92,246,.3)">
-      <div class="rc__shot"><div class="xray">
-        <img src="/assets/cases/adervis-crm/cover.webp" alt="Обложка Adervis CRM: экран сделки и сметы" width="1600" height="1000" loading="lazy">
-<button class="xray__btn" type="button" aria-pressed="false">Рентген<span class="sr-only">: показать код, который работает под экраном Adervis CRM</span></button>
-<pre class="xray__code" aria-hidden="true"><span class="c">// смета → КП → аванс по ссылке</span>
-<span class="k">const</span> total = items.reduce((s, i) =&gt; s + i.price * i.qty, 0)
-<span class="k">const</span> offer = <span class="k">await</span> offers.create({ deal, total })
-<span class="k">const</span> link = payments.link(offer, { advance: 0.5 })
-<span class="k">await</span> deal.moveTo(<span class="s">'КП отправлено'</span>)
-send(client, <span class="s">`Ваше КП: ${link}`</span>)</pre>
-      </div></div>
-      <div class="rc__bd"><p class="rc__k">2026 · Свой продукт · веб-платформа</p><h3><a href="/cases/adervis-crm/">Adervis CRM</a></h3><p>Система для&nbsp;продакшн-студий: сделки, сметы, КП и&nbsp;аванс по&nbsp;ссылке, календарь команды.</p>
-        <div class="rc__num"><div><b>1</b><span>ссылка: КП и&nbsp;аванс</span></div></div></div>
+      <div class="rc__shot"><img src="/assets/cases/adervis-crm/cover.webp" alt="Обложка Adervis CRM: экран сделки и сметы" width="1600" height="1000" loading="lazy"></div>
+      <div class="rc__bd"><p class="rc__k">Свой продукт · CRM для студий</p><h3><a href="/cases/adervis-crm/">Adervis CRM</a></h3>
+        <dl class="rc__ba"><div><dt>Было</dt><dd>Сметы в&nbsp;таблицах, КП файлом в&nbsp;чат, дедлайны в&nbsp;разных календарях.</dd></div><div><dt>Стало</dt><dd>Смета, КП и&nbsp;календарь в&nbsp;одной системе. Клиент утверждает КП и&nbsp;платит аванс по&nbsp;одной ссылке.</dd></div></dl>
+        <div class="rc__num"><div><b>200+</b><span>позиций в&nbsp;каталоге смет</span></div><div><b>1</b><span>ссылка на&nbsp;КП и&nbsp;аванс</span></div></div></div>
     </li>
     <li class="rc spot" style="--c:rgba(59,130,246,.3)">
-      <div class="rc__shot"><div class="xray">
-        <img src="/assets/cases/adervis-stock/home-1440.webp" alt="Экран входа Adervis Stock и описание сервиса" width="1600" height="1000" loading="lazy">
-<button class="xray__btn" type="button" aria-pressed="false">Рентген<span class="sr-only">: показать код, который работает под экраном Adervis Stock</span></button>
-<pre class="xray__code" aria-hidden="true"><span class="c">// ссылка Envato → оригинал файла</span>
-<span class="k">const</span> item = <span class="k">await</span> envato.resolve(url)
-<span class="k">if</span> (!user.plan.active) <span class="k">return</span> paywall(user)
-<span class="k">const</span> file = <span class="k">await</span> vault.fetch(item.id)
-<span class="k">await</span> downloads.log(user, item)
-<span class="k">return</span> signedUrl(file, { ttl: <span class="s">'15m'</span> })</pre>
-      </div></div>
-      <div class="rc__bd"><p class="rc__k">2026 · Свой продукт · сервис с&nbsp;оплатой</p><h3><a href="/cases/adervis-stock/">Adervis Stock</a></h3><p>Видео, шаблоны и&nbsp;музыка Envato Elements по&nbsp;прямой ссылке, с&nbsp;личным кабинетом и&nbsp;оплатой.</p>
+      <div class="rc__shot"><img src="/assets/cases/adervis-stock/home-1440.webp" alt="Экран входа Adervis Stock и описание сервиса" width="1600" height="1000" loading="lazy"></div>
+      <div class="rc__bd"><p class="rc__k">Свой продукт · сервис с&nbsp;оплатой</p><h3><a href="/cases/adervis-stock/">Adervis Stock</a></h3>
+        <dl class="rc__ba"><div><dt>Было</dt><dd>Ради одного файла с&nbsp;Envato приходилось держать свою подписку.</dd></div><div><dt>Стало</dt><dd>Вставляете ссылку&nbsp;— получаете оригинал файла. Оплата картой в&nbsp;кабинете, без&nbsp;менеджера.</dd></div></dl>
         <div class="rc__num"><div><b>24/7</b><span>скачивание без&nbsp;менеджера</span></div></div></div>
     </li>
     <li class="rc spot">
-      <div class="rc__shot"><div class="xray">
-        <img src="/assets/cases/adervis-ru/design-1440.webp" alt="Страница «Дизайн» на adervis.ru: заголовок и макеты фирменного стиля" width="1600" height="1000" loading="lazy">
-<button class="xray__btn" type="button" aria-pressed="false">Рентген<span class="sr-only">: показать код, который работает под экраном adervis.ru</span></button>
-<pre class="xray__code" aria-hidden="true"><span class="c">// заявка → менеджеру в Telegram + копия в CRM</span>
-<span class="k">const</span> lead = { name, contact, page, utm, lastCase }
-<span class="k">await</span> telegram.send(MANAGER, format(lead))
-<span class="k">await</span> hub.leads.insert(lead)
-metrika.reachGoal(<span class="s">'brief_sent'</span>)</pre>
-      </div></div>
-      <div class="rc__bd"><p class="rc__k">2026 · Свой проект · сайт</p><h3><a href="/cases/adervis-ru/">Сайт adervis.ru</a></h3><p>Сайт продакшн-студии: четыре направления со&nbsp;своими цветами, кейсы, заявки сразу в&nbsp;Telegram и&nbsp;CRM.</p>
+      <div class="rc__shot"><img src="/assets/cases/adervis-ru/design-1440.webp" alt="Страница «Дизайн» на adervis.ru: заголовок и макеты фирменного стиля" width="1600" height="1000" loading="lazy"></div>
+      <div class="rc__bd"><p class="rc__k">Свой проект · сайт студии</p><h3><a href="/cases/adervis-ru/">Сайт adervis.ru</a></h3>
+        <dl class="rc__ba"><div><dt>Было</dt><dd>Четыре направления студии, а&nbsp;сайт нужен один&nbsp;— и&nbsp;чтобы заявки не&nbsp;терялись.</dd></div><div><dt>Стало</dt><dd>У&nbsp;каждого направления свой цвет и&nbsp;страницы. Заявки сразу приходят менеджеру в&nbsp;Telegram и&nbsp;CRM.</dd></div></dl>
         <div class="rc__num"><div><b>30</b><span>страниц</span></div><div><b>4</b><span>направления</span></div></div></div>
     </li>
   </ul>
@@ -369,8 +336,8 @@ metrika.reachGoal(<span class="s">'brief_sent'</span>)</pre>
     <p class="footer__copy">© 2026 ADERVIS. Работаем удалённо с клиентами из любого города и страны.</p>
   </div>
 </footer>
-<script src="/js/prices.js?v=202612060216" defer></script>
-<script src="/js/home.js?v=202612060216" defer></script>
-<script src="/js/site.js?v=202612060216" defer></script>
+<script src="/js/prices.js?v=202612060236" defer></script>
+<script src="/js/home.js?v=202612060236" defer></script>
+<script src="/js/site.js?v=202612060236" defer></script>
 </body>
 </html>
