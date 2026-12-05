@@ -4,14 +4,72 @@
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
   var NS = 'http://www.w3.org/2000/svg';
 
-  /* ── Окно кода на первом экране: строки «набираются» один раз (~2,5 с); при «уменьшить движение» сразу целиком ── */
-  (function typeCode() {
-    var pre = document.getElementById('heroCode');
-    if (!pre || reduce.matches) return;
-    var lines = [].slice.call(pre.querySelectorAll('.l'));
-    lines.forEach(function (l) { l.classList.add('is-off'); });
-    lines.forEach(function (l, i) { setTimeout(function () { l.classList.remove('is-off'); }, 350 + i * 240); });
+  /* ── Окно кода: вкладки system.ts / api.ts / app.ts; строки активной вкладки «набираются» (~2 с) ── */
+  (function codeTabs() {
+    var tabs = [].slice.call(document.querySelectorAll('.win--code [role=tab]'));
+    if (!tabs.length) return;
+    var timers = [];
+    function type(panel) {
+      timers.forEach(clearTimeout); timers = [];
+      var lines = [].slice.call(panel.querySelectorAll('.l'));
+      if (reduce.matches) { lines.forEach(function (l) { l.classList.remove('is-off'); }); return; }
+      lines.forEach(function (l) { l.classList.add('is-off'); });
+      lines.forEach(function (l, i) { timers.push(setTimeout(function () { l.classList.remove('is-off'); }, 250 + i * 200)); });
+    }
+    function select(i, focus) {
+      tabs.forEach(function (t, k) {
+        var on = k === i, panel = document.getElementById(t.getAttribute('aria-controls'));
+        t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; panel.hidden = !on;
+        if (on) type(panel);
+      });
+      if (focus) tabs[i].focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(i); });
+      t.addEventListener('keydown', function (e) {
+        var k = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (k === undefined) return; e.preventDefault(); select((k + tabs.length) % tabs.length, true);
+      });
+    });
+    type(document.getElementById(tabs[0].getAttribute('aria-controls')));
   }());
+
+  /* ── Терминал: «Запустить» — строки публикации появляются по очереди, чтец слышит итог ── */
+  (function terminal() {
+    var btn = document.getElementById('termRun'), out = document.getElementById('termOut'), st = document.getElementById('termStatus');
+    if (!btn || !out) return;
+    var lines = [].slice.call(out.querySelectorAll('.tl'));
+    btn.addEventListener('click', function () {
+      btn.disabled = true; st.textContent = '';
+      lines.forEach(function (l) { l.classList.add('is-off'); });
+      lines.forEach(function (l, i) { setTimeout(function () { l.classList.remove('is-off'); }, reduce.matches ? 0 : 300 + i * 450); });
+      setTimeout(function () { st.textContent = 'Публикация: тесты пройдены, сервер в России, опубликовано.'; btn.disabled = false; btn.focus(); }, reduce.matches ? 0 : 300 + lines.length * 450);
+    });
+  }());
+
+  /* ── 3D-объекты первого экрана сдвигаются за мышью (глубина data-depth) ── */
+  (function parallax() {
+    var hero = document.querySelector('.hero'), fl = [].slice.call(document.querySelectorAll('.float'));
+    if (!hero || !fl.length || reduce.matches || !fine.matches) return;
+    var raf = 0, mx = 0, my = 0;
+    hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - .5; my = (e.clientY - r.top) / r.height - .5;
+      if (!raf) raf = requestAnimationFrame(function () { raf = 0;
+        fl.forEach(function (f) { var d = +f.getAttribute('data-depth') || 10; f.style.transform = 'translate(' + (mx * d * 2).toFixed(1) + 'px,' + (my * d * 2).toFixed(1) + 'px) rotate(' + (mx * d * .3).toFixed(1) + 'deg)'; });
+      });
+    });
+    hero.addEventListener('pointerleave', function () { fl.forEach(function (f) { f.style.transform = ''; }); });
+  }());
+
+  /* ── Карточки слегка наклоняются под курсором ── */
+  if (fine.matches && !reduce.matches) [].forEach.call(document.querySelectorAll('.case, .day, .guar__item, .node, .tile, .sol__row'), function (el) {
+    el.addEventListener('pointermove', function (e) {
+      var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      var k = el.classList.contains('sol__row') ? 1.2 : 4;
+      el.style.transform = 'perspective(900px) rotateX(' + (-y * k).toFixed(2) + 'deg) rotateY(' + (x * k).toFixed(2) + 'deg)';
+    });
+    el.addEventListener('pointerleave', function () { el.style.transform = ''; });
+  });
 
   /* ── «Одна система»: модули вокруг ядра. Нажатие на модуль подсвечивает его связь и показывает, что он делает ── */
   (function system() {

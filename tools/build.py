@@ -83,6 +83,15 @@ def meta(src, key, default=""):
     m = re.search(r"<!--\s*" + key + r":\s*(.*?)\s*-->", src)
     return m.group(1) if m else default
 
+ICONS = os.path.join(ROOT, "assets", "icons")
+def icons(html):
+    """<!--i:code--> → встроенная SVG-иконка Phosphor (MIT), скрытая от экранного чтеца."""
+    def rep(m):
+        f = os.path.join(ICONS, m.group(1) + ".svg")
+        svg = open(f, encoding="utf-8").read().strip()
+        return svg.replace("<svg ", '<svg class="ic" aria-hidden="true" focusable="false" ', 1)
+    return re.sub(r"<!--i:([a-z0-9-]+)-->", rep, html)
+
 def build():
     ver = datetime.datetime.now().strftime("%Y%m%d%H%M")
     pages = []
@@ -96,6 +105,7 @@ def build():
         html = HEAD.format(title=title, description=desc, url=SITE + (path if path != "/404.html" else "/"), og=meta(src, "og", "/assets/og.jpg"), SITE=SITE, ver=ver,
                            robots='<meta name="robots" content="noindex">\n' if meta(src, "robots") == "noindex" else "",
                            cur_cases=' aria-current="page"' if meta(src, "nav") == "cases" else "") + body + FOOT.format(year=datetime.date.today().year, ver=ver, scripts=scripts)
+        html = icons(html)
         dst = os.path.join(ROOT, out); os.makedirs(os.path.dirname(dst) or ROOT, exist_ok=True)
         open(dst, "w", encoding="utf-8", newline="\n").write(html)
         if meta(src, "robots") != "noindex": pages.append(path)
