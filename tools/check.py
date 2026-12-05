@@ -40,12 +40,7 @@ async def home_checks(b, fails):
             if g["top"] < g["hdr"] - 2: bad("верхний слой уходит под меню")
             await pg.evaluate("scrollTo(0,0)")
             if await pg.locator(".vers li").count() != 4: bad("в плитке не 4 версии")
-            mg = pg.locator(".mg"); await mg.scroll_into_view_if_needed(); await pg.evaluate("() => { const m = document.querySelector('.merge'); scrollTo(0, m.offsetTop + .68 * (m.offsetHeight + innerHeight) - innerHeight); }"); await pg.wait_for_timeout(500)
-            mo = await pg.evaluate("""() => { const b = [...document.querySelectorAll('.mg__c, .mg__core')].map(e => e.getBoundingClientRect()); const W = document.documentElement.clientWidth;
-              if (b.some(r => r.left < 0 || r.right > W)) return 'за краем экрана';
-              for (let i = 0; i < b.length; i++) for (let j = i + 1; j < b.length; j++) { const a = b[i], c = b[j]; if (a.left < c.right - 2 && c.left < a.right - 2 && a.top < c.bottom - 2 && c.top < a.bottom - 2) return 'плашки наезжают друг на друга'; } return ''; }""")
-            if await pg.locator(".mg__c").count() != 7: bad("в блоке «по отдельности» не 7 плашек")
-            if mo: bad("блок «по отдельности»: " + mo)
+            if await pg.locator(".ba__c").count() != 2 or await pg.locator(".ba__c li").count() != 8: bad("в «До и после» не 2 карточки по 4 строки")
             nx = pg.locator("#rNext"); await nx.scroll_into_view_if_needed(); x0 = await pg.evaluate("document.getElementById('rail').scrollLeft")
             await nx.click(); await pg.wait_for_timeout(700)
             if await pg.evaluate("document.getElementById('rail').scrollLeft") <= x0: bad("лента кейсов не листается кнопкой")
