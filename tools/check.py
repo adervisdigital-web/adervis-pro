@@ -4,7 +4,7 @@ import sys, os, asyncio, threading, functools, http.server, socketserver, urllib
 from playwright.async_api import async_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAGES = ["/", "/cases/chp-booking/", "/cases/adervis-crm/", "/cases/adervis-stock/", "/cases/adervis-ru/", "/privacy/", "/consent/", "/404.html"]
+PAGES = ["/", "/cases/chp-booking/", "/cases/zagadkino/", "/cases/adervis-crm/", "/cases/adervis-stock/", "/cases/adervis-ru/", "/privacy/", "/consent/", "/404.html"]
 WIDTHS = [(320, 700), (390, 844), (1440, 900)]
 SHOTS = sys.argv[sys.argv.index("--shots") + 1] if "--shots" in sys.argv else None
 
@@ -77,8 +77,8 @@ async def home_checks(b, fails):
             if await pg.evaluate("document.activeElement && document.activeElement.id") != "fName": bad("после переноса фокус не на имени")
             await pg.locator("#baseOpts label:has(input[value=system])").click(); await pg.locator("#buildSend").click(); await pg.wait_for_timeout(200)
             if not await pg.locator("#briefForm input[value='CRM и учёт']").is_checked(): bad("для CRM в заявке не выбран тип «CRM и учёт»")
-            if await pg.locator(".rc .rc__ba dt").count() != 8: bad("в кейсах нет «Было/Стало» в каждой карточке")
-            if await pg.locator(".rc h3 a[href^='/cases/']").count() != 4: bad("не у всех кейсов ссылка на страницу")
+            if await pg.locator(".rc .rc__ba dt").count() != 10: bad("в кейсах нет «Было/Стало» в каждой карточке")
+            if await pg.locator(".rc h3 a[href^='/cases/']").count() != 5: bad("не у всех кейсов ссылка на страницу")
             order = await pg.evaluate("() => { const els = ['heroTitle', 'sys', 'baseOpts', 'modList', 'buildSend', 'briefForm'].map(i => document.getElementById(i)); return els.every((e, k) => !k || (els[k-1].compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING)); }")
             if not order: bad("порядок в коде не совпадает с экраном")
             if "Пермь" in await pg.locator(".site-footer").inner_text(): bad("в подвале осталась Пермь")
