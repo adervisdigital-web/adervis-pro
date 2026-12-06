@@ -19,7 +19,7 @@
 .htxt { position: relative; z-index: 3; text-align: center; padding: clamp(28px, 5.5vh, 60px) 20px 0; }
 .htxt .ey { margin: 0; font: 500 19px/1.3 var(--mono); color: var(--fn); letter-spacing: 0; }
 .htxt .ey > span[aria-hidden] { color: var(--cm); }
-.htxt h1 { font-size: clamp(40px, min(6.9vw, 11.5vh), 100px); letter-spacing: -.05em; margin: 8px 0 0; }
+.htxt h1 { font-size: clamp(36px, min(5.4vw, 8.6vh), 80px); letter-spacing: -.045em; margin: 10px auto 0; max-width: 21ch; }
 .caret { display: inline-block; width: .09em; height: .78em; margin-left: .08em; vertical-align: -.04em; background: var(--str); border-radius: 2px; box-shadow: 0 0 18px rgba(94, 234, 212, .6); }
 .htxt .sub { font: 500 clamp(18px, 1.8vw, 24px)/1.35 var(--ui); color: var(--muted); max-width: 40ch; margin: 16px auto 0; letter-spacing: -.02em; }
 .acts { display: flex; gap: 28px; justify-content: center; align-items: center; margin-top: 26px; }
@@ -86,7 +86,7 @@
     @keyframes ex3 { from { transform: rotateX(14deg) rotateY(-22deg) translateZ(-120px); } }
     @keyframes out { to { opacity: 0; transform: translateY(-50px) scale(.97); } }
     .htxt:focus-within { animation: none; }
-    @keyframes up { to { transform: translateY(var(--lift, calc(-15vh - max(0px, (790px - 100vh) * .62)))) scale(1.04); } }
+    @keyframes up { to { transform: translateY(var(--lift, calc(-15vh - 80px - max(0px, (790px - 100vh) * .62)))) scale(1.04); } }
     @keyframes capin { from { opacity: 0; transform: translateY(16px); } }
     @keyframes glowup { from { opacity: .55; } }
     @keyframes fadein { from { opacity: 0; } }
@@ -99,7 +99,6 @@
 .ba__c--now { background: var(--tile); }
 .ba__c--new { border-color: rgba(94, 234, 212, .45); box-shadow: var(--glass-sh), 0 0 100px rgba(94, 234, 212, .16); }
 .ba__k { margin: 0 0 8px; font: 500 15px/1.2 var(--mono); letter-spacing: 0; color: var(--cm); }
-.ba__k::before { content: "// "; content: "// " / ""; }
 .ba__c--new .ba__k { color: var(--str); }
 .ba__c ul { list-style: none; margin: 0; padding: 0; }
 .ba__c li { position: relative; padding: 18px 0 18px 40px; border-top: 1px solid var(--line); font: 500 18px/1.35 var(--ui); letter-spacing: -.01em; }
@@ -395,7 +394,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
 /* ── Телефон и планшет ── */
 @media (max-width: 900px) {
   .acts { flex-direction: column; gap: 14px; }
-  .htxt h1 { max-width: 9ch; margin-inline: auto; }
+  .htxt h1 { max-width: 12ch; }
   .stage { height: 540px; }
   .stack { width: 76vw; --x1: -3%; --y1: 64%; --x3: 4%; --y3: -71%; translate: 0 40px; }
   .stage { --lift: calc(-33vh - max(0px, (820px - 100vh) * .65)); }

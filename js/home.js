@@ -10,7 +10,7 @@
     if (!st) return;
     function run() {
       var d = innerWidth > 900;
-      st.style.setProperty('--s', Math.min(1, (innerHeight - 54) / (d ? 830 : 800), d ? innerWidth * .5 / 570 : 1).toFixed(3));
+      st.style.setProperty('--s', Math.min(1, (innerHeight - 54) / (d ? 880 : 800), d ? innerWidth * .5 / 570 : 1).toFixed(3));
     }
     run(); window.addEventListener('resize', run);
   }());
