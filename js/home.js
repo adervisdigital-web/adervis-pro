@@ -31,6 +31,15 @@
     });
   });
 
+  /* ── Стеклянные панели: лёгкий наклон к курсору (только мышь и без «уменьшить движение») ── */
+  if (fine.matches && !reduce.matches) [].forEach.call(document.querySelectorAll('.lg'), function (el) {
+    el.addEventListener('pointermove', function (e) {
+      var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      el.style.setProperty('--rx', (-y * 5).toFixed(2) + 'deg'); el.style.setProperty('--ry', (x * 7).toFixed(2) + 'deg');
+    });
+    el.addEventListener('pointerleave', function () { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); });
+  });
+
   /* ── Лента кейсов: кнопки ‹ › ── */
   (function rail() {
     var r = document.getElementById('rail'), pv = document.getElementById('rPrev'), nx = document.getElementById('rNext');
