@@ -29,17 +29,9 @@ HEAD = """<!doctype html>
 {styles}{robots}</head>
 <body>
 <a class="skip" href="#main">Перейти к содержимому</a>
-<nav class="gbar" aria-label="Направления ADERVIS">
-  <div class="container">
-    <a class="gbar__logo" href="https://adervis.ru/" aria-label="ADERVIS — сайт студии"><img src="/assets/brand/logo.svg" alt="" width="92" height="22"></a>
-    <div class="gbar__nav">
-      <a href="https://adervis.ru/video/">Видео</a><a href="https://adervis.ru/design/">Дизайн</a><a href="https://adervis.ru/photo/">Фото</a><a href="https://adervis.ru/ai/">ИИ-контент</a><a href="/" aria-current="true">Веб</a>
-    </div>
-  </div>
-</nav>
 <header class="site-header">
   <div class="container">
-    <a class="brandname" href="/" aria-label="ADERVIS Web — веб-разработка, на главную">ADERVIS <span>Web</span></a>
+    <a class="brandname" href="/" aria-label="ADERVIS Web — веб-разработка, на главную"><picture><source media="(max-width: 420px)" srcset="/assets/brand/web-logo-stacked.svg?v={ver}" width="137" height="28"><img src="/assets/brand/web-logo.svg?v={ver}" alt="" width="254" height="20"></picture></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
     <nav class="nav" id="nav" aria-label="Основное меню">
       <a href="/#solutions">Решения</a>
@@ -59,8 +51,9 @@ FOOT = """</main>
 <footer class="site-footer">
   <div class="container">
     <div>
-      <a class="brandname" href="/" aria-label="ADERVIS Web — веб-разработка, на главную">ADERVIS <span>Web</span></a>
+      <a class="brandname" href="/" aria-label="ADERVIS Web — веб-разработка, на главную"><img src="/assets/brand/web-logo.svg?v={ver}" alt="" width="254" height="20"></a>
       <p style="margin-top:16px;max-width:42ch">Веб-направление ADERVIS: сайты, веб-платформы и приложения. Видео, дизайн, фото и ИИ-контент — на <a href="https://adervis.ru/">adervis.ru</a>.</p>
+      <p class="footer__dirs">Другие направления ADERVIS: <a href="https://adervis.ru/video/">Видео</a>, <a href="https://adervis.ru/design/">Дизайн</a>, <a href="https://adervis.ru/photo/">Фото</a>, <a href="https://adervis.ru/ai/">ИИ-контент</a></p>
     </div>
     <nav aria-label="Разделы">
       <ul>
