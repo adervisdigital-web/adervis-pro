@@ -252,7 +252,7 @@
     <p class="form__calc" id="calcAdded" role="status"></p>
     <div class="field">
       <label for="fName">Как к&nbsp;вам обращаться</label>
-      <input type="text" id="fName" name="name" autocomplete="name" aria-describedby="nameErr calcAdded" required>
+      <input type="text" id="fName" name="name" autocomplete="name" aria-describedby="nameErr" required>
       <p class="field__err" id="nameErr"></p>
     </div>
     <div class="field">
@@ -261,7 +261,7 @@
       <p class="field__err" id="contactErr"></p>
     </div>
     <fieldset class="field">
-      <legend>Что нужно сделать</legend>
+      <legend>Что нужно сделать <span class="field__opt">(необязательно)</span></legend>
       <div class="choice">
         <label><input type="radio" name="kind" value="Сайт или лендинг"><span>Сайт или лендинг</span></label>
         <label><input type="radio" name="kind" value="Веб-платформа"><span>Веб-платформа</span></label>
@@ -276,10 +276,17 @@
     </div>
     <div class="hp" aria-hidden="true"><label for="fWeb">Не заполняйте это поле</label><input type="text" id="fWeb" name="website" tabindex="-1" autocomplete="off"></div>
     <div class="field">
-      <label class="agree"><input type="checkbox" name="agree" aria-describedby="agreeErr"><span>Даю <a href="/consent/">согласие на&nbsp;обработку персональных данных</a> и&nbsp;ознакомлен с&nbsp;<a href="/privacy/">политикой</a></span></label>
+      <label class="agree"><input type="checkbox" name="agree" aria-describedby="agreeErr" required><span>Даю <a href="/consent/">согласие на&nbsp;обработку персональных данных</a> и&nbsp;ознакомлен с&nbsp;<a href="/privacy/">политикой</a></span></label>
       <p class="field__err" id="agreeErr"></p>
     </div>
     <button class="btn btn--gold" type="submit">Отправить заявку</button>
     <p class="form__status" id="briefStatus" role="status" aria-live="polite"></p>
+    <div class="form__alt" id="briefAlt" hidden>
+      <a class="btn btn--gold" id="altTg" href="https://t.me/adervis_manager">Отправить в&nbsp;Telegram</a>
+      <button class="btn btn--ghost" id="altCopy" type="button">Скопировать текст</button>
+      <a class="btn btn--ghost" id="altMail" href="mailto:adervis.digital@gmail.com">На&nbsp;почту</a>
+      <p class="form__alt-copied" id="altCopied" role="status"></p>
+      <p class="form__alt-note">Или позвоните: <a href="tel:+79223018880">+7 922 301-88-80</a></p>
+    </div>
   </form>
 </div></section>

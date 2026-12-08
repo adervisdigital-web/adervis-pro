@@ -6,7 +6,7 @@ window.ADV_PRICES = {
     { id: 'landing',  name: 'Лендинг',                    short: 'Лендинг',     note: 'одна страница под рекламу или продукт',    from: 60,  to: 150,  wFrom: 2, wTo: 3 },
     { id: 'site',     name: 'Сайт компании',              short: 'Сайт',        note: 'до 30 страниц, заявки в Telegram и CRM',   from: 150, to: 350,  wFrom: 4, wTo: 6 },
     { id: 'shop',     name: 'Интернет-магазин',           short: 'Магазин',     note: 'каталог, корзина, заказы, доставка',       from: 250, to: 600,  wFrom: 6, wTo: 10 },
-    { id: 'platform', name: 'Платформа: запись и бронь',  short: 'Платформа',   note: 'как «Чёрный пистолет»',                    from: 300, to: 700,  wFrom: 6, wTo: 10 },
+    { id: 'platform', name: 'Платформа: запись и бронь',  short: 'Платформа',   note: 'расписание, слоты, напоминания',          from: 300, to: 700,  wFrom: 6, wTo: 10 },
     { id: 'system',   name: 'CRM, склад или учёт',        short: 'CRM и учёт',  note: 'под процессы вашей компании',              from: 500, to: 1500, wFrom: 8, wTo: 16 }
   ],
   addons: [

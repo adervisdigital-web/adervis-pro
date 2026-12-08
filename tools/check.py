@@ -4,7 +4,7 @@ import sys, os, asyncio, threading, functools, http.server, socketserver, urllib
 from playwright.async_api import async_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAGES = ["/", "/cases/chp-booking/", "/cases/zagadkino/", "/cases/ferma/", "/cases/adervis-crm/", "/cases/adervis-stock/", "/cases/adervis-ru/", "/privacy/", "/consent/", "/404.html"]
+PAGES = ["/", "/cases/", "/cases/chp-booking/", "/cases/zagadkino/", "/cases/ferma/", "/cases/adervis-crm/", "/cases/adervis-stock/", "/cases/adervis-ru/", "/privacy/", "/consent/", "/404.html"]
 WIDTHS = [(320, 700), (390, 844), (1440, 900)]
 SHOTS = sys.argv[sys.argv.index("--shots") + 1] if "--shots" in sys.argv else None
 
