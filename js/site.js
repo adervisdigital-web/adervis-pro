@@ -29,6 +29,40 @@ document.documentElement.classList.add('js');
   (head || nav).addEventListener('focusout', function (e) { if (e.relatedTarget && !(head || nav).contains(e.relatedTarget)) close(false); });
 }());
 
+/* Текущий раздел главной подсвечивается в меню (aria-current="location"). Раздел без своего пункта может указать его в data-nav. */
+(function () {
+  if (!/^\/(index\.html)?$/.test(location.pathname) || !('IntersectionObserver' in window)) return;
+  var links = {};
+  [].forEach.call(document.querySelectorAll('#nav > a[href^="/#"]'), function (a) { links[a.getAttribute('href').slice(2)] = a; });
+  var secs = [].slice.call(document.querySelectorAll('main section'));
+  var seen = [], cur;
+  function set(key) {
+    if (key === cur) return; cur = key;
+    Object.keys(links).forEach(function (k) { if (k === key) links[k].setAttribute('aria-current', 'location'); else links[k].removeAttribute('aria-current'); });
+  }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { var i = seen.indexOf(e.target); if (e.isIntersecting && i < 0) seen.push(e.target); if (!e.isIntersecting && i >= 0) seen.splice(i, 1); });
+    var s = secs.filter(function (x) { return seen.indexOf(x) >= 0; })[0];
+    var key = s ? (s.getAttribute('data-nav') || s.id) : '';
+    set(links[key] ? key : '');
+  }, { rootMargin: '-30% 0px -65% 0px' });   // раздел считается текущим, когда пересекает полосу на трети высоты окна
+  secs.forEach(function (x) { io.observe(x); });
+}());
+
+/* Кнопка «Наверх»: видна после 2,5 экрана прокрутки. После нажатия фокус уходит на логотип в шапке. */
+(function () {
+  var b = document.getElementById('toTop');
+  if (!b) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)'), tick = false;
+  function upd() { tick = false; var show = window.scrollY > innerHeight * 2.5; if (b.hidden === show) b.hidden = !show; }
+  window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+  upd();
+  b.addEventListener('click', function (e) {
+    window.scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' });
+    var logo = document.querySelector('.site-header .brandname'); if (logo) logo.focus({ preventScroll: true });   // фокус не остаётся на спрятанной кнопке
+  });
+}());
+
 /* Последний открытый кейс — чтобы заявка с главной знала, после какого кейса пришёл человек */
 (function () {
   var m = location.pathname.match(/^\/cases\/([a-z0-9-]+)\/?$/);

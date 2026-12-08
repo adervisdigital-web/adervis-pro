@@ -31,28 +31,43 @@
     });
   });
 
-  /* ── Стеклянные панели: лёгкий наклон к курсору (только мышь и без «уменьшить движение») ── */
-  if (fine.matches && !reduce.matches) [].forEach.call(document.querySelectorAll('.lg'), function (el) {
-    el.addEventListener('pointermove', function (e) {
-      var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      el.style.setProperty('--rx', (-y * 5).toFixed(2) + 'deg'); el.style.setProperty('--ry', (x * 7).toFixed(2) + 'deg');
+  /* ── Кейсы: витрина со вкладками (WAI-ARIA tabs). Без JS все кейсы видны списком.
+     Панели лежат в одной ячейке сетки: высота блока не прыгает при переключении. ── */
+  (function showcase() {
+    var cv = document.getElementById('cv');
+    if (!cv) return;
+    var box = cv.querySelector('.cv__panels'), panels = [].slice.call(cv.querySelectorAll('.cv__p'));
+    if (!box || panels.length < 2) return;
+    var list = document.createElement('div');
+    list.className = 'cv__tabs'; list.setAttribute('role', 'tablist'); list.setAttribute('aria-labelledby', 'casesTitle');
+    var tabs = panels.map(function (p) {
+      var t = document.createElement('button');
+      t.type = 'button'; t.className = 'cv__tab'; t.id = p.id + '-tab';
+      t.setAttribute('role', 'tab'); t.setAttribute('aria-controls', p.id);
+      t.textContent = p.getAttribute('data-tab');
+      p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', t.id);
+      list.appendChild(t); return t;
     });
-    el.addEventListener('pointerleave', function () { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); });
-  });
-
-  /* ── Лента кейсов: кнопки ‹ › ── */
-  (function rail() {
-    var r = document.getElementById('rail'), pv = document.getElementById('rPrev'), nx = document.getElementById('rNext');
-    if (!r || !pv || !nx) return;
-    function step() { var c = r.querySelector('.rc'); return c ? c.offsetWidth + 20 : 600; }
-    function go(k) { r.scrollBy({ left: k * step(), behavior: reduce.matches ? 'auto' : 'smooth' }); }
-    pv.addEventListener('click', function () { if (pv.getAttribute('aria-disabled') !== 'true') go(-1); });
-    nx.addEventListener('click', function () { if (nx.getAttribute('aria-disabled') !== 'true') go(1); });
-    function upd() {
-      pv.setAttribute('aria-disabled', r.scrollLeft < 8 ? 'true' : 'false');
-      nx.setAttribute('aria-disabled', r.scrollLeft > r.scrollWidth - r.clientWidth - 8 ? 'true' : 'false');
+    cv.insertBefore(list, box); cv.classList.add('is-tabs');
+    function show(i, focus) {
+      tabs.forEach(function (t, k) {
+        var on = k === i;
+        t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1;
+        panels[k].classList.toggle('is-off', !on); panels[k].tabIndex = on ? 0 : -1;
+      });
+      if (focus) tabs[i].focus({ preventScroll: true });
+      var r = tabs[i].getBoundingClientRect(), b = list.getBoundingClientRect();   // выбранная вкладка не уходит за край полосы на телефоне
+      if (r.left < b.left + 20 || r.right > b.right - 40) list.scrollBy({ left: r.left - b.left - 20, behavior: reduce.matches ? 'auto' : 'smooth' });
     }
-    r.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
+    tabs.forEach(function (t, i) { t.addEventListener('click', function () { show(i, false); }); });
+    list.addEventListener('keydown', function (e) {
+      var i = tabs.indexOf(document.activeElement);
+      if (i < 0) return;
+      var n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
+      if (n === null) return;
+      e.preventDefault(); show((n + tabs.length) % tabs.length, true);
+    });
+    show(0, false);
   }());
 
   /* ── «Одна система»: модули вокруг ядра. Нажатие на модуль подсвечивает его связь и показывает, что он делает ── */
@@ -159,6 +174,27 @@
     var countEl = document.getElementById('buildCount'), priceEl = document.getElementById('buildPrice'), termEl = document.getElementById('buildTerm');
     var state = { base: P.start.base, addons: P.start.addons.slice() };
     var byId = function (arr, id) { return arr.filter(function (x) { return x.id === id; })[0]; };
+    var noteEl = document.getElementById('baseNote'), shareBtn = document.getElementById('buildShare'), shareSt = document.getElementById('shareStatus');
+
+    /* Расчёт в адресе: ?calc=основа,модуль,модуль — ссылку можно переслать, расчёт откроется таким же */
+    function param() { return [state.base].concat(state.addons).join(','); }
+    (function readURL() {
+      try {
+        var c = new URLSearchParams(location.search).get('calc');
+        if (!c) return;
+        var ids = c.split(/[\s,.]+/).filter(Boolean), b = byId(P.bases, ids[0]);
+        if (!b) return;
+        state.base = b.id;
+        state.addons = ids.slice(1).filter(function (id, k, a) { return byId(P.addons, id) && a.indexOf(id) === k; });
+      } catch (e) {}
+    }());
+    function writeURL() {
+      try {
+        var q = new URLSearchParams(location.search); q.set('calc', param());
+        history.replaceState(history.state, '', location.pathname + '?' + q.toString().replace(/%2C/gi, ',') + location.hash);
+      } catch (e) {}
+    }
+    function shareURL() { return location.origin + '/?calc=' + param() + '#price'; }
     var NOTES = { pwa: 'ставится с сайта, push-уведомления', pay: 'ЮKassa, СБП, банковские карты', cab: 'заказы, документы, статусы', int: 'обмен заказами и остатками', ai: 'ответы по базе знаний, разбор заявок', lang: 'английский или другой язык' };
 
     function money(n) { return n >= 1000 ? String(Math.round(n / 100) / 10).replace('.', ',') + ' млн' : n + ' тыс.'; }
@@ -190,6 +226,7 @@
       countEl.textContent = 'Итог · ' + all.length + ' ' + plural(all.length, 'позиция', 'позиции', 'позиций');
       priceEl.textContent = range(sum('from'), sum('to'));
       termEl.textContent = 'Срок: ' + weeks(sum('wFrom'), sum('wTo')) + ' · фиксируем в договоре';
+      if (noteEl) noteEl.textContent = base.name + ': ' + base.note + '. ' + range(base.from, base.to) + ', ' + weeks(base.wFrom, base.wTo) + '.';
       linesEl.innerHTML = all.map(function (x) { return '<li><span>' + esc(x.name) + '</span><code>' + x.from + '–' + x.to + '<span class="sr-only"> тыс. ₽</span></code></li>'; }).join('');
     }
     document.getElementById('cfg').addEventListener('change', function (e) {
@@ -199,7 +236,25 @@
         if (e.target.checked && i < 0) state.addons.push(id);
         if (!e.target.checked && i >= 0) state.addons.splice(i, 1);
       }
-      draw();
+      draw(); writeURL();
+      if (shareSt) shareSt.textContent = '';
+    });
+    if (shareBtn) shareBtn.addEventListener('click', function () {
+      var url = shareURL();
+      function done(ok) {
+        shareSt.textContent = '';
+        setTimeout(function () { shareSt.textContent = ok ? 'Ссылка на расчёт скопирована. Отправьте её коллеге: расчёт откроется таким же.' : 'Не получилось скопировать. Ссылка на расчёт: ' + url; }, 50);
+      }
+      function legacy() {
+        var ta = document.createElement('textarea'), ok = false;
+        ta.value = url; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; ta.style.top = '0';
+        document.body.appendChild(ta); ta.select();
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta); shareBtn.focus();
+        done(ok);
+      }
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(function () { done(true); }, legacy);
+      else legacy();
     });
     draw();
     document.getElementById('buildResult').setAttribute('aria-live', 'polite');   // после первой отрисовки

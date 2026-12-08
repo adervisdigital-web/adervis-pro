@@ -4,7 +4,7 @@ import sys, os, asyncio, threading, functools, http.server, socketserver, urllib
 from playwright.async_api import async_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAGES = ["/", "/cases/", "/cases/chp-booking/", "/cases/zagadkino/", "/cases/ferma/", "/cases/adervis-crm/", "/cases/adervis-stock/", "/cases/adervis-ru/", "/privacy/", "/consent/", "/404.html"]
+PAGES = ["/", "/cases/", "/cases/chp-booking/", "/cases/zagadkino/", "/cases/ferma/", "/cases/platforma/", "/cases/adervis-crm/", "/cases/adervis-stock/", "/cases/adervis-ru/", "/privacy/", "/consent/", "/404.html"]
 WIDTHS = [(320, 700), (390, 844), (1440, 900)]
 SHOTS = sys.argv[sys.argv.index("--shots") + 1] if "--shots" in sys.argv else None
 
@@ -21,7 +21,7 @@ def status(path):
 
 async def home_checks(b, fails):
     """Первый экран со слоями, плитки, лента кейсов, схема системы, конфигуратор, кейсы, подвал — на главной, с включённым движением."""
-    for w, h in [(1440, 900), (1280, 650), (390, 844), (360, 640)]:
+    for w, h in [(1440, 900), (1366, 768), (1280, 650), (390, 844), (360, 640)]:
         ctx = await b.new_context(viewport={"width": w, "height": h}); pg = await ctx.new_page(); pg.set_default_timeout(5000); tag = f"/ главная @{w}x{h}"
         errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
         await pg.goto(BASE + "/", wait_until="load"); await pg.wait_for_timeout(500)
@@ -30,6 +30,11 @@ async def home_checks(b, fails):
         try:
             hb = await pg.evaluate("() => { const h = document.querySelector('#heroTitle').getBoundingClientRect(); return h.height > 0 && h.bottom < innerHeight; }")
             if not hb: bad("заголовок первого экрана не виден")
+            if (w, h) in [(1440, 900), (1366, 768), (390, 844)]:
+                lo = await pg.evaluate("() => Math.max(...['.htxt .sub', '.acts .btn', '.acts .link'].map(q => document.querySelector(q).getBoundingClientRect().bottom))")
+                if lo > h: bad(f"подзаголовок или кнопки первого экрана не помещаются в окно ({round(lo)} > {h})")
+            exh = await pg.evaluate("() => document.querySelector('.explode').offsetHeight / innerHeight")
+            if exh > 1.55: bad(f"первый экран со слоями длиннее 150 % окна ({exh:.2f})")
             if await pg.locator("#stack .layer").count() != 3: bad("в первом экране не 3 слоя")
             if await pg.locator(".caps .cap").count() != 3: bad("не 3 подписи слоёв")
             # слои в разведённом состоянии не наезжают на подписи и не уходят под меню
@@ -41,10 +46,30 @@ async def home_checks(b, fails):
             await pg.evaluate("scrollTo(0,0)")
             if await pg.locator(".vers li").count() != 4: bad("в плитке не 4 версии")
             if await pg.locator(".ba__c").count() != 2 or await pg.locator(".ba__c li").count() != 8: bad("в «До и после» не 2 карточки по 4 строки")
-            nx = pg.locator("#rNext"); await nx.scroll_into_view_if_needed(); x0 = await pg.evaluate("document.getElementById('rail').scrollLeft")
-            await nx.click(); await pg.wait_for_timeout(700)
-            if await pg.evaluate("document.getElementById('rail').scrollLeft") <= x0: bad("лента кейсов не листается кнопкой")
-            if await pg.locator("#rPrev").get_attribute("aria-disabled") != "false": bad("кнопка «назад» не включилась")
+            # витрина кейсов: вкладки WAI-ARIA, стрелки, Home/End, высота не прыгает
+            tabs = pg.locator("#cv [role=tab]")
+            if await tabs.count() != 7: bad("в витрине кейсов не 7 вкладок")
+            if await pg.locator("#cv [role=tablist]").count() != 1: bad("нет tablist у витрины")
+            if await pg.locator("#cv [role=tabpanel]").count() != 7: bad("не 7 панелей кейсов")
+            await pg.locator("#cases").scroll_into_view_if_needed(); await tabs.nth(0).click(); await pg.wait_for_timeout(450)
+            hh = lambda: pg.evaluate("document.querySelector('#cv .cv__panels').offsetHeight")
+            h0 = await hh()
+            await pg.keyboard.press("ArrowRight"); await pg.wait_for_timeout(450)
+            if await tabs.nth(1).get_attribute("aria-selected") != "true": bad("стрелка вправо не переключает кейс")
+            if await pg.evaluate("document.activeElement && document.activeElement.id") != "cv-stock-tab": bad("фокус не перешёл на новую вкладку")
+            if await pg.locator("#cv-stock .cv__bd h3").is_hidden(): bad("панель выбранного кейса не видна")
+            if not await pg.locator("#cv-crm .cv__bd h3").is_hidden(): bad("панель прошлого кейса не скрылась")
+            if await tabs.nth(0).get_attribute("tabindex") != "-1": bad("у невыбранной вкладки tabindex не -1")
+            await pg.keyboard.press("End"); await pg.wait_for_timeout(450)
+            if await tabs.nth(6).get_attribute("aria-selected") != "true": bad("End не выбирает последний кейс")
+            await pg.keyboard.press("ArrowRight"); await pg.wait_for_timeout(100)
+            if await tabs.nth(0).get_attribute("aria-selected") != "true": bad("стрелка с последней вкладки не идёт на первую")
+            await pg.keyboard.press("ArrowLeft"); await pg.keyboard.press("Home"); await pg.wait_for_timeout(450)
+            if await tabs.nth(0).get_attribute("aria-selected") != "true": bad("Home не выбирает первый кейс")
+            if abs(await hh() - h0) > 1: bad("высота витрины меняется при переключении")
+            if w >= 1000 and h >= 768:
+                ch = await pg.evaluate("() => { const s = document.getElementById('cases'), a = s.querySelector('h2').getBoundingClientRect().top, b = s.querySelector('.cv__panels').getBoundingClientRect().bottom; return b - a; }")
+                if ch > h - 54: bad(f"витрина кейсов не помещается в экран ({round(ch)} > {h - 54})")
             sysn = pg.locator("#sys button.node")
             if await sysn.count() != 6: bad("в схеме не 6 кнопок-модулей")
             await pg.locator("#sys").scroll_into_view_if_needed(); await pg.wait_for_timeout(300)
@@ -77,8 +102,19 @@ async def home_checks(b, fails):
             if await pg.evaluate("document.activeElement && document.activeElement.id") != "fName": bad("после переноса фокус не на имени")
             await pg.locator("#baseOpts label:has(input[value=system])").click(); await pg.locator("#buildSend").click(); await pg.wait_for_timeout(200)
             if not await pg.locator("#briefForm input[value='CRM и учёт']").is_checked(): bad("для CRM в заявке не выбран тип «CRM и учёт»")
-            if await pg.locator(".rc .rc__ba dt").count() != 12: bad("в кейсах нет «Было/Стало» в каждой карточке")
-            if await pg.locator(".rc h3 a[href^='/cases/']").count() != 6: bad("не у всех кейсов ссылка на страницу")
+            if await pg.locator("#cv .cv__acts a.btn[href^='/cases/']").count() != 7: bad("не у всех кейсов ссылка «Подробнее»")
+            if await pg.locator("#cv .cv__acts a[href='/cases/']").count() != 7: bad("не у всех кейсов ссылка «Все кейсы»")
+            if w >= 1000:
+                await pg.evaluate("document.getElementById('price').scrollIntoView()"); await pg.wait_for_timeout(400)
+                if await pg.locator("#nav a[href='/#price']").get_attribute("aria-current") != "location": bad("пункт «Цены» не подсвечен при прокрутке к ценам")
+                if await pg.locator("#nav a[aria-current]").count() != 1: bad("подсвечено больше одного пункта меню")
+            await pg.evaluate("scrollTo(0, document.body.scrollHeight)"); await pg.wait_for_timeout(300)
+            if not await pg.locator("#toTop").is_visible(): bad("кнопка «Наверх» не появилась внизу страницы")
+            await pg.locator("#toTop").focus(); await pg.keyboard.press("Enter"); await pg.wait_for_timeout(1500)
+            if await pg.evaluate("scrollY") > 5: bad("«Наверх» не вернул к началу")
+            if await pg.evaluate("document.activeElement && document.activeElement.classList.contains('brandname')") is not True: bad("после «Наверх» с клавиатуры фокус не на логотипе")
+            await pg.wait_for_timeout(300)
+            if await pg.locator("#toTop").is_visible(): bad("«Наверх» видна в начале страницы")
             order = await pg.evaluate("() => { const els = ['heroTitle', 'sys', 'baseOpts', 'modList', 'buildSend', 'briefForm'].map(i => document.getElementById(i)); return els.every((e, k) => !k || (els[k-1].compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING)); }")
             if not order: bad("порядок в коде не совпадает с экраном")
             if "Пермь" in await pg.locator(".site-footer").inner_text(): bad("в подвале осталась Пермь")
@@ -87,11 +123,39 @@ async def home_checks(b, fails):
             if w < 900:
                 await pg.evaluate("scrollTo(0,0)"); mb = pg.locator(".menu-btn"); await mb.click()
                 if not await pg.locator("#nav").is_visible(): bad("мобильное меню не открывается")
+                for q, what in [("#nav .nav__cta a.btn[href='/#brief']", "кнопки «Обсудить проект»"), ("#nav a[href^='https://t.me/']", "Telegram"), ("#nav a[href^='tel:']", "телефона")]:
+                    el = pg.locator(q)
+                    if not await el.is_visible() or (await el.bounding_box())["y"] + 20 > h: bad(f"в меню телефона не видно {what} без прокрутки")
                 await pg.keyboard.press("Escape")
                 if await pg.locator("#nav").is_visible(): bad("меню не закрывается по Esc")
         except Exception as e: bad("ошибка проверки: " + str(e)[:160])
         if errs: bad(f"ошибки JS {errs[:2]}")
         await ctx.close()
+
+async def calc_and_nojs(b, fails):
+    """Ссылка на расчёт восстанавливает конструктор; без JS кейсы видны списком."""
+    ctx = await b.new_context(viewport={"width": 1440, "height": 900}); pg = await ctx.new_page(); pg.set_default_timeout(5000)
+    try:
+        await pg.goto(BASE + "/?calc=landing,pwa#price", wait_until="load"); await pg.wait_for_timeout(300)
+        if not await pg.locator("#baseOpts input[value=landing]").is_checked(): fails.append("ссылка на расчёт: основа не восстановилась")
+        if not await pg.locator("#modList input[value=pwa]").is_checked() or await pg.locator("#modList input[value=pay]").is_checked(): fails.append("ссылка на расчёт: модули не восстановились")
+        pr = await pg.locator("#buildPrice").inner_text()
+        if not ("180" in pr and "450" in pr): fails.append(f"ссылка на расчёт: итог «{pr}»")
+        await pg.locator("#modList label:has(input[value=ai])").click(); await pg.wait_for_timeout(100)
+        if "calc=landing,pwa,ai" not in pg.url: fails.append(f"расчёт не записался в адрес: {pg.url}")
+        await pg.locator("#buildShare").click(); await pg.wait_for_timeout(300)
+        if "calc=landing,pwa,ai" not in await pg.locator("#shareStatus").inner_text() and "скопирована" not in await pg.locator("#shareStatus").inner_text(): fails.append("кнопка «Скопировать ссылку на расчёт» молчит")
+        await pg.goto(BASE + "/?calc=bad,<x>", wait_until="load")
+        if not await pg.locator("#baseOpts input[value=site]").is_checked(): fails.append("неверная ссылка на расчёт ломает конструктор")
+    except Exception as e: fails.append("ошибка проверки расчёта: " + str(e)[:160])
+    await ctx.close()
+    ctx = await b.new_context(viewport={"width": 390, "height": 844}, java_script_enabled=False); pg = await ctx.new_page()
+    await pg.goto(BASE + "/", wait_until="load")
+    vis = await pg.locator("#cv .cv__p h3").evaluate_all("els => els.filter(e => e.getBoundingClientRect().height > 0 && getComputedStyle(e).visibility !== 'hidden').length")
+    if vis != 7: fails.append(f"без JS видно кейсов: {vis} из 7")
+    await pg.goto(BASE + "/cases/", wait_until="load")
+    if await pg.locator(".cases-grid .cc h2 a").count() != 7: fails.append("на странице «Кейсы» не 7 карточек")
+    await ctx.close()
 
 async def main():
     fails = []
@@ -130,6 +194,7 @@ async def main():
                     await pg.screenshot(path=os.path.join(SHOTS, (path.strip("/").replace("/", "_") or "home") + f"_{w}.png"), full_page=True)
                 await ctx.close()
         await home_checks(b, fails)
+        await calc_and_nojs(b, fails)
         await b.close()
     srv.shutdown()
     if fails:

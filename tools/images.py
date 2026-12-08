@@ -3,7 +3,7 @@
 #   assets/og/<кейс>.jpg     — превью страницы кейса: обложка кейса и название (данные — из карточек src/cases/index.html).
 #   favicon.ico              — 16/32/48 px из favicon.svg.
 # Запуск из корня проекта: python tools/images.py   (потом python tools/build.py)
-import os, re, io, html, asyncio, threading, functools, http.server, socketserver
+import os, sys, re, io, html, asyncio, threading, functools, http.server, socketserver
 from playwright.async_api import async_playwright
 from PIL import Image
 
@@ -64,10 +64,10 @@ def cases():
     """Кейсы из карточек страницы «Кейсы»: адрес, название, подпись, обложка, цвет свечения."""
     src = open(os.path.join(ROOT, "src", "cases", "index.html"), encoding="utf-8").read()
     out = []
-    for li in re.findall(r'<li class="rc spot"(.*?)</li>', src, re.S):
+    for li in re.findall(r'<li class="cc spot"(.*?)</li>', src, re.S):
         slug = re.search(r'href="/cases/([a-z0-9-]+)/"', li).group(1)
         name = re.search(r'<h2><a [^>]*>(.*?)</a></h2>', li).group(1)
-        kicker = re.search(r'<p class="rc__k">(.*?)</p>', li).group(1)
+        kicker = re.search(r'<p class="cc__k">(.*?)</p>', li).group(1)
         cover = re.search(r'<img src="([^"]+)"', li).group(1)
         c = re.search(r'--c:(rgba\([^)]+\))', li)
         glow = re.sub(r",\s*\.\d+\)$", ", .38)", c.group(1)) if c else "rgba(45, 212, 191, .34)"
@@ -95,14 +95,16 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(channel="msedge")
         ctx = await b.new_context(reduced_motion="reduce"); pg = await ctx.new_page()
-        await render(pg, GENERAL, os.path.join(ROOT, "assets", "og.jpg"))
+        only = [a for a in sys.argv[1:] if not a.startswith("-")]   # python tools/images.py platforma — только превью этого кейса
+        if not only: await render(pg, GENERAL, os.path.join(ROOT, "assets", "og.jpg"))
         os.makedirs(os.path.join(ROOT, "assets", "og"), exist_ok=True)
         for c in cases():
+            if only and c["slug"] not in only: continue
             plain = html.unescape(re.sub(r"<[^>]+>", "", c["name"]))
-            doc = CASE.replace("{glow}", c["glow"]).replace("{size}", "72" if len(plain) <= 14 else "60").replace("{name}", c["name"]) \
+            doc = CASE.replace("{glow}", c["glow"]).replace("{size}", "72" if len(plain) <= 14 else "60" if len(plain) <= 20 else "50").replace("{name}", c["name"]) \
                       .replace("{kicker}", c["kicker"]).replace("{cover}", c["cover"]).replace("{slug}", c["slug"])
             await render(pg, doc, os.path.join(ROOT, "assets", "og", c["slug"] + ".jpg"))
-        await render(pg, FAV, os.path.join(ROOT, "favicon.ico"), size=(256, 256))
+        if not only: await render(pg, FAV, os.path.join(ROOT, "favicon.ico"), size=(256, 256))
         await b.close()
     srv.shutdown()
 

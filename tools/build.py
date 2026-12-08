@@ -2,7 +2,7 @@
 # В начале исходника — служебные строки:  <!-- title: … -->  <!-- description: … -->  <!-- out: cases/x/index.html -->  <!-- og: /assets/og.jpg -->
 # Картинки превью (og) и favicon.ico рисует tools/images.py. Разметка schema.org: на главной Organization + WebSite, на остальных — BreadcrumbList из <nav class="crumbs">.
 # Запуск из корня проекта: python tools/build.py
-import os, re, glob, datetime, json, html as htmllib
+import os, re, glob, datetime, json, subprocess, html as htmllib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://adervis.pro"
@@ -26,6 +26,7 @@ HEAD = """<!doctype html>
 <meta property="og:image:alt" content="{og_alt}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -44,6 +45,7 @@ HEAD = """<!doctype html>
       <a href="{cases_href}"{cur_cases}>Кейсы</a>
       <a href="/#process">Как работаем</a>
       <a href="/#faq">Вопросы</a>
+      <div class="nav__cta"><a class="btn btn--gold" href="/#brief">Обсудить проект</a><ul class="nav__contacts" aria-label="Быстрые контакты"><li><a href="https://t.me/adervis_manager"><!--i:telegram-logo-->Telegram: @adervis_manager</a></li><li><a href="tel:+79223018880"><!--i:phone-->+7 922 301-88-80</a></li></ul></div>
       <span class="nav__dirs" role="group" aria-labelledby="dirsT"><span class="nav__dirs-t" id="dirsT">Другие направления ADERVIS</span><a href="https://adervis.ru/video/">Видео</a><a href="https://adervis.ru/design/">Дизайн</a><a href="https://adervis.ru/photo/">Фото</a><a href="https://adervis.ru/ai/">ИИ-контент</a></span>
     </nav>
     <a class="btn btn--gold btn--sm" href="/#brief">Обсудить</a>
@@ -64,7 +66,7 @@ FOOT = """</main>
       <ul>
         <li><a href="/#solutions">Решения</a></li>
         <li><a href="/#price">Цены и расчёт</a></li>
-        <li><a href="/#cases">Кейсы</a></li>
+        <li><a href="/cases/">Кейсы</a></li>
         <li><a href="/#process">Как работаем</a></li>
         <li><a href="/#brief">Обсудить проект</a></li>
       </ul>
@@ -72,7 +74,7 @@ FOOT = """</main>
     <div>
       <ul>
         <li><a href="https://t.me/adervis_manager">Telegram: @adervis_manager</a></li>
-        <li><a href="tel:+79223018880">+7 922 301-88-80</a></li>
+        <li><a href="tel:+79223018880">Телефон: +7 922 301-88-80</a></li>
         <li><a href="mailto:adervis.digital@gmail.com">adervis.digital@gmail.com</a></li>
         <li><a href="/privacy/">Политика обработки данных</a></li>
         <li><a href="/consent/">Согласие на обработку данных</a></li>
@@ -80,6 +82,7 @@ FOOT = """</main>
     </div>
     <p class="footer__copy">© {year} ADERVIS. Работаем удалённо с клиентами из любого города и страны.</p>
   </div>
+  <button class="totop" type="button" id="toTop" aria-label="Наверх" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 </footer>
 {scripts}<script src="/js/site.js?v={ver}" defer></script>
 </body>
@@ -112,7 +115,9 @@ def text(s):
 
 def jsonld(path, body):
     """Главная — Organization и WebSite; страницы с хлебными крошками — BreadcrumbList по ссылкам из <nav class="crumbs">."""
-    if path == "/": data = ORG
+    if path == "/":
+        data = json.loads(json.dumps(ORG)); f = faq(body)
+        if f: data["@graph"].append(f)
     else:
         m = re.search(r'<nav class="crumbs"[^>]*>(.*?)</nav>', body, re.S)
         if not m: return ""
@@ -123,15 +128,30 @@ def jsonld(path, body):
             {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (u, n) in enumerate(items)]}
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
 
+def lastmod(f):
+    """Дата для карты сайта: последний коммит исходника, а если в нём есть несохранённые в git правки — сегодня."""
+    today = datetime.date.today().isoformat()
+    try:
+        rel = os.path.relpath(f, ROOT)
+        if subprocess.run(["git", "status", "--porcelain", "--", rel], cwd=ROOT, capture_output=True, text=True).stdout.strip(): return today
+        d = subprocess.run(["git", "log", "-1", "--format=%cs", "--", rel], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+        return d or today
+    except Exception: return today
+
+def faq(body):
+    """FAQPage из раскрывающихся вопросов главной: <details><summary>вопрос</summary><p>ответ</p></details>."""
+    qa = re.findall(r"<details[^>]*><summary>(.*?)</summary><p>(.*?)</p></details>", body, re.S)
+    return {"@type": "FAQPage", "@id": SITE + "/#faq", "mainEntity": [{"@type": "Question", "name": text(q), "acceptedAnswer": {"@type": "Answer", "text": text(a)}} for q, a in qa]} if qa else None
+
 def build():
     ver = datetime.datetime.now().strftime("%Y%m%d%H%M")
-    pages = []
+    pages = []; built = 0
     for f in sorted(glob.glob(os.path.join(ROOT, "src", "**", "*.html"), recursive=True)):
         src = open(f, encoding="utf-8").read()
         out = meta(src, "out"); title = meta(src, "title"); desc = meta(src, "description")
         assert out and title and desc, "нет out/title/description в " + f
         path = "/" + out.replace("index.html", "").replace("\\", "/")
-        body = re.sub(r"<!--\s*(title|description|out|og_alt|og|nav|robots|scripts|styles):.*?-->\n?", "", src)
+        body = re.sub(r"<!--\s*(title|description|out|og_alt|og|nav|robots|scripts|styles|sitemap):.*?-->\n?", "", src)
         styles = "".join(f'<link rel="stylesheet" href="{s}?v={ver}">\n' for s in meta(src, "styles").split())
         scripts = "".join(f'<script src="{s}?v={ver}" defer></script>\n' for s in meta(src, "scripts").split())
         og = meta(src, "og", "/assets/og.jpg")
@@ -145,13 +165,13 @@ def build():
         html = icons(html)
         dst = os.path.join(ROOT, out); os.makedirs(os.path.dirname(dst) or ROOT, exist_ok=True)
         open(dst, "w", encoding="utf-8", newline="\n").write(html)
-        if meta(src, "robots") != "noindex": pages.append(path)
-    today = datetime.date.today().isoformat()
+        if meta(src, "robots") != "noindex" and meta(src, "sitemap") != "no": pages.append((path, lastmod(f)))
+        built += 1
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    sm += [f"  <url><loc>{SITE}{p}</loc><lastmod>{today}</lastmod></url>" for p in pages]
+    sm += [f"  <url><loc>{SITE}{p}</loc><lastmod>{d}</lastmod></url>" for p, d in pages]
     sm.append("</urlset>")
     open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8", newline="\n").write("\n".join(sm) + "\n")
-    print("собрано страниц:", len(pages) + (1 if os.path.exists(os.path.join(ROOT, "404.html")) else 0), "| в карте сайта:", len(pages))
+    print("собрано страниц:", built, "| в карте сайта:", len(pages))
 
 if __name__ == "__main__":
     build()
